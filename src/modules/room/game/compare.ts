@@ -2,6 +2,7 @@ import { equippedWeaponHit, instanceById, scaled, wornGearBonus, type ItemInstan
 import { grantBonus, itemById, STAT_KEYS, statKeysOf, UNIT, type StatBonus, type StatKey } from "../data/items.ts";
 import { weaponName, weaponVersion } from "../data/weapons.ts";
 import { CHIP_LABEL } from "./stat-labels.ts";
+import { labelWithIcon } from "./stat-icons.ts";
 
 /**
  * Сравнение вещи из мешка с надетым. Снаряжение встаёт в пустой слот, а если все шесть заняты —
@@ -118,8 +119,7 @@ export function compareSection(loadout: Loadout, piece: ItemInstance): HTMLEleme
     mark.className = "dungeon-compare-mark";
     mark.textContent = change.delta > 0 ? "▲" : "▼";
     mark.setAttribute("aria-hidden", "true");
-    const name = document.createElement("span");
-    name.textContent = change.label;
+    const name = labelWithIcon(change.label);
     const value = document.createElement("b");
     value.textContent = signed(change);
     row.append(mark, name, value);

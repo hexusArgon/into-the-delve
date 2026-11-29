@@ -24,7 +24,7 @@
   position: absolute;
   right: calc(3 * var(--hud));
   bottom: calc(1 * var(--hud));
-  font: 700 calc(9 * var(--hud)) / 1 Palatino Linotype, Palatino, serif;
+  font: 700 calc(9 * var(--hud)) / 1 var(--font-text);
   letter-spacing: 0.05em;
   text-shadow: 0 0 calc(2 * var(--hud)) #000, 0 0 calc(2 * var(--hud)) #000;
   pointer-events: none;
@@ -293,7 +293,7 @@
   top: 0;
   transform: translate(-50%, -40%);
   color: #f2d58a;
-  font: 700 calc(16 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 700 calc(16 * var(--hud)) var(--font-text);
   text-shadow: 0 0 calc(6 * var(--hud)) #000;
   pointer-events: none;
   animation: dungeon-rise 1100ms ease-out both;
@@ -371,7 +371,7 @@
   min-width: 1.5em;
   height: 1.5em;
   padding: 0 0.25em;
-  font: 600 0.75em Palatino Linotype, Palatino, serif;
+  font: 600 0.75em var(--font-text);
   color: #d4bc82;
   border: calc(1 * var(--hud)) solid #6e5830;
   border-radius: calc(3 * var(--hud));
@@ -388,7 +388,7 @@
   border-radius: 999px;
   background: #f2c552;
   color: #241806;
-  font: 700 0.72em Palatino Linotype, Palatino, serif;
+  font: 700 0.72em var(--font-text);
   letter-spacing: 0;
 }
 

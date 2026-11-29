@@ -3,13 +3,16 @@
 
 :root {
   --hud: calc(min(100vw / 1440, 100vh / 900) * 0.9);
+  /* Шрифты лежат в сборке (fonts.ts): Cinzel для заголовков, Alegreya для текста. */
+  --font-display: "Cinzel", "Palatino Linotype", Palatino, serif;
+  --font-text: "Alegreya", "Palatino Linotype", Palatino, serif;
 }
 
 .dungeon {
   background:
     radial-gradient(ellipse at 50% 30%, #221c16 0%, #0c0a08 62%);
   color: #e6dcc8;
-  font-family: "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-family: var(--font-text);
 }
 
 .dungeon-title {
@@ -276,7 +279,7 @@ button.dungeon-gear-slot {
   z-index: 2;
   transform: translateX(-50%);
   color: #fff4e8;
-  font: 700 calc(24 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 700 calc(24 * var(--hud)) var(--font-text);
   text-shadow: 0 calc(2 * var(--hud)) calc(3 * var(--hud)) #000;
   pointer-events: none;
 }
@@ -294,7 +297,7 @@ button.dungeon-gear-slot {
   bottom: calc(2 * var(--hud));
   z-index: 2;
   color: #fff4e8;
-  font: 700 calc(26 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 700 calc(26 * var(--hud)) var(--font-text);
   text-shadow: 0 calc(2 * var(--hud)) calc(3 * var(--hud)) #000;
   pointer-events: none;
 }
@@ -308,7 +311,7 @@ button.dungeon-gear-slot {
   justify-content: center;
   background: rgba(8, 6, 4, 0.62);
   color: #fff4e8;
-  font: 700 calc(36 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 700 calc(36 * var(--hud)) var(--font-text);
   pointer-events: none;
 }
 
@@ -475,7 +478,7 @@ button.dungeon-gear-slot {
   right: calc(3 * var(--hud));
   bottom: calc(1 * var(--hud));
   color: #f4efe4;
-  font: 700 calc(16 * var(--hud)) / 1 Palatino Linotype, Palatino, serif;
+  font: 700 calc(16 * var(--hud)) / 1 var(--font-text);
   text-align: right;
   white-space: pre;
   text-shadow: 0 calc(1 * var(--hud)) calc(2 * var(--hud)) #000;
@@ -543,7 +546,7 @@ button.dungeon-gear-slot {
   min-width: max(64px, calc(72 * var(--hud)));
   min-height: max(32px, calc(36 * var(--hud)));
   padding: 4px 10px;
-  font: 700 max(12px, calc(14 * var(--hud))) Palatino Linotype, Palatino, serif;
+  font: 700 max(12px, calc(14 * var(--hud))) var(--font-text);
   pointer-events: auto;
 }
 
@@ -555,7 +558,7 @@ button.dungeon-gear-slot {
   width: max(48px, calc(72 * var(--hud)));
   height: max(48px, calc(72 * var(--hud)));
   padding: 0;
-  font: 700 max(28px, calc(40 * var(--hud))) Palatino Linotype, Palatino, serif;
+  font: 700 max(28px, calc(40 * var(--hud))) var(--font-text);
   line-height: 1;
   pointer-events: auto;
 }
@@ -581,7 +584,7 @@ button.dungeon-gear-slot {
   background: #14110e;
   box-shadow: inset 0 0 0 calc(2 * var(--hud)) #2a2116;
   color: #f0e2c4;
-  font: 700 calc(18 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 700 calc(18 * var(--hud)) var(--font-text);
 }
 
 button.dungeon-prompt {
@@ -639,7 +642,7 @@ button.dungeon-prompt {
     inset 0 0 0 calc(2 * var(--hud)) #3a2e18,
     0 calc(2 * var(--hud)) 0 #000;
   color: #f3e6c4;
-  font: 700 max(16px, calc(22 * var(--hud))) Palatino Linotype, Palatino, serif;
+  font: 700 max(16px, calc(22 * var(--hud))) var(--font-text);
   cursor: pointer;
   pointer-events: auto;
 }
@@ -676,7 +679,7 @@ button.dungeon-prompt {
   align-items: center;
   justify-content: center;
   color: #fff4e8;
-  font: 700 calc(24 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 700 calc(24 * var(--hud)) var(--font-text);
   text-shadow: 0 calc(2 * var(--hud)) calc(3 * var(--hud)) #000;
   pointer-events: none;
 }
@@ -1080,7 +1083,7 @@ button.dungeon-prompt {
 }
 
 .dungeon-corner-pause {
-  font: 600 calc(18 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 600 calc(18 * var(--hud)) var(--font-text);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #d4bc82;
@@ -1104,7 +1107,7 @@ button.dungeon-prompt {
   align-items: center;
   gap: calc(8 * var(--hud));
   color: #f0e2c4;
-  font: 700 calc(22 * var(--hud)) Palatino Linotype, Palatino, serif;
+  font: 700 calc(22 * var(--hud)) var(--font-text);
   text-shadow: 0 calc(1 * var(--hud)) calc(2 * var(--hud)) #000;
 }
 

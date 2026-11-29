@@ -1,3 +1,4 @@
+import { TEXT_FONT } from "./fonts.ts";
 import { attrText, heroAttributes } from "../data/attributes.ts";
 import { abilityView, heroAbilityById } from "../data/hero-abilities.ts";
 import { EQUIPMENT_SLOTS, critFactor, formatStat, itemById, statKeysOf, type GearBonus, type Rarity } from "../data/items.ts";
@@ -190,7 +191,7 @@ function paintIcon(cell: HTMLElement, art: HTMLCanvasElement | undefined, level:
   }
   if (level !== null && ctx) {
     ctx.fillStyle = "#f4f7fb";
-    ctx.font = "700 12px Palatino Linotype, Palatino, serif";
+    ctx.font = "700 12px " + TEXT_FONT;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillText(String(level), 2, 2);

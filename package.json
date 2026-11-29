@@ -18,6 +18,8 @@
   },
   "//": "Versions are pinned exactly: this is a seed for AI Coder projects, which build offline against a dependency allowlist baked at these versions (see scripts/pack-builder.mjs). Modules bring their own engine deps (three/phaser) when added.",
   "dependencies": {
+    "@fontsource/alegreya": "^5.3.0",
+    "@fontsource/cinzel": "^5.3.0",
     "@idosgames/app-shell": "0.12.0",
     "@idosgames/core": "0.21.2",
     "@idosgames/module-sdk": "0.10.0",

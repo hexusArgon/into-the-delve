@@ -1,3 +1,4 @@
+import { TEXT_FONT } from "./fonts.ts";
 import type { IDosGamesClient } from "@idosgames/core";
 import { enterScreen } from "./transition.ts";
 import type { AuctionKit } from "./kit.ts";
@@ -86,7 +87,7 @@ function icon(art: MarketArt, catalogId: string): HTMLCanvasElement {
     ctx.arc(48, 48, 34, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = "#d4bc82";
-    ctx.font = "600 36px Palatino Linotype, Palatino, serif";
+    ctx.font = "600 36px " + TEXT_FONT;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(marketName(catalogId).charAt(0).toUpperCase(), 48, 50);

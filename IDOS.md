@@ -128,6 +128,8 @@ inventing ids.
   `art/`; `npm run assets` (scripts/optimize-assets.py) cuts the key, trims, shrinks and writes
   `assets/*.webp` and `assets/music/*.mp3`. The game imports only `assets/`. A raw JPG dropped into
   `assets/` still works (keyed in the browser), but is slower — run the script instead.
+- The look of the game's own screens is `game/theme.css` (on top of `ui.css`); fonts are bundled
+  (`game/fonts.ts`), never taken from the system. Details: `docs/feature-history/ui-theme.md`.
 - The player market is the iDos server marketplace (`game/market.ts`, `game/market-view.ts`); the
   title side is `scripts/market-catalog.ts`, `scripts/market-cloud-code.js` and
   `scripts/market-title-config.json`. Details: `docs/feature-history/market.md`.

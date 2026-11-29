@@ -1,3 +1,4 @@
+import { TEXT_FONT } from "./fonts.ts";
 import {
   alignWallPattern,
   backgroundFrame,
@@ -454,7 +455,7 @@ function drawArmorBadge(ctx: CanvasRenderingContext2D, cx: number, cy: number, s
   ctx.strokeStyle = "#24282e";
   ctx.stroke();
   ctx.fillStyle = "#f6f3ec";
-  ctx.font = `700 ${Math.max(11, Math.floor(s * 0.5))}px Palatino Linotype, Palatino, serif`;
+  ctx.font = `700 ${Math.max(11, Math.floor(s * 0.5))}px ${TEXT_FONT}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(String(value), 0, s * 0.02);
@@ -1648,7 +1649,7 @@ function drawDamageNumber(ctx: CanvasRenderingContext2D, box: Box, num: FlyingNu
   const y = box.oy + (num.y + 0.42) * box.size + Math.sin(rad) * dist;
   ctx.save();
   ctx.globalAlpha = t < 0.7 ? 1 : 1 - (t - 0.7) / 0.3;
-  ctx.font = `700 ${Math.max(16, box.size * 0.36)}px Palatino Linotype, Palatino, serif`;
+  ctx.font = `700 ${Math.max(16, box.size * 0.36)}px ${TEXT_FONT}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";

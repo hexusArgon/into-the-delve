@@ -262,11 +262,16 @@ export class RoomController {
     const barRow = (color: string): { row: HTMLElement; fill: HTMLElement; text: HTMLElement } => {
       const row = document.createElement("div");
       row.className = "dungeon-bar";
+      // След: светлая полоса держит потерянное значение и догоняет заливку с задержкой.
+      const trail = document.createElement("div");
+      trail.className = "dungeon-bar-trail";
       const fill = document.createElement("div");
       fill.className = color;
+      const ticks = document.createElement("div");
+      ticks.className = "dungeon-bar-ticks";
       const text = document.createElement("span");
       text.className = "dungeon-bar-num";
-      row.append(fill, text);
+      row.append(trail, fill, ticks, text);
       return { row, fill, text };
     };
     const hp = barRow("dungeon-hp");
@@ -1435,7 +1440,9 @@ export class RoomController {
       key.textContent = String(slot + 1);
       const cd = document.createElement("span");
       cd.className = "dungeon-ability-cd";
-      button.append(icon, key, cd);
+      const cost = document.createElement("span");
+      cost.className = "dungeon-ability-mp";
+      button.append(icon, key, cd, cost);
       if (this.coarse) {
         button.addEventListener("pointerdown", (event) => {
           if (event.button !== 0) return;
@@ -1471,6 +1478,13 @@ export class RoomController {
         cd.textContent = storm ? "On" : wait > 0 ? String(wait) : "";
         cd.classList.toggle("is-on", storm || wait > 0);
       }
+      // Перезарядка — тёмный сектор, который сходит по кругу; мана — число в углу, без маны слот тускнеет.
+      const share = ability && ability.cooldown > 1 && wait > 0 ? Math.min(1, wait / (ability.cooldown - 1)) : 0;
+      button.style.setProperty("--cd", String(share));
+      button.classList.toggle("is-cooling", share > 0);
+      const cost = button.querySelector(".dungeon-ability-mp");
+      if (cost instanceof HTMLElement) cost.textContent = ability && ability.mp > 0 ? String(ability.mp) : "";
+      button.classList.toggle("is-dry", Boolean(ability && !storm && ability.mp > this.state.mp));
       button.setAttribute("aria-label", ability ? ability.name : `${slot + 1}: empty`);
     }
     this.paintLoadout();
@@ -1736,9 +1750,9 @@ export class RoomController {
   private refresh(): void {
     this.reloadPrompt.hidden = weaponById(this.state.weapon).magazine === null;
     this.hpText.textContent = `${shownHp(this.state.hero.hp)}/${shownHp(this.state.hero.maxHp)}`;
-    this.hpFill.style.width = `${Math.max(0, this.state.hero.hp / this.state.hero.maxHp) * 100}%`;
+    setBar(this.hpFill, this.state.hero.hp, this.state.hero.maxHp);
     this.mpText.textContent = `${this.state.mp}/${this.state.maxMp}`;
-    this.mpFill.style.width = `${Math.max(0, this.state.mp / this.state.maxMp) * 100}%`;
+    setBar(this.mpFill, this.state.mp, this.state.maxMp);
     this.goldText.textContent = String(this.state.carried);
     this.paintAbilityBar();
     if (this.state.strike) {
@@ -2039,4 +2053,24 @@ function paintElementMark(canvas: HTMLCanvasElement, type: DamageType): void {
     ctx.stroke();
   }
   ctx.restore();
+}
+
+/** Полоса HP/MP: заливка, деления по 100 и след потерянного значения. */
+function setBar(fill: HTMLElement, value: number, max: number): void {
+  const share = Math.max(0, Math.min(1, max > 0 ? value / max : 0));
+  fill.style.width = `${share * 100}%`;
+  const row = fill.parentElement;
+  if (!row) return;
+  row.style.setProperty("--ticks", String(Math.max(1, Math.round(max / 100))));
+  const trail = row.querySelector<HTMLElement>(".dungeon-bar-trail");
+  if (!trail) return;
+  const before = Number(trail.dataset.share ?? share);
+  trail.dataset.share = String(share);
+  if (share >= before) {
+    // Лечение: след не нужен, прыгает сразу.
+    trail.style.transition = "none";
+    trail.style.width = `${share * 100}%`;
+    void trail.offsetWidth;
+    trail.style.transition = "";
+  } else trail.style.width = `${share * 100}%`;
 }

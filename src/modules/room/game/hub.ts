@@ -1,3 +1,4 @@
+import { fontsReady, TEXT_FONT } from "./fonts.ts";
 import { attrText, heroAttributes } from "../data/attributes.ts";
 import { EMPTY_GEAR, EQUIPMENT_SLOTS, itemById, statKeysOf, type GearBonus, type GearItem, type Rarity, type StatKey } from "../data/items.ts";
 import { heroAbilityById, abilityView, type RunAbility } from "../data/hero-abilities.ts";
@@ -42,9 +43,11 @@ import { coarsePointer, hubCopy, tutorialMark, tutorialPending, tutorialWeapon, 
 import { loadSprites, type Sprites } from "./sprites.ts";
 import { loadingVeil } from "./loading-view.ts";
 import { CHIP_LABEL } from "./stat-labels.ts";
+import { labelWithIcon } from "./stat-icons.ts";
 import { compareSection } from "./compare.ts";
 import { sharpenPreview } from "./hone-preview.ts";
 import { armTapPlace, clearPick, showPick } from "./tap-place.ts";
+import { armInventoryTabs, resetInventoryTab } from "./inventory-tabs.ts";
 import { armMenu } from "./menu-keys.ts";
 import { paintRunSummary, type RunEnd, type RunSummary } from "./run-summary.ts";
 import { freshCount, isFresh, markFresh, seeFresh } from "./fresh.ts";
@@ -53,13 +56,14 @@ import { bindAbilityTip, bindCardTip, bindTip, hideTip } from "./tip.ts";
 import menuUrl from "../../../../assets/menu-depart.webp";
 import "./ui.css";
 import "./hub-ux.css";
+import "./theme.css";
 
 let spritesReady: Promise<Sprites> | null = null;
 let readySprites: Sprites | null = null;
 
 function ensureSprites(onProgress?: (ratio: number) => void): Promise<Sprites> {
   if (!spritesReady) {
-    spritesReady = loadSprites(onProgress).then((sprites) => {
+    spritesReady = Promise.all([loadSprites(onProgress), fontsReady()]).then(([sprites]) => {
       readySprites = sprites;
       return sprites;
     });
@@ -758,7 +762,10 @@ function paintInventory(
   abilities: Readonly<Record<string, HTMLCanvasElement>>,
 ): void {
   paintShell(host);
-  if (host.dataset.screen !== "inventory") clearPick();
+  if (host.dataset.screen !== "inventory") {
+    clearPick();
+    resetInventoryTab();
+  }
   enterScreen(host, "inventory");
   host.style.overflow = "hidden";
   const page = document.createElement("div");
@@ -797,9 +804,19 @@ function paintInventory(
   gearCol.className = "dungeon-stack";
   const storeCol = document.createElement("div");
   storeCol.className = "dungeon-stack dungeon-inventory-side";
-  heroCol.append(heroCard(wornGearBonus(loadout)));
-  gearCol.append(equipmentRow(kit, loadout, hone, weapons, items, redraw), slotRow(loadout, abilities, redraw));
-  storeCol.append(bankRow(kit, loadout, shelf, hone, gold, weapons, items, abilities, redraw), honePanel(kit, loadout, hone, weapons, items, abilities, redraw));
+  const heroPanel = heroCard(wornGearBonus(loadout));
+  const gearPanel = equipmentRow(kit, loadout, hone, weapons, items, redraw);
+  const skillPanel = slotRow(loadout, abilities, redraw);
+  const bagPanel = bankRow(kit, loadout, shelf, hone, gold, weapons, items, abilities, redraw);
+  const sharpenPanel = honePanel(kit, loadout, hone, weapons, items, abilities, redraw);
+  heroPanel.dataset.tab = "hero";
+  gearPanel.dataset.tab = "gear";
+  skillPanel.dataset.tab = "gear";
+  bagPanel.dataset.tab = "bag";
+  sharpenPanel.dataset.tab = "sharpen";
+  heroCol.append(heroPanel);
+  gearCol.append(gearPanel, skillPanel);
+  storeCol.append(bagPanel, sharpenPanel);
   columns.append(heroCol, gearCol, storeCol);
   const back = menuButton("Back", onBack, false);
   back.classList.add("dungeon-back");
@@ -824,6 +841,7 @@ function paintInventory(
   };
   armTapPlace(page, tapHooks);
   showPick(page, tapHooks);
+  armInventoryTabs(page, freshCount(loadout));
 }
 
 function screenTitle(text: string): HTMLElement {
@@ -1128,8 +1146,7 @@ function gearChips(gear: GearItem, level: number): HTMLElement[] {
   const add = (label: string, value: string, color: string): void => {
     const chip = document.createElement("div");
     chip.className = "dungeon-ability-stat";
-    const name = document.createElement("span");
-    name.textContent = label;
+    const name = labelWithIcon(label, color);
     const number = document.createElement("b");
     number.textContent = value;
     number.style.color = color;
@@ -1202,7 +1219,7 @@ function stampLevel(canvas: HTMLCanvasElement, level: number): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.fillStyle = "#f4f7fb";
-  ctx.font = "700 12px Palatino Linotype, Palatino, serif";
+  ctx.font = "700 12px " + TEXT_FONT;
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
   ctx.fillText(String(level), 2, 2);
@@ -1212,7 +1229,7 @@ function stampCount(canvas: HTMLCanvasElement, count: number): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.fillStyle = "#f4f7fb";
-  ctx.font = "700 12px Palatino Linotype, Palatino, serif";
+  ctx.font = "700 12px " + TEXT_FONT;
   ctx.textAlign = "right";
   ctx.textBaseline = "bottom";
   ctx.fillText(String(count), 42, 42);
@@ -1277,8 +1294,7 @@ function weaponCard(weapon: WeaponDef, catalogId: string, level: number): HTMLEl
 function weaponChip(label: string, value: string, color: string): HTMLElement {
   const chip = document.createElement("div");
   chip.className = "dungeon-ability-stat";
-  const name = document.createElement("span");
-  name.textContent = label;
+  const name = labelWithIcon(label, color);
   const number = document.createElement("b");
   number.textContent = value;
   number.style.color = color;
@@ -1486,8 +1502,7 @@ function heroGroup(title: string, rows: readonly (readonly [string, string, stri
   for (const [name, value, color] of rows) {
     const line = document.createElement("div");
     line.className = "dungeon-hero-row";
-    const key = document.createElement("span");
-    key.textContent = name;
+    const key = labelWithIcon(name, color);
     if (color) key.style.color = color;
     const number = document.createElement("b");
     number.textContent = value;

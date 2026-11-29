@@ -67,6 +67,8 @@ export function armTapPlace(page: HTMLElement, hooks: TapHooks): void {
     "click",
     (event) => {
       if (!hooks.enabled() || hooks.dragging()) return;
+      // Вкладки инвентаря и полоса выбора не снимают выбор: вещь несут на другую вкладку.
+      if ((event.target as Element | null)?.closest(".dungeon-inv-tabs, .dungeon-pick-bar")) return;
       const hit = (event.target as Element | null)?.closest<HTMLElement>("[data-piece], [data-hone], [data-drop]") ?? null;
       const stop = (): void => {
         event.preventDefault();
