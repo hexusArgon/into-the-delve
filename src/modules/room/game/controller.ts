@@ -1,4 +1,5 @@
 import { RoomRenderer } from "./view.ts";
+import { nudgeLesson } from "./lesson-nudge.ts";
 import { loadSprites, type Sprites } from "./sprites.ts";
 import { abilityAim, arrowBeam, attack, blink, blinkCells, castHeroAbility, face, interactTarget, livingMonsters, nearestAim, onBoard, reload, roomMonsters, step, useChest, usePickup, usePortal, wait, weaponAim, type Dir, type RoomState } from "./sim.ts";
 import { heroAuras, monsterAuras, type Aura } from "./statuses.ts";
@@ -1299,7 +1300,11 @@ export class RoomController {
   }
 
   private togglePause(): void {
-    if (this.lesson || this.host.querySelector(".dungeon-settings")) return;
+    if (this.host.querySelector(".dungeon-settings")) return;
+    if (this.lesson) {
+      nudgeLesson(this.host, "The menu opens after the lesson. Press Skip to end it and play on.");
+      return;
+    }
     if (this.pause) this.closePause();
     else this.openPause();
   }

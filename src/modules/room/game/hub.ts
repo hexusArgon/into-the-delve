@@ -1,4 +1,5 @@
 import { fontsReady, TEXT_FONT } from "./fonts.ts";
+import { nudgeLesson } from "./lesson-nudge.ts";
 import { attrText, heroAttributes } from "../data/attributes.ts";
 import { EMPTY_GEAR, EQUIPMENT_SLOTS, itemById, statKeysOf, type GearBonus, type GearItem, type Rarity, type StatKey } from "../data/items.ts";
 import { heroAbilityById, abilityView, type RunAbility } from "../data/hero-abilities.ts";
@@ -347,7 +348,8 @@ function paintMenu(
   map.setAttribute("viewBox", "0 0 100 100");
   map.setAttribute("preserveAspectRatio", "none");
   map.classList.add("dungeon-hotmap");
-  const quiet = (): void => {};
+  // Во время урока остальные пункты закрыты: нажатие объясняет почему, а не молчит.
+  const quiet = (): void => nudgeLesson(host, "Inventory, Auction and Guild open after your first run. Press Skip to open them now.");
   const auction = skipLesson ? quiet : actions.onAuction;
   const guild = skipLesson ? quiet : actions.onGuild;
   const inventory = skipLesson ? quiet : actions.onInventory;

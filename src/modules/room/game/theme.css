@@ -96,8 +96,8 @@
 
 /* ---------- Панели: тёмная кожа, кованые уголки, мутное стекло над картиной. */
 
+/* Без position: у панелей и кнопок он свой (урок, кнопка «Назад», закрытие карты). */
 .dungeon-panel {
-  position: relative;
   background:
     linear-gradient(var(--gold-dim), var(--gold-dim)) top left / var(--corner) var(--corner-line) no-repeat,
     linear-gradient(var(--gold-dim), var(--gold-dim)) top left / var(--corner-line) var(--corner) no-repeat,
@@ -122,7 +122,6 @@
 /* ---------- Кнопки: выпуклые, светятся при наведении, вдавливаются при нажатии. */
 
 .dungeon-button {
-  position: relative;
   font-weight: 700;
   color: var(--gold);
   background:
