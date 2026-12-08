@@ -1,6 +1,5 @@
 import type { Box } from "./dungeon.ts";
 import type { Cell, RoomState } from "./sim.ts";
-import { reduceMotion } from "./comfort.ts";
 
 /**
  * Свет комнаты. Поверх кадра ложится полутьма, в которой источники света вырезают пятна:
@@ -29,16 +28,12 @@ function layer(w: number, h: number): { canvas: HTMLCanvasElement; ctx: CanvasRe
   return lightLayer;
 }
 
-/** Мерцание пламени: сумма трёх несвязанных колебаний, у каждого факела своя фаза. */
-export function flicker(time: number, seed: number): number {
-  // Меньше движения: факел горит ровно.
-  if (reduceMotion()) return 0.9;
-  return (
-    0.86 +
-    0.07 * Math.sin(time * 0.0113 + seed * 1.7) +
-    0.05 * Math.sin(time * 0.0271 + seed * 4.1) +
-    0.03 * Math.sin(time * 0.0613 + seed * 9.3)
-  );
+/**
+ * Яркость огня. Свет постоянный: мерцание раздражало (решение 2026-12-08), поэтому все источники
+ * горят ровно. Аргументы оставлены, чтобы вызовы не менять.
+ */
+export function flicker(_time: number, _seed: number): number {
+  return 0.9;
 }
 
 interface Light {

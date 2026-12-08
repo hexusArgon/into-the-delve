@@ -753,11 +753,16 @@ export class RoomController {
     const tick = (): void => {
       this.moveTimer = 0;
       if (!this.moveDir() || this.state.outcome === "lost") return;
-      this.holdStep(false);
-      if (!this.moveDir()) return;
-      const since = performance.now() - this.lastMoveAt;
-      const wait = this.locked() || this.shiftHeld || this.mapOpen ? 32 : Math.max(32, HOLD_STEP_MS - since);
-      this.moveTimer = window.setTimeout(tick, wait);
+      try {
+        this.holdStep(false);
+      } finally {
+        // Ошибка в шаге не должна обрывать цепочку: иначе зажатая клавиша перестаёт вести героя.
+        if (this.moveDir() && this.moveTimer === 0 && (this.state.outcome as string) !== "lost") {
+          const since = performance.now() - this.lastMoveAt;
+          const wait = this.locked() || this.shiftHeld || this.mapOpen ? 32 : Math.max(32, HOLD_STEP_MS - since);
+          this.moveTimer = window.setTimeout(tick, wait);
+        }
+      }
     };
     this.moveTimer = window.setTimeout(tick, 32);
   }
@@ -1655,7 +1660,13 @@ export class RoomController {
         return;
       }
       if (this.lesson && !lessonAllows(this.lessonStep, "step")) return;
-      if (event.repeat) return;
+      if (event.repeat) {
+        // Автоповтор клавиши = она всё ещё зажата. Если цепочка шагов оборвалась (окно, потеря
+        // фокуса, ошибка в кадре), повтор её поднимает: герой не «отпускает» клавишу сам.
+        if (!this.heldMoves.has(event.code)) this.heldMoves.set(event.code, dir);
+        this.pumpMove();
+        return;
+      }
       this.heldMoves.delete(event.code);
       this.heldMoves.set(event.code, dir);
       this.holdStep(true);
