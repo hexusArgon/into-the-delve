@@ -1,5 +1,6 @@
 import { drawEventMark, type RoomEvent } from "./event-room.ts";
 import { TEXT_FONT } from "./fonts.ts";
+import { t, translateText } from "./i18n.ts";
 import type { Side } from "../data/rooms.ts";
 import type { Box } from "./dungeon.ts";
 import type { Cell } from "./sim.ts";
@@ -252,10 +253,10 @@ export function drawMapOverlay(ctx: CanvasRenderingContext2D, width: number, hei
   ctx.font = `600 ${28 * scale}px ${TEXT_FONT}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText("Floor map", left + panelW / 2, top + 32 * scale);
+  ctx.fillText(t("Floor map"), left + panelW / 2, top + 32 * scale);
   ctx.fillStyle = "rgba(230, 220, 200, 0.72)";
   ctx.font = `${18 * scale}px ${TEXT_FONT}`;
-  ctx.fillText(`Teleports open: ${portals}`, left + panelW / 2, top + 62 * scale);
+  ctx.fillText(t("Teleports open: {n}", { n: portals }), left + panelW / 2, top + 62 * scale);
 
   ctx.strokeStyle = "rgba(110, 88, 48, 0.75)";
   ctx.lineWidth = Math.max(4, cell * 0.16);
@@ -285,9 +286,9 @@ export function drawMapOverlay(ctx: CanvasRenderingContext2D, width: number, hei
   ctx.fillStyle = "rgba(230, 220, 200, 0.78)";
   ctx.font = `${18 * scale}px ${TEXT_FONT}`;
   const hint = map.teleportBlock ?? (canLeave ? "Click another room that has a teleport" : "Find another room with a teleport");
-  ctx.fillText(hint, left + panelW / 2, top + panelH - 46 * scale);
+  ctx.fillText(translateText(hint), left + panelW / 2, top + panelH - 46 * scale);
   ctx.fillStyle = "rgba(154, 141, 120, 0.7)";
-  ctx.fillText("Tab — close", left + panelW / 2, top + panelH - 22 * scale);
+  ctx.fillText(t("Tab — close"), left + panelW / 2, top + panelH - 22 * scale);
   ctx.restore();
   return hits;
 }

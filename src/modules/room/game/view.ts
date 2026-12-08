@@ -1,4 +1,5 @@
 import { drawEventPad } from "./event-room.ts";
+import { translateText } from "./i18n.ts";
 import { TEXT_FONT } from "./fonts.ts";
 import {
   alignWallPattern,
@@ -559,7 +560,7 @@ function drawInteractHint(ctx: CanvasRenderingContext2D, box: Box, cell: Cell): 
   const pad = font * 0.45;
   const keyW = ctx.measureText(key).width + pad * 2;
   const gap = font * 0.4;
-  const labelW = ctx.measureText(label).width;
+  const labelW = ctx.measureText(translateText(label)).width;
   const h = font + pad;
   const total = keyW + gap + labelW;
   const x = box.ox + (cell.x + 0.5) * box.size - total / 2;
@@ -573,7 +574,7 @@ function drawInteractHint(ctx: CanvasRenderingContext2D, box: Box, cell: Cell): 
   ctx.textAlign = "center";
   ctx.fillText(key, x + keyW / 2, y + h / 2);
   ctx.textAlign = "left";
-  ctx.fillText(label, x + keyW + gap, y + h / 2);
+  ctx.fillText(translateText(label), x + keyW + gap, y + h / 2);
   ctx.restore();
 }
 

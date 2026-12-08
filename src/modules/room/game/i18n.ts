@@ -76,6 +76,88 @@ export function tData(text: string): string {
   return table[text] ?? text;
 }
 
+interface Pattern {
+  re: RegExp;
+  names: string[];
+  out: string;
+  /** Сколько в ключе своих букв: чем больше, тем точнее шаблон. */
+  weight: number;
+}
+
+let patterns: Pattern[] = [];
+let cache = new Map<string, string>();
+
+function escape(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Ключи с {0}, {name} — шаблоны: «Level {0}.» узнаёт «Level 7.». В шаблоне должно быть хоть одно слово. */
+function compile(source: Table): Pattern[] {
+  const list: Pattern[] = [];
+  for (const [key, out] of Object.entries(source)) {
+    if (!key.includes("{")) continue;
+    const parts = key.split(/(\{\w+\})/);
+    const literal = parts.filter((part) => !/^\{\w+\}$/.test(part)).join("");
+    if ((literal.match(/\p{L}/gu) ?? []).length < 3) continue;
+    const names: string[] = [];
+    const body = parts
+      .map((part) => {
+        const m = /^\{(\w+)\}$/.exec(part);
+        if (!m) return escape(part);
+        names.push(m[1]!);
+        return "(.+?)";
+      })
+      .join("");
+    list.push({ re: new RegExp(`^${body}$`, "su"), names, out, weight: literal.length });
+  }
+  // Точные шаблоны первыми: «Success. Level {0}.» раньше «{0} {1} Level {2}.».
+  return list.sort((a, b) => b.weight - a.weight);
+}
+
+function byPattern(text: string, depth: number): string | null {
+  for (const pattern of patterns) {
+    const m = pattern.re.exec(text);
+    if (!m) continue;
+    const values: Record<string, string> = {};
+    pattern.names.forEach((name, index) => {
+      const raw = m[index + 1] ?? "";
+      values[name] = depth < 2 ? translateText(raw, depth + 1) : raw;
+    });
+    return pattern.out.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
+  }
+  return null;
+}
+
+/**
+ * Любая английская строка интерфейса → текущий язык: точное совпадение, шаблон с числами,
+ * иначе по строкам и по предложениям (описания способностей склеены из нескольких фраз).
+ * Не нашлось — строка остаётся как есть.
+ */
+export function translateText(text: string, depth = 0): string {
+  if (lang === "en" || !text || !/\p{L}/u.test(text)) return text;
+  const hit = cache.get(text);
+  if (hit !== undefined) return hit;
+  const trimmed = text.trim();
+  let out: string | null = table[trimmed] ?? byPattern(trimmed, depth);
+  if (out === null && trimmed.includes("\n")) {
+    out = trimmed
+      .split("\n")
+      .map((line) => translateText(line, depth))
+      .join("\n");
+  } else if (out === null && depth === 0) {
+    const sentences = trimmed.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);
+    if (sentences && sentences.length > 1) {
+      const parts = sentences.map((part) => part.trim());
+      const done = parts.map((part) => table[part] ?? byPattern(part, 1) ?? null);
+      if (done.some((part) => part !== null)) out = done.map((part, index) => part ?? parts[index]).join(" ");
+    }
+  }
+  const result = out === null ? text : text.replace(trimmed, out);
+  if (cache.size > 4000) cache.clear();
+  cache.set(text, result);
+  return result;
+}
+
 async function load(next: Lang): Promise<Table> {
   if (next === "en") return {};
   try {
@@ -90,6 +172,8 @@ export async function setLanguage(next: Lang, remember = true): Promise<void> {
   const loaded = await load(next);
   lang = next;
   table = loaded;
+  patterns = compile(loaded);
+  cache = new Map();
   if (typeof document !== "undefined") document.documentElement.lang = next;
   if (remember) {
     try {

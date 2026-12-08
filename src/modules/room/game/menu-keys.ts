@@ -18,20 +18,15 @@ function blocked(): boolean {
 }
 
 /**
- * Свечение фигуры — атрибуты SVG, не CSS: на проде стили лежат на другом домене,
- * и url(#menu-glow) из таблицы стилей там не находит градиент страницы.
+ * Свечение фигуры — стиль на самом элементе, не правило в CSS-файле: на проде стили лежат
+ * на другом домене, и url(#menu-glow) из файла ищет градиент там, а не на странице.
+ * Атрибут fill не годится: правило .dungeon-shape { fill: transparent } сильнее атрибута.
  */
 export function glowShape(shape: SVGPolygonElement, on: boolean): void {
   shape.classList.toggle("is-lit", on);
-  if (on) {
-    shape.setAttribute("fill", "url(#menu-glow)");
-    shape.setAttribute("filter", "url(#menu-soft)");
-    shape.style.mixBlendMode = "screen";
-  } else {
-    shape.setAttribute("fill", "transparent");
-    shape.removeAttribute("filter");
-    shape.style.mixBlendMode = "";
-  }
+  shape.style.fill = on ? "url(#menu-glow)" : "";
+  shape.style.filter = on ? "url(#menu-soft)" : "";
+  shape.style.mixBlendMode = on ? "screen" : "";
 }
 
 export function armMenu(frame: HTMLElement, entries: readonly MenuEntry[], showKeys: boolean): void {

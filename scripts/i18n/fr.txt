@@ -1,0 +1,745 @@
+0	Donjon
+1	Interagir
+2	Inventaire · {0} nouveaux
+3	Niv. {0}
+4	Réussite. Niveau {0}.
+5	{0} retiré.
+6	{0} autres statistiques sont à 0. L'équipement les apporte.
+7	Inventaire, Enchères et Guilde s'ouvrent après votre première expédition. Appuyez sur Passer pour les ouvrir maintenant.
+8	Descendre
+9	Enchères
+10	Guilde
+11	Inventaire
+12	Contrats prêts à réclamer
+13	Paramètres
+14	Passer
+15	Les pièces du marché gardent le niveau auquel elles ont été achetées.
+16	La même pièce ne peut pas être choisie deux fois.
+17	Ce n'est pas une copie.
+18	Compétence
+19	Affûter
+20	Résultat
+21	Objet
+22	Copie
+23	Glissez un objet et une copie dans les cases.
+24	Échec. L'objet et la copie sont perdus.
+25	Cela ne va pas dans cette case.
+26	Retiré.
+27	Équipé.
+28	Retour
+29	Pièce
+30	Équipement
+31	Vide
+32	Case vide. Équipez un objet de la réserve.
+33	Case vide.
+34	Réserve
+35	L'équipement et les compétences sont rangés ici. Les pièces équipées restent dans les cases à gauche.
+36	Les six cases sont pleines.
+37	Toutes les cases de compétence sont pleines.
+38	Or
+39	Pièces rapportées du donjon à la base.
+40	Aucun bonus.
+41	Dég.
+42	Dégâts
+43	Portée
+44	Chargeur
+45	Aucun
+46	Coups
+47	Compétences
+48	Case vide. Prenez une compétence dans la réserve.
+49	Compétence retirée.
+50	Héros
+51	Corps
+52	PV max
+53	PM max
+54	Puissance
+55	Puissance d'arme
+56	Puissance de compétence
+57	Résistance
+58	Physique
+59	Feu
+60	Terre
+61	Poison
+62	Eau
+63	Glace
+64	Chance
+65	Esquive
+66	Chance de critique
+67	Dégâts critiques
+68	Dégâts bonus
+69	Or ×{0}
+70	Prix {0}
+71	Enchère {0} · {1} offres
+72	À partir de {0}
+73	Mes lots ({0})
+74	Vendeur : {0}
+75	Fin dans {0}
+76	Vous avez {0} {1} ; le serveur refusera.
+77	Acheter {0} pour {1} {2} ?
+78	Acheter pour {0}
+79	Au moins {0}
+80	Enchérir {0} {1} sur {2} ?
+81	L'offre minimale est maintenant de {0}.
+82	Or, jusqu'à {0}
+83	La taxe de vente est de {0} % de la vente.
+84	S'il se vend à {0}, vous recevez
+85	{0} {1} {2} (taxe {3}).
+86	{0} la totalité : {1} {2}.
+87	Payé en {0}.
+88	Or en attente sur le marché : {0}.
+89	Chargement du marché.
+90	Comptoir commercial
+91	Marché
+92	Vendre
+93	Mes lots
+94	Comment fonctionne le marché
+95	Lots des autres joueurs
+96	Aucun lot pour l'instant. Soyez le premier à vendre.
+97	Choisissez un lot
+98	Les lots à prix fixe se vendent aussitôt. Les enchères vont à la meilleure offre à la fin du temps.
+99	Achat en cours.
+100	Acheté. La pièce est dans votre sac.
+101	Votre offre mène.
+102	L'offre est bloquée jusqu'à ce qu'on vous surenchérisse ou que l'enchère se termine.
+103	Enchère en cours.
+104	Offre placée. Une offre surenchérie vous revient.
+105	Enchérir
+106	De votre sac
+107	Se vend par pile
+108	Acheté au marché
+109	Dans votre sac
+110	Rien à vendre. Les pièces portées et les armes restent avec vous.
+111	Choisissez quoi vendre
+112	La pièce quitte votre sac pour le marché. L'affûtage est conservé.
+113	Prix fixe
+114	Mise de départ
+115	Prix
+116	Prix de la pile
+117	Pas de taxe : vous recevez le prix complet.
+118	Vous recevez
+119	Payé en jetons Into the Delve. La taxe est prélevée sur la vente.
+120	Mettre en vente
+121	Mise en vente.
+122	En vente.
+123	Vos lots et offres
+124	Enchère terminée
+125	Réclamer
+126	Réclamation.
+127	Réclamé.
+128	Retirer
+129	Retrait du lot.
+130	Le lot vous est revenu.
+131	Votre offre mène
+132	Surenchéri
+133	Aucun lot ni offre.
+134	Retours
+135	Les offres surenchéries et les lots expirés reviennent ici.
+136	Récupérer les retours
+137	Récupération.
+138	Retours récupérés.
+139	Mettre l'or dans le sac
+140	Récupération de l'or.
+141	L'or est dans votre sac.
+142	Le marché des joueurs fonctionne sur le serveur.
+143	Connectez-vous pour échanger avec d'autres joueurs. Votre équipement et vos jetons restent intacts.
+144	Fermer
+145	Jouer le tutoriel
+146	Musique
+147	Sons
+148	Interface
+149	Volume : {name}
+150	Oui
+151	Non
+152	Tremblement d'écran
+153	Force du tremblement d'écran
+154	Moins de mouvement est activé : l'écran ne tremble pas.
+155	Moins de mouvement
+156	Pas de tremblement, de recul, de respiration, de scintillement ni de particules flottantes.
+157	Langue
+158	Manette
+159	Stick : se déplacer. A : attaquer ou valider une case. B : annuler. X : attendre. Y : recharger. RB : Blink. LB : ramasser ou ouvrir. RT + A/B/X/Y : compétences 1–4. Back : carte. Start : menu. Dans les menus, le stick déplace le focus, A appuie, B revient.
+160	{0} Niv. {1}
+161	Si équipé à la place de {0}
+162	Dégâts par coup
+163	une pièce
+164	Si équipé
+165	Aucun changement pour le héros.
+166	{0} est au niveau {1}, le maximum.
+167	Ajoutez maintenant une copie de {0}. La copie est consommée.
+168	Chance {0} %
+169	Chance de réussite {0} pour cent
+170	Réussite : niveau {0} → {1}
+171	Placez une pièce dans Objet et une copie de la même pièce dans Copie.
+172	Échec : les deux pièces sont perdues.
+173	Votre sac et votre équipement
+174	Glissez une pièce sur le héros pour l'équiper. Armes et compétences vont dans leurs cases de la même façon.
+175	Affûter : placez une pièce et une copie dans les deux cases. La réussite augmente son niveau ; l'échec détruit les deux.
+176	Les pièces marquées nouvelles viennent de votre dernière expédition.
+177	La Guilde
+178	Contrats : trois tâches par jour. Accomplissez-les en expédition, puis réclamez l'or ici.
+179	Les exploits rapportent de l'or une fois, dès que vous les obtenez. Les classements vous comparent à tous les joueurs.
+180	Une salle calme
+181	Pas de monstres ici. Marchez sur la case marquée pour voir ce que la salle propose. Chaque choix est facultatif.
+182	Compris
+183	Esquive : {0}
+184	Chance de critique : {0}
+185	Dégâts critiques : {0}
+186	Résistance : {0}
+187	Personnage
+188	Maintenez WASD ou les flèches. Relâchez pour vous arrêter. Après un pas, le monstre bouge.
+189	Shift avec WASD ou les flèches. Tourner n'est pas un tour, et le monstre ne bouge pas.
+190	R recharge. Le pistolet n'est pas plein, cela coûte donc le tour. Une arme vide se recharge aussi au clic gauche.
+191	Clic droit pour choisir une case. Seules les cases valides s'allument. Cliquez-en une au clic gauche. Un autre clic droit annule sans dépenser de charge.
+192	X passe votre action. Le monde bouge quand même.
+193	La morsure du squelette n'est pas annoncée. Elle frappe le voisin en ligne droite, pas en diagonale. Achevez-le.
+194	Choisissez une arme pour l'essayer. Les portes s'ouvrent quand l'ennemi est mort. Tab ouvre la carte de l'étage. Cette leçon tient en une salle.
+195	Touchez une flèche. Le héros avance d'une case dans cette direction. Après un pas, le monstre bouge.
+196	Touchez Tourner. Le héros pivote de 90 degrés dans le sens horaire. Tourner n'est pas un tour, et le monstre ne bouge pas.
+197	Le pistolet n'est pas plein. Touchez l'arme pour recharger. Cela coûte le tour. Une arme vide se recharge quand vous validez une attaque.
+198	Touchez Blink, puis une case allumée. Touchez Blink à nouveau pour annuler. Annuler ne coûte pas de charge.
+199	Touchez Attendre. Le monde bouge quand même.
+200	Choisissez une arme pour l'essayer. Les portes s'ouvrent quand l'ennemi est mort. Touchez la minicarte pour ouvrir la carte de l'étage, et × pour la fermer. Cette leçon tient en une salle.
+201	Touchez l'arme, puis une case. Touchez l'arme à nouveau pour annuler. Un coup manqué coûte quand même le tour.
+202	Touchez le chemin à droite. C'est ainsi que commence une expédition.
+203	Clic gauche. Un coup manqué coûte quand même le tour.
+204	Cliquez sur le chemin à droite. C'est ainsi que commence une expédition.
+205	Filtre : {0}
+206	Tri : {0}
+207	Tout
+208	Armes
+209	Équipement
+210	Tel quel
+211	Nom
+212	Rareté
+213	Rechercher
+214	{0} Le portail vers la base est ouvert.
+215	Une salle calme. Quelque chose attend sur la case marquée.
+216	Les portes ont claqué. Battez les monstres pour sortir.
+217	Cette salle n'est pas encore ouverte.
+218	Le téléporteur ne fonctionne que depuis une salle qui en a un.
+219	Téléporteur indisponible.
+220	Le téléporteur est fermé tant qu'un ennemi vit.
+221	Cette salle n'a pas de téléporteur.
+222	Le téléporteur vous a emmené dans une autre salle.
+223	Carte de l'étage
+224	Téléporteurs ouverts : {n}
+225	Cliquez sur une autre salle avec téléporteur
+226	Trouvez une autre salle avec téléporteur
+227	Tab — fermer
+228	Contrat rempli
+229	+{n} or dans votre sac
+230	Exploit : {name}
+231	Contrat accompli
+232	Toujours
+233	Niveau
+234	Niveau le plus élevé réussi. Tous les joueurs du jeu sont listés.
+235	Cette semaine
+236	Niveau le plus élevé réussi cette semaine. Remis à zéro chaque lundi.
+237	Tueurs
+238	Monstres
+239	Monstres tués cette semaine. Remis à zéro chaque lundi.
+240	{h} h {m} min
+241	{m} min
+242	{n} prêts
+243	Nouveaux contrats dans {time}.
+244	{n} or
+245	Réclamé
+246	{done} exploits sur {all}. Chacun rapporte de l'or une fois.
+247	Obtenu
+248	Verrouillé
+249	Rang
+250	Vous
+251	Chargement du classement.
+252	Personne dans ce classement pour l'instant.
+253	Affichage de ce navigateur en attendant le serveur.
+254	Aucune descente réussie pour l'instant.
+255	Contrats
+256	Exploits
+257	Classements
+258	Étourdissement
+259	Passe le tour. Les recharges s'arrêtent. Un nouvel étourdissement ne se cumule pas : le plus long est gardé. Le tour où un bouclier se brise ne consomme pas d'étourdissement.
+260	Racines
+261	Ne peut ni marcher ni utiliser Blink. Attaques et sorts sont permis. Ce n'est pas un étourdissement. Le compte continue pendant un étourdissement.
+262	En fin de manche, dégâts de feu, puis le compteur −1. Une case de feu renouvelle la durée.
+263	Cumuls. En fin de manche, dégâts de poison égaux au nombre de cumuls. Un cumul tombe tous les 2 tours. Une nouvelle dose ou une case de poison ajoutent des cumuls et rouvrent la fenêtre. À la fin de la fenêtre, les cumuls se consument.
+264	Huile
+265	Les dégâts non physiques sont plus forts tant que cela dure. L'huile elle-même ne fait pas de dégâts. Une case d'huile renouvelle la durée.
+266	Les dégâts physiques sont plus forts tant que cela dure. Une case d'eau renouvelle la durée.
+267	Prise
+268	Le tour est passé jusqu'à ce que le noyé lance. Il n'attrape pas le héros. Étourdir la cible ou la mort du noyé met fin à la prise.
+269	Charme
+270	Le Murmure d'os marque la cible. Quand la cible meurt, le murmure frappe de glace autour du cadavre.
+271	Bouclier de feu
+272	Les dégâts reçus vont d'abord au bouclier. Le feu n'use pas la durabilité et n'atteint pas la santé. L'eau use le double. Le reste, un pour un. À zéro, le reste du coup va à la santé. Il prend fin quand la durabilité ou les impulsions sont épuisées.
+273	Blizzard
+274	Bascule sans durée. En fin de manche, les monstres dans un carré de 5×5 subissent des dégâts d'eau et les cases deviennent de l'eau. Chaque impulsion coûte du mana. Sans assez de mana, le blizzard s'éteint et ne frappe pas cette fois.
+275	Jauge
+276	Le niveau monte de 1 quand un bouclier se brise. Les dégâts gagnent niveau × pas. Le pas est 0 pour l'instant, donc les dégâts ne changent pas.
+277	Sommeil
+278	Se soigne jusqu'à la santé pleine. Briser le bouclier le réveille. Il s'endort une fois, quand la santé passe sous la moitié.
+279	Vampirisme
+280	Se soigne d'une part des dégâts qu'il vient d'infliger. Un cumul par acolyte qui maintient l'aura sur l'attaquant. Étourdissement, silence ou un autre sort retirent cette aura.
+281	Partir
+282	Prier
+283	Rend {heal} % des PV max.
+284	Offrande de sang
+285	Perdez {blood} % des PV actuels. Gagnez {gold} or.
+286	Acheter un breuvage
+287	Payez {price} or de cette expédition. Rend {heal} % des PV max.
+288	Épuisé.
+289	Pas assez d'or de cette expédition.
+290	L'ouvrir
+291	{luck} % de chances d'obtenir {gold} or. Sinon, un piège : perdez {trap} % des PV max.
+292	Sanctuaire oublié
+293	De vieilles bougies brûlent encore devant un autel usé.
+294	Colporteur errant
+295	Un colporteur encapuchonné vend des breuvages contre les pièces trouvées ici-bas.
+296	Coffre étrange
+297	Un coffre sans un grain de poussière. Quelqu'un veut qu'on l'ouvre.
+298	Le sanctuaire vous soigne : +{n} PV.
+299	L'autel boit. {n} or apparaît.
+300	Vous buvez le breuvage : +{n} PV.
+301	Le coffre contient {n} or.
+302	Un piège ! Vous perdez {n} PV.
+303	\n{0}/{1}. R recharge. Le clic gauche recharge un chargeur vide.
+304	{0} Clic gauche sur une case pour attaquer.{1}
+305	{0} charges. Clic droit, puis clic gauche sur une case allumée. Un autre clic droit annule.
+306	{0} : vide
+307	Blink {0}
+308	{0} : visez avec le curseur.
+309	{0} : choisissez une case.
+310	Recharger
+311	Tourner
+312	Attendre
+313	Fermer la carte
+314	Le portail vers la base est ouvert.
+315	L'expédition est terminée
+316	Vers la base
+317	Compétence annulée.
+318	Pause
+319	Plein écran
+320	Le menu s'ouvre après la leçon. Appuyez sur Passer pour la terminer et continuer à jouer.
+321	Menu
+322	Reprendre
+323	Abandonner
+324	Blink
+325	Blink annulé.
+326	Blink épuisé.
+327	Choisissez une case de Blink avec le bouton gauche.
+328	Attendez que le tour finisse de s'afficher.
+329	Case vide. Équipez une compétence dans l'inventaire.
+330	Aucun monstre dans le losange de Blink.
+331	Aucune case dans le losange de Blink.
+332	Frappe
+333	Résiste
+334	Cette salle n'a pas de téléporteur
+335	Téléporteur indisponible
+336	Le téléporteur est fermé tant qu'un ennemi vit
+337	L'expédition est terminée.
+338	La pièce est sur le marché au niveau 0 : {0}
+339	{0} La pièce attend dans votre sac.
+340	{0} L'or attend sur le marché ; récupérez-le dans Mes lots.
+341	Joueur {0}
+342	{0} min
+343	{0} h {1} min
+344	Le marché n'a pas répondu.
+345	Les armes restent dans votre sac.
+346	Le marché a refusé la pièce.
+347	La pièce n'a pas atteint le marché.
+348	Indiquez un prix d'au moins 1.
+349	Choisissez combien d'or vendre.
+350	L'or se vend par piles à prix fixe.
+351	Pas assez d'or.
+352	Le marché a refusé l'or.
+353	Aucun or n'attend sur le marché.
+354	Le marché a gardé l'or.
+355	Sac
+356	Sections de l'inventaire
+357	Vendre : choisissez une pièce de votre sac. Elle part au marché avec son affûtage ; les pièces portées et les armes restent avec vous.
+358	Fixez un prix ou lancez une enchère qui revient à la meilleure offre. Les lots durent 12, 24 ou 48 heures.
+359	Les acheteurs paient en jetons Into the Delve. Les achats arrivent dans votre sac ; les enchères terminées et les retours se récupèrent dans Mes lots.
+360	Confirmer
+361	Annuler
+362	Salle à colonnes
+363	Galerie des niches
+364	Salle en croix
+365	Éboulement
+366	Niveau {0}
+367	{0} objets + 1 objet avec {1} % de chances
+368	+{0} % de PV et de dégâts des monstres
+370	Mana
+371	Recharge
+373	Niveau {0} réussi
+374	Vous êtes tombé au niveau {0}
+375	Vous avez quitté le niveau {0}
+376	{0} pièces
+377	{0} or
+378	Vous avez rapporté {0}.
+379	+{0} or
+380	{0} dans le sac
+381	Nouveau · {0}
+382	Vous n'avez rien rapporté cette fois.
+383	une pièce
+384	Nouveau
+385	Continuer
+386	Ouvrir l'inventaire
+387	Résist. physique
+388	Résist. au feu
+389	Résist. à la terre
+390	Résist. au poison
+391	Résist. à l'eau
+392	Résist. à la glace
+393	Dégâts physiques
+394	Dégâts de feu
+395	Dégâts de terre
+396	Dégâts de poison
+397	Dégâts d'eau
+398	Dégâts de glace
+399	{0} : touchez où le placer
+400	{0} choisi. Touchez une case ou une cellule d'affûtage, ou touchez-le de nouveau pour {1}.
+401	{0} choisi.
+402	Cela ne va pas là.
+403	Rien ici. Les portes sont ouvertes.
+404	{0} {1} tombé.
+405	 Ennemi abattu. Blink +1.{0}
+406	Le butin. Or.
+407	Le butin.
+408	Le coffre s'ouvre.
+409	Le portail s'ouvre.
+410	Le héros est étourdi.
+411	Objet brisé.
+412	Le monstre mord au corps à corps.
+413	Le chien prépare une charge.
+414	Le gobelin marque un bond.
+415	Le chien de cendre marque une ruée.
+416	L'araignée marque un crachat.
+417	Le cadavre prépare un bond.
+418	Le golem arme une pierre.
+419	Le suceur de sang dort et se soigne.
+420	Le suceur de sang a fondu sur sa proie.
+421	Le squelette lève son épée.
+422	L'esprit marque une case.
+423	Le champignon a libéré une spore.
+424	La spore gonfle.
+425	La braise a disparu.
+426	La braise est revenue à sa place.
+427	La braise marque une case.
+428	Le ver s'est enfoui.
+429	Le sol tremble sous le héros.
+430	L'acolyte fait surgir des pointes.
+431	Le coffre a lancé sa langue.
+432	La gargouille s'est envolée.
+433	La gargouille marque une pierre.
+434	La gargouille vient se poser.
+435	Le noyé a fait jaillir des geysers.
+436	Le noyé a saisi une créature.
+437	Le murmure a charmé un monstre.
+438	Le murmure a fait tomber la grêle.
+439	Le murmure vise un rayon.
+440	L'automate marque un échange.
+441	L'automate pose un tonneau.
+442	L'échange ne trouve personne.
+443	L'échange échoue. La cible ne peut pas bouger.
+444	L'automate a échangé sa place.
+445	{0} Le coffre s'ouvre.
+446	{0} Or.
+447	{0} n'a rien touché. Le tour est quand même dépensé.{1}{2}
+448	Tour.
+449	Les portes restent fermées tant qu'un monstre vit.
+450	Des pointes vous clouent les jambes. Vous ne pouvez pas marcher.
+451	Pas.
+452	 Le tonneau éclate.
+453	Cette arme ne se recharge pas.
+454	Chargeur plein.
+455	Recharge.
+456	Attente.
+457	Blink.
+458	Or.
+459	Le monde n'a pas bougé.
+460	Le squelette a frappé.
+461	La pierre du golem est tombée.
+462	L'araignée a craché du poison.
+463	Le cadavre a éclaté en poison.
+464	La langue n'a rien attrapé.
+465	La langue a attrapé le héros.
+466	La langue a attrapé un monstre.
+467	Des pointes ont bloqué le sol.
+468	Rayon de glace.
+469	Le noyé a lancé la créature.
+470	La spore a éclaté.
+471	La braise s'est embrasée tout près.
+472	Le ver a refait surface.
+473	Le chien a chargé.
+474	Le chien de cendre s'est rué.
+475	Le gobelin a frappé.
+476	Le gobelin a bondi.
+477	L'esprit a frappé depuis son saut.
+478	L'esprit est apparu.
+479	La gargouille s'est posée.
+480	Une pierre tombée d'en haut.
+481	Geyser.
+482	Grêle.
+483	Fin de l'étourdissement. Bouclier restauré.
+484	{0} : encore {1}.
+485	Décharge.
+486	Bouclier de feu.
+487	Flèche empoisonnée.
+488	Séisme.
+489	Éclat de glace.
+490	Case vide.
+491	Blizzard activé.
+492	Blizzard désactivé.
+493	La fiche n'indique pas d'élément.
+494	Choisissez une direction.
+495	Cette case n'est pas valide.
+496	Pas assez de mana.
+497	Terminez {n} expéditions
+498	Réussissez {n} étage
+499	Réussissez {n} étages
+500	Tuez {n} monstres
+501	Tuez {n} monstres rares
+502	Rapportez {n} or
+503	Ouvrez {n} coffres
+504	Visitez {n} salle d'événement
+505	Réussissez un étage de niveau 3 ou plus
+506	Premier sang
+507	Tuez un monstre
+508	La sortie
+509	Réussissez un étage
+510	Tueur
+511	Boucher des profondeurs
+512	Chasseur de raretés
+513	Plus profond
+514	Réussissez le niveau {n}
+515	Vers les ténèbres
+516	Marcheur de l'abîme
+517	Thésauriseur
+518	Crochete-serrures
+519	Vagabond
+520	Visitez {n} salles d'événement
+521	Pierre à aiguiser
+522	Affûtez {n} fois
+523	Habitué de la guilde
+524	Remplissez {n} contrats quotidiens
+525	Vétéran
+526	Chien d'os
+527	Squelette de chien
+528	Araignée des cavernes
+529	Araignée velue aux yeux rouges
+530	Cadavre pourri
+531	Zombie voûté
+532	Éclat de golem
+533	Petit golem de pierre
+534	Suceur de sang
+535	Chauve-souris
+536	Vase de crypte
+537	Vase verte avec un crâne à l'intérieur
+538	Garde squelette
+539	Squelette à l'épée courte
+540	Esprit pâle
+541	Fantôme en lambeaux
+542	Gobelin fouisseur
+543	Gobelin à la dague
+544	Champignon
+545	Créature champignon
+546	Braise
+547	Petit diablotin de feu
+548	Ver des tombes
+549	Ver segmenté à gueule béante
+550	Acolyte
+551	Cultiste encapuchonné
+552	Chien de cendre
+553	Chien démoniaque craquelé par la chaleur
+554	Faux coffre
+555	Mimique
+556	Gargouille
+557	Petite gargouille
+558	Noyé
+559	Noyé boursouflé emmêlé dans les algues
+560	Murmure d'os
+561	Squelette au bâton
+562	Automate riveté
+563	Petit robot riveté de laiton et de fer, à l'œil de verre, un râtelier à tonneaux sur le dos
+564	Spore
+565	Spore de champignon
+566	Cette pièce n'existe plus.
+567	Niveau 20. L'affûtage est fermé.
+568	Croc fêlé
+569	Éclat de côte
+570	Boucle usée
+571	Insigne terne
+572	Tendon sec
+573	Lambeau de cape
+574	Tesson d'argile
+575	Rivet rouillé
+576	Jeton usé
+577	Bouton d'os
+578	Écharde de cercueil
+579	Caillou trouble
+580	Ceinture de tendon
+581	Fiole d'éther
+582	Anneau de croc
+583	Perle de sort
+584	Plaque d'os
+585	Charbon d'âtre
+586	Sceau d'argile
+587	Bouchon de cire
+588	Éclat d'écaille
+589	Perle de givre
+590	Ruban d'esprit
+591	Éclat de chance
+592	Éclat de part
+593	Pointe de frappe
+594	Étincelle de feu
+595	Caillou de veine
+596	Dent de bile
+597	Goutte d'eau
+598	Éclat de glace
+599	Cire de tendon
+600	Écaille d'éther
+601	Croc de givre
+602	Ruban de sort
+603	Chance d'os
+604	Part d'âtre
+605	Pointe d'argile
+606	Étincelle de cire
+607	Caillou d'écaille
+608	Bile de givre
+609	Goutte de ruban
+610	Éclat de chance fin
+611	Part de tendon
+612	Pointe d'éther
+613	Étincelle de croc
+614	Caillou de sort
+615	Bile d'os
+616	Goutte d'âtre
+617	Éclat d'argile fin
+618	Givre de tendon
+619	Pointe de tendon et d'argile
+620	Étincelle d'éther et de cire
+621	Caillou de croc et d'écaille
+622	Bile de sort et de givre
+623	Goutte d'os et de ruban
+624	Éclat d'âtre et de chance
+625	Part de tendon et d'argile
+626	Pointe d'éther et de cire
+627	Étincelle de croc et d'écaille
+628	Caillou de sort et de givre
+629	Bile d'os et de ruban
+630	Goutte d'âtre et de chance
+631	Éclat d'argile et de part
+632	Pointe de tendon et de cire
+633	Étincelle d'éther et d'écaille
+634	Caillou de croc et de givre
+635	Bile de sort et de ruban
+636	Goutte d'os et de chance
+637	Éclat d'âtre et de part
+638	Bile de croc et de givre
+639	Fiole de pourriture
+640	Perle du murmure
+641	Sceau de cire
+642	Pointe affûtée
+643	Boucle d'oreille lourde
+644	Poussière de charbon
+645	Cerceau de crypte
+646	Brassard de garde
+647	Capuche d'araignée
+648	Chapelet d'acolyte
+649	Cendre de chien
+650	Carapace d'os
+651	Peau hérissée
+652	Cape de braises
+653	Bottes de fouisseur
+654	Gants d'aiguiseur
+655	Amulette d'os
+656	Anneau de tendon
+657	Masque d'esprit
+658	Collier de chien
+659	Bourse à champignons
+660	Bandages de ver
+661	Miroir du murmure
+662	Écaille de noyé
+663	Boucle d'oreille de gobelin
+664	Couronne de crypte
+665	Cœur de braise
+666	Croc de mimique
+667	Aile de garde
+668	Bâton du murmure
+669	Carapace de noyé
+670	Œil d'araignée
+671	Cœur de golem
+672	Une cible : le premier monstre sur la ligne, jusqu'à 2 cases. Le coup fait 80 de {0}. Les deux cases devant vous deviennent {1}.
+673	Épée
+674	Trois cases droit devant. Chaque monstre qui s'y trouve est touché.
+675	Hache
+676	Les huit cases voisines, diagonales comprises. Une cible subit 100. Chaque cible en plus réduit ce coup de 10. Huit cibles subissent 30 chacune.
+677	de 100 à 30
+678	Lames jumelles
+679	Une case devant. Les deux lames frappent cette cible. Deux coups de 50.
+680	50, deux fois
+681	Lance
+682	Deux cases en ligne. Chaque monstre dessus est touché. La case proche subit 60. La case lointaine subit 100.
+683	60 près, 100 loin
+684	Pistolet
+685	Une cible : le premier monstre sur la ligne, jusqu'à 3 cases. Chargeur de 3, puis rechargement.
+686	Fusil
+687	Chaque monstre sur la ligne, jusqu'à 4 cases, subit 80. Chargeur de 3, puis rechargement.
+688	Fusil à pompe
+689	La case juste devant, et trois cases en travers au pas suivant. La case de devant subit 180. Chaque case du pas suivant subit 80. Chargeur de 2, puis rechargement.
+690	180 devant, 80 au-delà
+691	Peu commun
+692	Rare
+693	Épique
+694	Dégâts {0} ou {1}.
+695	Dégâts {0}.
+696	Recharge {0}.
+697	{0} Mana {1}. {2}
+698	{0} {1} Niveau {2}.
+699	Décharge
+700	Un monstre dans le losange de Blink. Si aucun autre monstre n'est à côté de lui, il subit le coup de feu complet. Sinon, lui et ces voisins subissent le coup de feu réduit, cinq monstres au plus. Les voisins en trop sont ignorés. Pas de cases élémentaires.
+701	Sur vous pendant cinq fins de manche. À chaque fin, chaque monstre à côté de vous subit des dégâts de feu. La première impulsion est la fin du tour de lancement, et elles continuent même si vous êtes étourdi. Le bouclier prend les dégâts avant votre santé. Durabilité 100. L'eau l'use deux fois, le feu pas du tout, le reste un pour un. À zéro, le reste du coup vous atteint. Il prend fin après la cinquième impulsion même s'il reste de la durabilité.
+702	Bascule. Ne coûte pas le tour et n'a pas de recharge. Tant qu'il est actif, en fin de chaque manche, chaque monstre dans le 5×5 autour de vous subit des dégâts d'eau et ces cases deviennent de l'eau. L'impulsion coûte du mana. Si vous ne pouvez pas payer, la tempête s'arrête et ne frappe pas. Rebasculez pour l'arrêter aussitôt. Vous pouvez encore attaquer ou marcher le tour où vous basculez.
+703	Flèche empoisonnée
+704	Choisissez une des quatre directions, pas une case. Le rayon avance jusqu'au premier monstre ou à une case sans sol. Il ne transperce pas. Le monstre subit des dégâts de poison à la santé et un cumul de poison, la même fenêtre qu'une case de poison. Les dégâts ne deviennent pas des cumuls et le rayon ne laisse pas de case de poison. Un rayon vide coûte quand même le tour. L'immunité au poison bloque le coup et le cumul.
+705	Séisme
+706	Une case dans le losange de Blink. Pendant quatre fins de manche, chaque monstre dans le 3×3 subit des dégâts de terre, puis ces cases deviennent de l'huile. La première impulsion est la fin du tour de lancement, et elles continuent même si vous êtes étourdi. Pas de mana par impulsion. Le bonus de l'huile s'applique au coup suivant, pas à ces dégâts. Une nouvelle salle efface la zone.
+707	Éclat de glace
+708	Une case dans le losange de Blink. Retire toutes les cases de glace du 3×3 autour. Ne place pas de nouvelle glace. Si un monstre se tient sur la case choisie, il subit des dégâts de glace pour chaque case de glace retirée. Les voisins ne sont pas touchés. La glace disparaît avant le coup, donc être sur la glace n'étourdit pas. S'il n'y avait pas de glace, le tour est quand même dépensé et le coup vaut zéro.
+709	Pas de recharge.
+710	Vie et mana
+711	Combat
+712	Critique et esquive
+713	Coût des compétences
+714	Résistances
+715	Puissance des états
+716	Crypte
+717	Catacombes
+718	Carrefour
+719	Oubliette
+720	Rotonde
+721	Faille
+722	Grotte
+723	Losange
+724	Puits
+725	Corniches
+726	Bâton de feu
+727	Bâton de terre
+728	Bâton d'eau
+729	Bâton de poison
+730	Bâton de glace
+731	feu
+732	terre
+733	eau
+734	poison
+735	glace
+736	huile
+737	Commun
+738	Légendaire
+739	PV
+740	PM
+741	Haut
+742	Bas
+743	Gauche
+744	Droite
+745	Plein écran
+746	Quitter

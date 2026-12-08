@@ -263,13 +263,13 @@
 
 /* ---------- Геймпад: видимая рамка фокуса */
 
-.dungeon-pad .dungeon :focus {
+.dungeon-gamepad .dungeon :focus {
   outline: calc(3 * var(--hud)) solid #f2d58a;
   outline-offset: calc(2 * var(--hud));
   box-shadow: 0 0 calc(16 * var(--hud)) rgba(242, 213, 138, 0.55);
 }
 
-.dungeon-pad .dungeon-hot-label:focus {
+.dungeon-gamepad .dungeon-hot-label:focus {
   color: #fff4dc;
   background: rgba(44, 34, 20, 0.85);
 }

@@ -133,9 +133,11 @@ inventing ids.
 - The player market is the iDos server marketplace (`game/market.ts`, `game/market-view.ts`); the
   title side is `scripts/market-catalog.ts`, `scripts/market-cloud-code.js` and
   `scripts/market-title-config.json`. Details: `docs/feature-history/market.md`.
+- The game speaks 10 languages: code writes English, `game/dom-i18n.ts` translates the screen.
+  A new player-visible string needs translations: `scripts/i18n/` (see `docs/feature-history/i18n.md`).
 - Room rules live in `src/modules/room/game/sim/` (one file per layer, each under ~400 lines);
   `game/sim.ts` is the only entry point. `npm test` runs the rule tests, `npm run check` runs
-  typecheck, tests and build.
+  typecheck, tests, build and the browser UI check (`npm run check:ui`, needs Playwright).
 
 ## Feature history — how this project remembers
 

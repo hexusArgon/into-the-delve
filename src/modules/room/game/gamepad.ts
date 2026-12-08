@@ -121,9 +121,18 @@ function moveFocus(root: HTMLElement, dir: Dir): void {
 
 function focus(node: HTMLElement): void {
   if (!node.hasAttribute("tabindex") && !(node instanceof HTMLButtonElement) && !(node instanceof HTMLInputElement)) node.tabIndex = -1;
-  node.focus({ preventScroll: false });
-  node.scrollIntoView({ block: "nearest", inline: "nearest" });
-  document.documentElement.classList.add("dungeon-pad");
+  node.focus({ preventScroll: true });
+  // Листаем только настоящие списки: сцена меню — overflow hidden, её сдвиг уводит картинку с подписями.
+  if (scrollParent(node)) node.scrollIntoView({ block: "nearest", inline: "nearest" });
+  document.documentElement.classList.add("dungeon-gamepad");
+}
+
+function scrollParent(node: HTMLElement): HTMLElement | null {
+  for (let el = node.parentElement; el; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    if (/(auto|scroll)/.test(style.overflowY + style.overflowX) && el.scrollHeight > el.clientHeight + 1) return el;
+  }
+  return null;
 }
 
 function press(root: HTMLElement): void {
@@ -280,6 +289,6 @@ export function armGamepad(root: HTMLElement, room: () => PadRoom | null): void 
   window.addEventListener("gamepadconnected", start);
   window.addEventListener("gamepaddisconnected", release);
   // Мышь или палец снова в деле: прячем рамку фокуса геймпада.
-  window.addEventListener("pointermove", () => document.documentElement.classList.remove("dungeon-pad"), { passive: true });
+  window.addEventListener("pointermove", () => document.documentElement.classList.remove("dungeon-gamepad"), { passive: true });
   if ([...(navigator.getGamepads?.() ?? [])].some(Boolean)) start();
 }

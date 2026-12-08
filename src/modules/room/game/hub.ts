@@ -36,7 +36,7 @@ import type { IDosGamesClient } from "@idosgames/core";
 import { bindAccount, loadBoard, marketSession, openCloud, submitRun, tokenBalance } from "./cloud.ts";
 import { grantPersonalGear, keepPersonalGear } from "./personal-gear.ts";
 import { storageLayout, storageScroll } from "./storage.ts";
-import { RoomController } from "./controller.ts";
+import type { RoomController } from "./controller.ts";
 import { installDungeonMusic } from "./music.ts";
 import { openSettings } from "./settings-view.ts";
 import { HERO_CRIT_CHANCE, HERO_HP } from "./rules.ts";
@@ -58,8 +58,9 @@ import menuUrl from "../../../../assets/menu-depart.webp";
 import { claimQuest, claimableCount, recordHone, recordRun, refreshFeats, type MetaNews } from "./meta.ts";
 import { showMetaNews } from "./toast.ts";
 import { armUiClicks, playUi } from "./ui-sound.ts";
-import { languageReady, onLanguageChange, t } from "./i18n.ts";
+import { languageReady, onLanguageChange, t, translateText } from "./i18n.ts";
 import { armGamepad } from "./gamepad.ts";
+import { translateDom } from "./dom-i18n.ts";
 import { firstHint } from "./first-hint.ts";
 import "./ui.css";
 import "./hub-ux.css";
@@ -105,9 +106,19 @@ function wornAbilities(loadout: Loadout): (RunAbility | null)[] {
 
 const SLOTS = 4;
 
+/** Комната боя грузится отдельным файлом: хаб открывается, не дожидаясь движка боя. */
+let Room: typeof RoomController | null = null;
+let roomLoad: Promise<typeof RoomController> | null = null;
+function roomCode(): Promise<typeof RoomController> {
+  roomLoad ??= import("./controller.ts").then((code) => (Room = code.RoomController));
+  return roomLoad;
+}
+
 /** Классическое меню: забег, инвентарь, аукцион. Weapons и слоты — окно инвентаря. */
 export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRunning: (running: boolean) => void; destroy: () => void } {
   if (account) bindAccount(account);
+  // Движок боя качается сразу, параллельно с картинками: к первому «Спуску» он уже готов.
+  void roomCode();
   let room: RoomController | null = null;
   let wantRun = false;
   let alive = true;
@@ -188,9 +199,13 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
   };
 
   const openLesson = (step: LessonStep): void => {
+    if (!Room) {
+      void roomCode().then(() => alive && openLesson(step));
+      return;
+    }
     lesson = step;
     room?.destroy();
-    room = new RoomController(host, showMenu, "sword", EMPTY_GEAR, {
+    room = new Room(host, showMenu, "sword", EMPTY_GEAR, {
       step,
       skip: endLesson,
       finish: chooseWeapon,
@@ -313,7 +328,11 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
 
   const showRoom = (picked = 0): void => {
     if (!alive) return;
-    room = new RoomController(
+    if (!Room) {
+      void roomCode().then(() => showRoom(picked));
+      return;
+    }
+    room = new Room(
       host,
       showMenu,
       equippedWeaponId(loadout) ?? "sword",
@@ -340,6 +359,7 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
   host.style.overflow = "hidden";
   armUiClicks(host);
   armGamepad(host, () => room);
+  translateDom();
   const stopLanguage = onLanguageChange(() => {
     // Новый язык: перерисовать хаб, если он на экране. Бой и окна возьмут его при следующем открытии.
     if (!room && host.dataset.screen === "menu") paintHub();
@@ -1351,7 +1371,7 @@ function weaponCard(weapon: WeaponDef, catalogId: string, level: number): HTMLEl
   paintStrike(diagram, weapon);
   const rules = document.createElement("div");
   rules.className = "dungeon-ability-rules";
-  for (const line of weapon.figure.split(/(?<=\.)\s+/)) {
+  for (const line of translateText(weapon.figure).split(/(?<=[.。])\s*/u).filter(Boolean)) {
     const row = document.createElement("p");
     row.className = "dungeon-ability-rule";
     row.style.borderLeftColor = "#d4bc82";

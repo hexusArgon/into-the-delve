@@ -121,6 +121,7 @@ function rankTable(rows: readonly GuildRow[], unit: string, empty: string): HTML
   for (const row of rows) {
     for (const value of [String(row.rank), row.you && row.name === "You" ? t("You") : row.name, String(row.level)]) {
       const cell = el("div", row.you ? "is-you" : "", value);
+      cell.setAttribute("translate", "no");
       table.append(cell);
     }
   }

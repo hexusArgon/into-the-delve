@@ -46,7 +46,9 @@ export function openSettings(host: HTMLElement, onTutorial?: () => void): void {
     title,
     languageRow(() => {
       close();
-      openSettings(host, onTutorial);
+      // Хаб перерисовался на новом языке: окно открывается заново на новой сцене.
+      const live = host.isConnected ? host : document.querySelector<HTMLElement>(".dungeon-scene");
+      if (live) openSettings(live, onTutorial);
     }),
     channelRow(t("Music"), musicEnabled, setMusicEnabled, musicVolume, setMusicVolume),
     channelRow(t("Sounds"), sfxEnabled, setSfxEnabled, sfxVolume, setSfxVolume, () => {

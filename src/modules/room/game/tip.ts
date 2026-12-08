@@ -1,3 +1,4 @@
+import { language, translateText } from "./i18n.ts";
 import { TEXT_FONT } from "./fonts.ts";
 import { labelWithIcon } from "./stat-icons.ts";
 import type { AbilityView } from "../data/hero-abilities.ts";
@@ -269,7 +270,9 @@ function abilityCard(view: AbilityView): HTMLElement {
 
   const rules = document.createElement("div");
   rules.className = "dungeon-ability-rules";
-  for (const line of view.lines) {
+  // Перевод до разбивки: строки правил режутся на подсвеченные числа и тогда не узнаются целиком.
+  const lines = language() === "en" ? view.lines : translateText(view.lines.join(" ")).split(/(?<=[.。])\s*/u).filter(Boolean);
+  for (const line of lines) {
     const row = document.createElement("p");
     row.className = "dungeon-ability-rule";
     row.style.borderLeftColor = tone;

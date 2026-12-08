@@ -27,6 +27,11 @@ worth sharpening and keeping, and the player-owned token gives them a market.
 - Elements matter: fire, oil, poison, water and ice leave puddles on the floor, and some of them
   spread to the neighbouring cells.
 - Gear and abilities drop in the dungeon. Two copies of an item sharpen into a stronger one.
+- Some floors hide a quiet room: a shrine, a wandering peddler or a strange chest.
+- The Guild gives three contracts a day, pays gold for feats and ranks every player by depth and
+  by monsters slain this week.
+- Ten languages (English, Русский, Español, Português, Deutsch, Français, Türkçe, 简体中文, 日本語,
+  한국어), picked in Settings.
 
 ### Controls
 
@@ -40,6 +45,10 @@ worth sharpening and keeping, and the player-owned token gives them a market.
 | Wait a turn / reload a gun | X / R | Wait / Reload buttons |
 | Open a chest, take the portal | Space | Tap the chest or portal |
 | Map, character sheet, menu | Tab, I, Esc | Minimap, portrait, Pause |
+
+A gamepad works too: stick to move, A to strike or confirm a cell, B to cancel, X to wait, Y to
+reload, RB for Blink, LB to open, RT + A/B/X/Y for abilities, Back for the map, Start for the menu.
+The full layout is in Settings.
 
 ## Solana
 
@@ -89,8 +98,12 @@ Requires Node.js 22.18 or newer.
 npm install
 npm run dev      # http://127.0.0.1:5180 — the dungeon opens directly, no sign-in
 npm test         # rule tests
-npm run check    # typecheck + tests + production build
+npm run check    # typecheck + tests + production build + browser UI check
 ```
+
+The UI check (`npm run check:ui`) opens the built game in Chromium; it needs
+`npm i -D playwright && npx playwright install chromium` and is skipped without it.
+Translations live in `scripts/i18n/`; `npm run i18n` rebuilds the language tables.
 
 On the published address the game asks you to sign in first. To use the backend locally, put
 `VITE_IDOS_TITLE_ID=H406PWM7` in `.env.local`.
@@ -105,6 +118,8 @@ and writes WebP and MP3 into `assets/`.
 2. Replace the drawn placeholder icons with painted art when image credits are available
    (`scripts/draw-item-icons.py` skips any icon that already has a source in `art/items`).
 3. Server-side checks for drops and leaderboard scores.
+4. Contract, feat and event-room numbers are drafts for the designer (`data/meta.ts`,
+   `game/event-room.ts`).
 
 ## Links
 
