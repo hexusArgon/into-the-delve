@@ -1,0 +1,745 @@
+0	Verlies
+1	Interagieren
+2	Inventar · {0} neu
+3	St. {0}
+4	Erfolg. Stufe {0}.
+5	{0} abgelegt.
+6	{0} weitere Werte stehen auf 0. Ausrüstung bringt sie.
+7	Inventar, Auktion und Gilde öffnen sich nach deinem ersten Abstieg. Drücke Überspringen, um sie jetzt zu öffnen.
+8	Abstieg
+9	Auktion
+10	Gilde
+11	Inventar
+12	Aufträge bereit zum Abholen
+13	Einstellungen
+14	Überspringen
+15	Marktstücke behalten die Stufe, mit der sie gekauft wurden.
+16	Dasselbe Stück kann nicht zweimal gewählt werden.
+17	Das ist keine Kopie.
+18	Fähigkeit
+19	Schärfen
+20	Ergebnis
+21	Gegenstand
+22	Kopie
+23	Ziehe einen Gegenstand und eine Kopie in die Felder.
+24	Fehlgeschlagen. Gegenstand und Kopie sind weg.
+25	Das passt nicht in dieses Feld.
+26	Abgelegt.
+27	Angelegt.
+28	Zurück
+29	Stück
+30	Ausrüstung
+31	Leer
+32	Leeres Feld. Lege einen Gegenstand aus dem Lager an.
+33	Leeres Feld.
+34	Lager
+35	Hier liegen Ausrüstung und Fähigkeiten. Angelegte Stücke bleiben in den Feldern links.
+36	Alle sechs Felder sind belegt.
+37	Alle Fähigkeitsfelder sind belegt.
+38	Gold
+39	Münzen, die aus dem Verlies zur Basis gebracht wurden.
+40	Kein Bonus.
+41	Schaden
+42	Schaden
+43	Reichweite
+44	Magazin
+45	Keine
+46	Treffer
+47	Fähigkeiten
+48	Leeres Feld. Nimm eine Fähigkeit aus dem Lager.
+49	Fähigkeit abgelegt.
+50	Held
+51	Körper
+52	Max. LP
+53	Max. MP
+54	Kraft
+55	Waffenkraft
+56	Fähigkeitskraft
+57	Widerstand
+58	Physisch
+59	Feuer
+60	Erde
+61	Gift
+62	Wasser
+63	Eis
+64	Chance
+65	Ausweichen
+66	Kritchance
+67	Kritschaden
+68	Bonusschaden
+69	Gold ×{0}
+70	Preis {0}
+71	Gebot {0} · {1} Gebote
+72	Ab {0}
+73	Meine Angebote ({0})
+74	Verkäufer: {0}
+75	Endet in {0}
+76	Du hast {0} {1}; der Server wird ablehnen.
+77	{0} für {1} {2} kaufen?
+78	Kaufen für {0}
+79	Mindestens {0}
+80	{0} {1} auf {2} bieten?
+81	Das Mindestgebot ist jetzt {0}.
+82	Gold, bis zu {0}
+83	Die Handelsgebühr beträgt {0}% des Verkaufs.
+84	Wird es für {0} verkauft, erhältst du
+85	{0} {1} {2} (Gebühr {3}).
+86	{0} den vollen Betrag: {1} {2}.
+87	Bezahlt in {0}.
+88	Gold wartet auf dem Markt: {0}.
+89	Markt wird geladen.
+90	Handelshaus
+91	Markt
+92	Verkaufen
+93	Meine Angebote
+94	So funktioniert der Markt
+95	Angebote anderer Spieler
+96	Noch keine Angebote. Verkaufe als Erster.
+97	Wähle ein Angebot
+98	Festpreisangebote werden sofort verkauft. Auktionen gehen an das höchste Gebot, wenn die Zeit abläuft.
+99	Kaufe.
+100	Gekauft. Das Stück ist in deiner Tasche.
+101	Dein Gebot führt.
+102	Das Gebot wird gehalten, bis du überboten wirst oder die Auktion endet.
+103	Biete.
+104	Gebot abgegeben. Ein überbotenes Gebot kommt zu dir zurück.
+105	Bieten
+106	Aus deiner Tasche
+107	Wird als Stapel verkauft
+108	Auf dem Markt gekauft
+109	In deiner Tasche
+110	Nichts zu verkaufen. Angelegte Stücke und Waffen bleiben bei dir.
+111	Wähle etwas zum Verkaufen
+112	Das Stück verlässt deine Tasche und geht auf den Markt. Die Schärfung bleibt erhalten.
+113	Festpreis
+114	Startgebot
+115	Preis
+116	Preis für den Stapel
+117	Keine Gebühr: Du erhältst den vollen Preis.
+118	Du erhältst
+119	Bezahlt in Into-the-Delve-Token. Die Handelsgebühr wird vom Verkauf abgezogen.
+120	Auf den Markt stellen
+121	Wird auf den Markt gestellt.
+122	Auf dem Markt.
+123	Deine Angebote und Gebote
+124	Auktion beendet
+125	Abholen
+126	Hole ab.
+127	Abgeholt.
+128	Zurücknehmen
+129	Nehme das Angebot zurück.
+130	Das Angebot ist wieder bei dir.
+131	Dein Gebot führt
+132	Überboten
+133	Keine Angebote und keine Gebote.
+134	Rückläufer
+135	Überbotene Gebote und abgelaufene Angebote kommen hierher zurück.
+136	Rückläufer abholen
+137	Hole ab.
+138	Rückläufer abgeholt.
+139	Gold in die Tasche
+140	Hole das Gold.
+141	Das Gold ist in deiner Tasche.
+142	Der Spielermarkt läuft auf dem Server.
+143	Melde dich an, um mit anderen Spielern zu handeln. Deine Ausrüstung und Token bleiben unberührt.
+144	Schließen
+145	Tutorial spielen
+146	Musik
+147	Geräusche
+148	Oberfläche
+149	Lautstärke: {name}
+150	An
+151	Aus
+152	Bildschirmwackeln
+153	Stärke des Bildschirmwackelns
+154	Weniger Bewegung ist an: Der Bildschirm wackelt nicht.
+155	Weniger Bewegung
+156	Kein Wackeln, Rückstoß, Atmen, Flackern oder schwebende Partikel.
+157	Sprache
+158	Gamepad
+159	Stick: gehen. A: angreifen oder Feld bestätigen. B: abbrechen. X: warten. Y: nachladen. RB: Blink. LB: aufheben oder öffnen. RT + A/B/X/Y: Fähigkeiten 1–4. Back: Karte. Start: Menü. In Menüs bewegt der Stick den Fokus, A drückt, B geht zurück.
+160	{0} St. {1}
+161	Statt {0} angelegt
+162	Trefferschaden
+163	ein Stück
+164	Angelegt
+165	Keine Änderung am Helden.
+166	{0} ist auf Stufe {1}, dem Maximum.
+167	Füge jetzt eine Kopie von {0} hinzu. Die Kopie wird verbraucht.
+168	Chance {0}%
+169	Erfolgschance {0} Prozent
+170	Erfolg: Stufe {0} → {1}
+171	Lege ein Stück in Gegenstand und eine Kopie desselben Stücks in Kopie.
+172	Fehlschlag: Beide Stücke gehen verloren.
+173	Deine Tasche und Ausrüstung
+174	Ziehe ein Stück auf den Helden, um es anzulegen. Waffen und Fähigkeiten kommen genauso in ihre Felder.
+175	Schärfen: Lege ein Stück und eine Kopie in die zwei Felder. Erfolg erhöht die Stufe; ein Fehlschlag zerstört beide.
+176	Als neu markierte Stücke stammen aus deinem letzten Abstieg.
+177	Die Gilde
+178	Aufträge: drei Aufgaben pro Tag. Erledige sie im Abstieg und hole das Gold hier ab.
+179	Taten zahlen einmal Gold, sobald du sie erreichst. Ranglisten vergleichen dich mit allen Spielern.
+180	Ein stiller Raum
+181	Hier gibt es keine Monster. Betritt das markierte Feld, um zu sehen, was der Raum bietet. Jede Wahl ist freiwillig.
+182	Verstanden
+183	Ausweichen: {0}
+184	Kritchance: {0}
+185	Kritschaden: {0}
+186	Widerstand: {0}
+187	Charakter
+188	Halte WASD oder die Pfeiltasten. Loslassen hält an. Nach einem Schritt bewegt sich das Monster.
+189	Shift mit WASD oder den Pfeiltasten. Drehen ist kein Zug, und das Monster bewegt sich nicht.
+190	R lädt nach. Die Pistole ist nicht voll, also kostet das den Zug. Eine leere Waffe lädt auch per Linksklick nach.
+191	Rechtsklick wählt ein Feld. Nur gültige Felder leuchten. Klicke eines links an. Ein weiterer Rechtsklick bricht ab und kostet keine Ladung.
+192	X überspringt deine Aktion. Die Welt bewegt sich trotzdem.
+193	Der Biss des Skeletts wird nicht vorher angezeigt. Er trifft den geraden Nachbarn, nicht diagonal. Erledige es.
+194	Wähle eine Waffe zum Ausprobieren. Die Türen öffnen sich, wenn der Feind tot ist. Tab öffnet die Etagenkarte. Diese Lektion ist ein Raum.
+195	Tippe auf einen Pfeil. Der Held geht ein Feld in diese Richtung. Nach einem Schritt bewegt sich das Monster.
+196	Tippe auf Drehen. Der Held dreht sich um 90 Grad im Uhrzeigersinn. Drehen ist kein Zug, und das Monster bewegt sich nicht.
+197	Die Pistole ist nicht voll. Tippe auf die Waffe, um nachzuladen. Das kostet den Zug. Eine leere Waffe lädt nach, wenn du einen Angriff bestätigst.
+198	Tippe auf Blink, dann auf ein leuchtendes Feld. Tippe erneut auf Blink, um abzubrechen. Abbrechen kostet keine Ladung.
+199	Tippe auf Warten. Die Welt bewegt sich trotzdem.
+200	Wähle eine Waffe zum Ausprobieren. Die Türen öffnen sich, wenn der Feind tot ist. Tippe auf die Minikarte für die Etagenkarte und auf ×, um sie zu schließen. Diese Lektion ist ein Raum.
+201	Tippe auf die Waffe, dann auf ein Feld. Tippe erneut auf die Waffe, um abzubrechen. Ein Fehlschlag kostet trotzdem den Zug.
+202	Tippe auf den Pfad rechts. So beginnt ein Abstieg.
+203	Linksklick. Ein Fehlschlag kostet trotzdem den Zug.
+204	Klicke auf den Pfad rechts. So beginnt ein Abstieg.
+205	Filter: {0}
+206	Sortierung: {0}
+207	Alle
+208	Waffen
+209	Ausrüstung
+210	Wie gelagert
+211	Name
+212	Seltenheit
+213	Suchen
+214	{0} Das Portal zur Basis ist offen.
+215	Ein stiller Raum. Auf dem markierten Feld wartet etwas.
+216	Die Türen sind zugefallen. Besiege die Monster, um hinauszukommen.
+217	Dieser Raum ist noch nicht offen.
+218	Der Teleporter funktioniert nur aus einem Raum, der einen hat.
+219	Teleporter nicht verfügbar.
+220	Der Teleporter ist zu, solange ein Feind lebt.
+221	Dieser Raum hat keinen Teleporter.
+222	Der Teleporter hat dich in einen anderen Raum gebracht.
+223	Etagenkarte
+224	Offene Teleporter: {n}
+225	Klicke auf einen anderen Raum mit Teleporter
+226	Finde einen anderen Raum mit Teleporter
+227	Tab — schließen
+228	Auftrag erfüllt
+229	+{n} Gold in deiner Tasche
+230	Tat: {name}
+231	Auftrag erledigt
+232	Gesamt
+233	Stufe
+234	Höchste geschaffte Stufe. Alle Spieler des Spiels werden aufgeführt.
+235	Diese Woche
+236	Höchste Stufe diese Woche. Wird jeden Montag zurückgesetzt.
+237	Schlächter
+238	Monster
+239	Diese Woche erschlagene Monster. Wird jeden Montag zurückgesetzt.
+240	{h} Std. {m} Min.
+241	{m} Min.
+242	{n} bereit
+243	Neue Aufträge in {time}.
+244	{n} Gold
+245	Abgeholt
+246	{done} von {all} Taten. Jede zahlt einmal Gold.
+247	Erreicht
+248	Gesperrt
+249	Rang
+250	Du
+251	Rangliste wird geladen.
+252	Noch niemand auf dieser Rangliste.
+253	Dieser Browser wird gezeigt, bis der Server antwortet.
+254	Noch kein geschaffter Abstieg.
+255	Aufträge
+256	Taten
+257	Ranglisten
+258	Betäubung
+259	Setzt den Zug aus. Abklingzeiten stehen still. Eine neue Betäubung stapelt nicht: Die längere bleibt. Der Zug, in dem ein Schild bricht, verbraucht keine Betäubung.
+260	Wurzeln
+261	Kann nicht gehen oder Blink nutzen. Angriffe und Zauber sind erlaubt. Das ist keine Betäubung. Läuft auch während einer Betäubung.
+262	Am Rundenende Feuerschaden, dann der Zähler −1. Ein Feuerfeld erneuert die Dauer.
+263	Stapel. Am Rundenende Giftschaden in Höhe der Stapelzahl. Alle 2 Züge fällt ein Stapel weg. Eine neue Dosis und ein Giftfeld fügen Stapel hinzu und öffnen das Fenster neu. Am Ende des Fensters verbrennen die Stapel.
+264	Öl
+265	Nichtphysischer Schaden ist stärker, solange es wirkt. Öl selbst macht keinen Schaden. Ein Ölfeld erneuert die Dauer.
+266	Physischer Schaden ist stärker, solange es wirkt. Ein Wasserfeld erneuert die Dauer.
+267	Griff
+268	Der Zug fällt aus, bis der Ertrunkene wirft. Den Helden packt er nicht. Betäubung des Ziels oder der Tod des Ertrunkenen beenden den Griff.
+269	Bann
+270	Das Knochenflüstern markiert das Ziel. Stirbt das Ziel, trifft das Flüstern mit Eis rund um die Leiche.
+271	Feuerschild
+272	Eingehender Schaden trifft zuerst den Schild. Feuer verbraucht keine Haltbarkeit und erreicht nicht die Gesundheit. Wasser verbraucht doppelt. Alles andere eins zu eins. Bei null geht der Rest des Treffers auf die Gesundheit. Er endet, wenn Haltbarkeit oder Ticks aufgebraucht sind.
+273	Schneesturm
+274	Umschalter ohne Dauer. Am Rundenende nehmen Monster in einem 5×5-Quadrat Wasserschaden, und die Felder werden zu Wasser. Der Tick kostet Mana. Ohne genug Mana erlischt der Sturm und trifft diesmal nicht.
+275	Leiste
+276	Die Stufe steigt um 1, wenn ein Schild bricht. Der Schaden steigt um Stufe × Schritt. Der Schritt ist gerade 0, also ändert sich der Schaden nicht.
+277	Schlaf
+278	Heilt sich, bis die Gesundheit voll ist. Ein gebrochener Schild weckt ihn. Er schläft einmal ein, wenn die Gesundheit unter die Hälfte fällt.
+279	Vampirismus
+280	Heilt sich um einen Teil des gerade verursachten Schadens. Ein Stapel von jedem Akolythen, der die Aura über dem Angreifer hält. Betäubung, Schweigen oder ein anderer Zauber beenden diese Aura.
+281	Gehen
+282	Beten
+283	Stellt {heal}% der max. LP wieder her.
+284	Blutopfer
+285	Verliere {blood}% der aktuellen LP. Erhalte {gold} Gold.
+286	Einen Trank kaufen
+287	Zahle {price} Gold aus diesem Abstieg. Stellt {heal}% der max. LP wieder her.
+288	Ausverkauft.
+289	Nicht genug Gold aus diesem Abstieg.
+290	Öffnen
+291	{luck}% Chance auf {gold} Gold. Sonst eine Falle: Verliere {trap}% der max. LP.
+292	Vergessener Schrein
+293	Vor einem abgenutzten Altar brennen noch alte Kerzen.
+294	Wandernder Händler
+295	Ein Händler mit Kapuze verkauft Tränke gegen Münzen, die hier unten gefunden wurden.
+296	Seltsame Truhe
+297	Eine Truhe ohne Staub. Jemand will, dass sie geöffnet wird.
+298	Der Schrein heilt dich: +{n} LP.
+299	Der Altar trinkt. {n} Gold erscheinen.
+300	Du trinkst den Trank: +{n} LP.
+301	Die Truhe enthält {n} Gold.
+302	Eine Falle! Du verlierst {n} LP.
+303	\n{0}/{1}. R lädt nach. Linksklick lädt ein leeres Magazin nach.
+304	{0} Linksklick auf ein Feld greift an.{1}
+305	{0} Ladungen. Rechtsklick, dann Linksklick auf ein leuchtendes Feld. Ein weiterer Rechtsklick bricht ab.
+306	{0}: leer
+307	Blink {0}
+308	{0}: mit dem Cursor zielen.
+309	{0}: wähle ein Feld.
+310	Nachladen
+311	Drehen
+312	Warten
+313	Karte schließen
+314	Das Portal zur Basis ist offen.
+315	Der Abstieg ist vorbei
+316	Zur Basis
+317	Fähigkeit abgebrochen.
+318	Pause
+319	Vollbild
+320	Das Menü öffnet sich nach der Lektion. Drücke Überspringen, um sie zu beenden und weiterzuspielen.
+321	Menü
+322	Weiter
+323	Aufgeben
+324	Blink
+325	Blink abgebrochen.
+326	Blink ist verbraucht.
+327	Wähle ein Blink-Feld mit der linken Taste.
+328	Warte, bis der Zug fertig gezeichnet ist.
+329	Leeres Feld. Lege im Inventar eine Fähigkeit an.
+330	Kein Monster in der Blink-Raute.
+331	Kein Feld in der Blink-Raute.
+332	Trifft mit
+333	Widersteht
+334	Dieser Raum hat keinen Teleporter
+335	Teleporter nicht verfügbar
+336	Der Teleporter ist zu, solange ein Feind lebt
+337	Der Abstieg ist vorbei.
+338	Das Stück ist auf Stufe 0 auf dem Markt: {0}
+339	{0} Das Stück wartet in deiner Tasche.
+340	{0} Das Gold wartet auf dem Markt; hole es unter Meine Angebote zurück.
+341	Spieler {0}
+342	{0} Min.
+343	{0} Std. {1} Min.
+344	Der Markt hat nicht geantwortet.
+345	Waffen bleiben in deiner Tasche.
+346	Der Markt hat das Stück abgelehnt.
+347	Das Stück hat den Markt nicht erreicht.
+348	Nenne einen Preis von mindestens 1.
+349	Wähle, wie viel Gold du verkaufst.
+350	Gold wird in Stapeln zum Festpreis verkauft.
+351	Nicht genug Gold.
+352	Der Markt hat das Gold abgelehnt.
+353	Auf dem Markt wartet kein Gold.
+354	Der Markt hat das Gold behalten.
+355	Tasche
+356	Inventarbereiche
+357	Verkaufen: Wähle ein Stück aus deiner Tasche. Es geht samt Schärfung auf den Markt; angelegte Stücke und Waffen bleiben bei dir.
+358	Setze einen Festpreis oder starte eine Auktion für das höchste Gebot. Angebote laufen 12, 24 oder 48 Stunden.
+359	Käufer zahlen in Into-the-Delve-Token. Gekaufte Stücke landen in deiner Tasche; beendete Auktionen und Rückläufer holst du unter Meine Angebote ab.
+360	Bestätigen
+361	Abbrechen
+362	Säulenhalle
+363	Nischengalerie
+364	Kreuzhalle
+365	Einsturz
+366	Stufe {0}
+367	{0} Gegenstände + 1 Gegenstand mit {1}% Chance
+368	+{0}% LP und Schaden der Monster
+370	Mana
+371	Abklingzeit
+373	Stufe {0} geschafft
+374	Du bist auf Stufe {0} gefallen
+375	Du hast Stufe {0} verlassen
+376	{0} Stücke
+377	{0} Gold
+378	Du hast {0} herausgebracht.
+379	+{0} Gold
+380	{0} in der Tasche
+381	Neu · {0}
+382	Diesmal hast du nichts herausgebracht.
+383	ein Stück
+384	Neu
+385	Weiter
+386	Inventar öffnen
+387	Physischer Widerstand
+388	Feuerwiderstand
+389	Erdwiderstand
+390	Giftwiderstand
+391	Wasserwiderstand
+392	Eiswiderstand
+393	Physischer Schaden
+394	Feuerschaden
+395	Erdschaden
+396	Giftschaden
+397	Wasserschaden
+398	Eisschaden
+399	{0}: tippe, wohin es soll
+400	{0} gewählt. Tippe auf ein Feld oder eine Schärfzelle, oder tippe es erneut an, um {1}.
+401	{0} gewählt.
+402	Das passt dort nicht hin.
+403	Hier ist nichts. Die Türen sind offen.
+404	{0} {1} fallen gelassen.
+405	 Feind besiegt. Blink +1.{0}
+406	Die Beute. Gold.
+407	Die Beute.
+408	Die Truhe öffnet sich.
+409	Das Portal öffnet sich.
+410	Der Held ist betäubt.
+411	Gegenstand zerbrochen.
+412	Das Monster beißt im Nahkampf.
+413	Der Hund setzt zum Sturm an.
+414	Der Goblin markiert einen Sprung.
+415	Der Aschehund markiert einen Ansturm.
+416	Die Spinne markiert einen Spuckangriff.
+417	Die Leiche setzt zum Sprung an.
+418	Der Golem holt mit einem Stein aus.
+419	Der Blutsauger schläft und heilt sich.
+420	Der Blutsauger stieß herab.
+421	Das Skelett hebt sein Schwert.
+422	Der Geist markiert ein Feld.
+423	Der Pilz hat eine Spore freigesetzt.
+424	Die Spore schwillt an.
+425	Die Glut ist verschwunden.
+426	Die Glut ist an ihren Platz zurückgekehrt.
+427	Die Glut markiert ein Feld.
+428	Der Wurm hat sich eingegraben.
+429	Der Boden bebt unter dem Helden.
+430	Der Akolyth lässt Dornen wachsen.
+431	Die Truhe schleuderte ihre Zunge.
+432	Der Gargoyle ist aufgeflogen.
+433	Der Gargoyle markiert einen Stein.
+434	Der Gargoyle setzt zur Landung an.
+435	Der Ertrunkene ließ Geysire steigen.
+436	Der Ertrunkene packte ein Wesen.
+437	Das Flüstern hat ein Monster bezaubert.
+438	Das Flüstern rief Hagel herab.
+439	Das Flüstern zielt mit einem Strahl.
+440	Der Automat markiert einen Tausch.
+441	Der Automat stellt ein Fass ab.
+442	Der Tausch findet niemanden.
+443	Der Tausch scheitert. Das Ziel kann sich nicht bewegen.
+444	Der Automat hat die Plätze getauscht.
+445	{0} Die Truhe öffnet sich.
+446	{0} Gold.
+447	{0} traf nichts. Der Zug ist trotzdem verbraucht.{1}{2}
+448	Drehung.
+449	Die Türen bleiben zu, solange ein Monster lebt.
+450	Dornen halten deine Beine fest. Du kannst nicht gehen.
+451	Schritt.
+452	 Das Fass platzt.
+453	Diese Waffe lädt nicht nach.
+454	Magazin voll.
+455	Nachladen.
+456	Warten.
+457	Blink.
+458	Gold.
+459	Die Welt hat sich nicht bewegt.
+460	Das Skelett hat zugeschlagen.
+461	Der Stein des Golems ist gelandet.
+462	Die Spinne spuckte Gift.
+463	Die Leiche zerplatzte in Gift.
+464	Die Zunge erwischte nichts.
+465	Die Zunge erwischte den Helden.
+466	Die Zunge erwischte ein Monster.
+467	Dornen sperrten den Boden.
+468	Eisstrahl.
+469	Der Ertrunkene warf das Wesen.
+470	Die Spore ist geplatzt.
+471	Die Glut flammte in der Nähe auf.
+472	Der Wurm ist aufgetaucht.
+473	Der Hund krachte herein.
+474	Der Aschehund stürmte los.
+475	Der Goblin schlug zu.
+476	Der Goblin sprang.
+477	Der Geist schlug aus seinem Sprung zu.
+478	Der Geist ist erschienen.
+479	Der Gargoyle ist gelandet.
+480	Ein Stein von oben.
+481	Geysir.
+482	Hagel.
+483	Betäubung vorbei. Schild wiederhergestellt.
+484	{0}: noch {1}.
+485	Entladung.
+486	Feuerschild.
+487	Giftpfeil.
+488	Erdbeben.
+489	Eissplitter.
+490	Feld leer.
+491	Schneesturm an.
+492	Schneesturm aus.
+493	Das Blatt nennt kein Element.
+494	Wähle eine Richtung.
+495	Dieses Feld ist ungültig.
+496	Nicht genug Mana.
+497	Beende {n} Abstiege
+498	Schaffe {n} Etage
+499	Schaffe {n} Etagen
+500	Erschlage {n} Monster
+501	Erschlage {n} seltene Monster
+502	Bring {n} Gold nach Hause
+503	Öffne {n} Truhen
+504	Besuche {n} Ereignisraum
+505	Schaffe eine Etage auf Stufe 3 oder höher
+506	Erstes Blut
+507	Erschlage ein Monster
+508	Ausweg
+509	Schaffe eine Etage
+510	Schlächter
+511	Metzger der Tiefe
+512	Seltenheitsjäger
+513	Tiefer
+514	Schaffe Stufe {n}
+515	Ins Dunkel
+516	Abgrundwanderer
+517	Hamsterer
+518	Schlossknacker
+519	Wanderer
+520	Besuche {n} Ereignisräume
+521	Wetzstein
+522	Schärfe {n}-mal
+523	Gildenstammgast
+524	Erfülle {n} Tagesaufträge
+525	Veteran
+526	Knochenhund
+527	Hundeskelett
+528	Höhlenspinne
+529	Haarige Spinne mit roten Augen
+530	Verrottete Leiche
+531	Gebückter Zombie
+532	Golemsplitter
+533	Kleiner Steingolem
+534	Blutsauger
+535	Fledermaus
+536	Gruftschleim
+537	Grüner Schleim mit einem Schädel darin
+538	Skelettwächter
+539	Skelett mit Kurzschwert
+540	Bleicher Geist
+541	Zerlumptes Gespenst
+542	Gräbergoblin
+543	Goblin mit Dolch
+544	Pilz
+545	Fliegenpilzwesen
+546	Glut
+547	Kleiner Feuerkobold
+548	Grabwurm
+549	Gegliederter Wurm mit Schlund
+550	Akolyth
+551	Kultist mit Kapuze
+552	Aschehund
+553	Dämonenhund, von Hitze rissig
+554	Falsche Truhe
+555	Mimik
+556	Gargoyle
+557	Kleiner Gargoyle
+558	Ertrunkener
+559	Aufgedunsener Ertrunkener, in Algen verheddert
+560	Knochenflüstern
+561	Skelett mit Stab
+562	Genieteter Automat
+563	Kleiner genieteter Roboter aus Messing und Eisen, mit Glasauge und einem Fassgestell auf dem Rücken
+564	Spore
+565	Pilzspore
+566	Dieses Stück ist weg.
+567	Stufe 20. Schärfen ist geschlossen.
+568	Rissiger Zahn
+569	Rippenbruchstück
+570	Abgewetzte Schnalle
+571	Matte Plakette
+572	Trockene Sehne
+573	Mantelfetzen
+574	Tonscherbe
+575	Rostige Niete
+576	Abgegriffene Marke
+577	Knochenknopf
+578	Sargsplitter
+579	Trüber Kiesel
+580	Sehnengürtel
+581	Ätherflasche
+582	Zahnring
+583	Zauberperle
+584	Knochenplatte
+585	Herdkohle
+586	Tonsiegel
+587	Wachsstopfen
+588	Schuppensplitter
+589	Raureifperle
+590	Geisterband
+591	Glückssplitter
+592	Anteilssplitter
+593	Schlagdorn
+594	Feuerfunke
+595	Aderkiesel
+596	Gallenzahn
+597	Wassertropfen
+598	Eissplitterchen
+599	Sehnenwachs
+600	Ätherschuppe
+601	Raureifzahn
+602	Zauberband
+603	Knochenglück
+604	Herdanteil
+605	Tondorn
+606	Wachsfunke
+607	Schuppenkiesel
+608	Raureifgalle
+609	Bandtropfen
+610	Glückssplitterchen
+611	Sehnenanteil
+612	Ätherdorn
+613	Zahnfunke
+614	Zauberkiesel
+615	Knochengalle
+616	Herdtropfen
+617	Tonsplitterchen
+618	Sehnenraureif
+619	Sehnen-Ton-Dorn
+620	Äther-Wachs-Funke
+621	Zahn-Schuppen-Kiesel
+622	Zauber-Raureif-Galle
+623	Knochen-Band-Tropfen
+624	Herd-Glücks-Splitter
+625	Sehnen-Ton-Anteil
+626	Äther-Wachs-Dorn
+627	Zahn-Schuppen-Funke
+628	Zauber-Raureif-Kiesel
+629	Knochen-Band-Galle
+630	Herd-Glücks-Tropfen
+631	Ton-Anteils-Splitter
+632	Sehnen-Wachs-Dorn
+633	Äther-Schuppen-Funke
+634	Zahn-Raureif-Kiesel
+635	Zauber-Band-Galle
+636	Knochen-Glücks-Tropfen
+637	Herd-Anteils-Splitter
+638	Zahn-Raureif-Galle
+639	Fäulnisphiole
+640	Flüsterperle
+641	Wachssiegel
+642	Geschärfter Dorn
+643	Schwerer Ohrring
+644	Kohlegrus
+645	Gruftreif
+646	Wächterarmschiene
+647	Spinnenkapuze
+648	Akolythenperlen
+649	Hundeasche
+650	Knochenpanzer
+651	Stachelhaut
+652	Glutmantel
+653	Gräberstiefel
+654	Schleiferhandschuhe
+655	Knochenamulett
+656	Sehnenring
+657	Geistermaske
+658	Hundehalsband
+659	Pilzbeutel
+660	Wurmwickel
+661	Flüsterspiegel
+662	Ertrunkenenschuppe
+663	Goblinohrring
+664	Gruftkrone
+665	Glutherz
+666	Mimikzahn
+667	Wächterflügel
+668	Flüsterstab
+669	Ertrunkenenpanzer
+670	Spinnenauge
+671	Golemkern
+672	Ein Ziel: das erste Monster auf der Linie, bis zu 2 Felder. Der Treffer macht 80 {0}. Die zwei Felder vor dir werden zu {1}.
+673	Schwert
+674	Drei Felder geradeaus. Jedes Monster dort wird getroffen.
+675	Axt
+676	Alle acht Nachbarfelder, diagonal eingeschlossen. Ein Ziel nimmt 100. Jedes weitere Ziel senkt den Treffer um 10. Acht Ziele nehmen je 30.
+677	100 bis 30
+678	Doppelklingen
+679	Ein Feld vor dir. Beide Klingen treffen dieses eine Ziel. Zwei Treffer zu 50.
+680	50, zweimal
+681	Speer
+682	Zwei Felder in einer Linie. Jedes Monster darauf wird getroffen. Das nahe Feld nimmt 60, das ferne 100.
+683	60 nah, 100 fern
+684	Pistole
+685	Ein Ziel: das erste Monster auf der Linie, bis zu 3 Felder. Magazin 3, dann nachladen.
+686	Gewehr
+687	Jedes Monster auf der Linie, bis zu 4 Felder, nimmt 80. Magazin 3, dann nachladen.
+688	Schrotflinte
+689	Das Feld direkt vor dir und drei Felder quer im nächsten Schritt. Das vordere Feld nimmt 180. Jedes Feld im nächsten Schritt nimmt 80. Magazin 2, dann nachladen.
+690	180 vorn, 80 dahinter
+691	Ungewöhnlich
+692	Selten
+693	Episch
+694	Schaden {0} oder {1}.
+695	Schaden {0}.
+696	Abklingzeit {0}.
+697	{0} Mana {1}. {2}
+698	{0} {1} Stufe {2}.
+699	Entladung
+700	Ein Monster in der Blink-Raute. Steht kein anderes Monster direkt daneben, nimmt es den vollen Feuertreffer. Sonst nehmen es und diese Nachbarn den kleineren Feuertreffer, höchstens fünf Monster. Weitere Nachbarn werden übersprungen. Keine Elementfelder.
+701	Fünf Rundenenden lang auf dir. An jedem Ende nimmt jedes Monster direkt neben dir Feuerschaden. Der erste Tick ist das Ende des Zauberzugs, und Ticks laufen auch, wenn du betäubt bist. Der Schild nimmt Schaden vor deiner Gesundheit. Haltbarkeit 100. Wasser verbraucht doppelt, Feuer gar nicht, andere Arten eins zu eins. Bei null erreicht dich der Rest des Treffers. Er endet nach dem fünften Tick, auch wenn Haltbarkeit übrig ist.
+702	Umschalter. Kostet keinen Zug und hat keine Abklingzeit. Solange er an ist, nimmt am Ende jeder Runde jedes Monster im 5×5 um dich Wasserschaden, und diese Felder werden zu Wasser. Der Tick kostet Mana. Kannst du nicht zahlen, endet der Sturm und trifft nicht. Schalte erneut, um ihn sofort zu beenden. Im Zug des Umschaltens kannst du trotzdem angreifen oder gehen.
+703	Giftpfeil
+704	Wähle eine von vier Richtungen, kein Feld. Der Strahl läuft bis zum ersten Monster oder zu einem Feld ohne Boden. Er durchdringt nicht. Das Monster nimmt Giftschaden an der Gesundheit und einen Giftstapel, im selben Fenster wie auf einem Giftfeld. Der Schaden wird nicht zu Stapeln, und der Strahl hinterlässt kein Giftfeld. Ein leerer Strahl kostet trotzdem den Zug. Giftimmunität stoppt Treffer und Stapel.
+705	Erdbeben
+706	Ein Feld in der Blink-Raute. Vier Rundenenden lang nimmt jedes Monster im 3×3 Erdschaden, dann werden diese Felder zu Öl. Der erste Tick ist das Ende des Zauberzugs, und Ticks laufen auch, wenn du betäubt bist. Pro Tick kostet es kein Mana. Der Ölbonus gilt ab dem nächsten Treffer, nicht in diesem Schaden. Ein neuer Raum löscht die Zone.
+707	Eissplitter
+708	Ein Feld in der Blink-Raute. Entferne alle Eisfelder im 3×3 darum. Kein neues Eis entsteht. Steht ein Monster auf dem gewählten Feld, nimmt es Eisschaden für jedes entfernte Eisfeld. Nachbarn werden nicht getroffen. Das Eis verschwindet vor dem Treffer, also betäubt Stehen auf Eis nicht. Gab es kein Eis, ist der Zug trotzdem verbraucht und der Treffer null.
+709	Keine Abklingzeit.
+710	Leben und Mana
+711	Kampf
+712	Krit und Ausweichen
+713	Fähigkeitskosten
+714	Widerstände
+715	Statuskraft
+716	Gruft
+717	Katakomben
+718	Kreuzung
+719	Verlies
+720	Rotunde
+721	Riss
+722	Höhle
+723	Raute
+724	Brunnen
+725	Simse
+726	Feuerstab
+727	Erdstab
+728	Wasserstab
+729	Giftstab
+730	Eisstab
+731	Feuer
+732	Erde
+733	Wasser
+734	Gift
+735	Eis
+736	Öl
+737	Gewöhnlich
+738	Legendär
+739	LP
+740	MP
+741	Hoch
+742	Runter
+743	Links
+744	Rechts
+745	Vollbild
+746	Beenden

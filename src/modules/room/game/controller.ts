@@ -1,4 +1,10 @@
 import { RoomRenderer } from "./view.ts";
+import { nudgeLesson } from "./lesson-nudge.ts";
+import { RunTallyKeeper } from "./run-tally.ts";
+import { resolveEvent, TRADER_STOCK } from "./event-room.ts";
+import { openEventDialog } from "./event-view.ts";
+import { t } from "./i18n.ts";
+import { playUi } from "./ui-sound.ts";
 import { loadSprites, type Sprites } from "./sprites.ts";
 import { abilityAim, arrowBeam, attack, blink, blinkCells, castHeroAbility, face, interactTarget, livingMonsters, nearestAim, onBoard, reload, roomMonsters, step, useChest, usePickup, usePortal, wait, weaponAim, type Dir, type RoomState } from "./sim.ts";
 import { heroAuras, monsterAuras, type Aura } from "./statuses.ts";
@@ -22,6 +28,7 @@ import { coarsePointer, isSwingStep, lessonAdvance, lessonAllows, lessonText, le
 import { paintWeaponIcon } from "./hub.ts";
 import { loadingVeil } from "./loading-view.ts";
 import "./ui.css";
+import { enterScreen } from "./transition.ts";
 
 /** Повтор шага, пока зажаты WASD или стрелки. */
 const HOLD_STEP_MS = 200;
@@ -132,6 +139,8 @@ export class RoomController {
   private abilitySlot: number | null = null;
   private run: Run;
   private running = false;
+  /** Номер запланированного кадра. Не 0 — цикл уже идёт, второй не запускается. */
+  private frame = 0;
   private ready = false;
   private paintLoad: ((ratio: number) => void) | null = null;
   private swinging = false;
@@ -180,6 +189,7 @@ export class RoomController {
   private readonly onHub?: () => void;
   private readonly host: HTMLElement;
   private floorsCleared = 0;
+  private readonly tally = new RunTallyKeeper();
   private pause: HTMLElement | null = null;
   private character: HTMLElement | null = null;
   private readonly lesson: LessonHooks | null;
@@ -209,7 +219,9 @@ export class RoomController {
     this.weaponHit = lesson ? null : weaponHit;
     this.abilities = lesson ? [] : abilities;
     this.run = lesson ? tutorialRun(this.lessonStep) : createRun(this.seed, weapon, gear, this.weaponHit, this.abilities, this.adventure);
+    this.tally.observe(this.run.state, this.run.current);
     host.replaceChildren();
+    enterScreen(host, "room", false);
     host.className = "dungeon";
     host.style.display = "flex";
     host.style.flexDirection = "column";
@@ -258,11 +270,16 @@ export class RoomController {
     const barRow = (color: string): { row: HTMLElement; fill: HTMLElement; text: HTMLElement } => {
       const row = document.createElement("div");
       row.className = "dungeon-bar";
+      // След: светлая полоса держит потерянное значение и догоняет заливку с задержкой.
+      const trail = document.createElement("div");
+      trail.className = "dungeon-bar-trail";
       const fill = document.createElement("div");
       fill.className = color;
+      const ticks = document.createElement("div");
+      ticks.className = "dungeon-bar-ticks";
       const text = document.createElement("span");
       text.className = "dungeon-bar-num";
-      row.append(fill, text);
+      row.append(trail, fill, ticks, text);
       return { row, fill, text };
     };
     const hp = barRow("dungeon-hp");
@@ -391,7 +408,14 @@ export class RoomController {
     return list;
   }
 
+  /** Монстры, редкие, сундуки и комнаты событий за этот забег. */
+  get runTally(): { kills: number; rares: number; chests: number; events: number } {
+    this.tally.observe(this.state, this.run.current);
+    return { kills: this.tally.kills, rares: this.tally.rares, chests: this.tally.chests, events: this.tally.events };
+  }
+
   private commit(): void {
+    if (!this.lesson) this.tally.observe(this.state, this.run.current);
     syncRun(this.run);
     if (!this.lesson || !this.run.exit) return;
     this.run.exit = null;
@@ -498,11 +522,18 @@ export class RoomController {
 
   setRunning(running: boolean): void {
     this.running = running;
-    if (running) this.loop();
+    if (!running) {
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+      return;
+    }
+    if (this.frame === 0) this.loop();
   }
 
   destroy(): void {
     this.running = false;
+    cancelAnimationFrame(this.frame);
+    this.frame = 0;
     this.releaseMoves();
     hideTip();
     window.removeEventListener("keydown", this.onKey);
@@ -512,6 +543,8 @@ export class RoomController {
     this.resolutionQuery?.removeEventListener("change", this.onResize);
     document.removeEventListener("fullscreenchange", this.onFullscreen);
     document.removeEventListener("pointerdown", this.onAimPointer, true);
+    this.host.querySelector(".dungeon-event")?.remove();
+    this.closeEvent = null;
   }
 
   private dropAbilityAim(): void {
@@ -605,6 +638,14 @@ export class RoomController {
 
   private locked(): boolean {
     return !this.ready || this.character !== null || this.swinging || this.renderer.moving();
+  }
+
+  /**
+   * Шагу мешает только собственное движение героя. Монстры доигрывают свой ход и выпады
+   * параллельно: иначе зажатая клавиша ждала их анимацию и герой шёл с паузами.
+   */
+  private stepLocked(): boolean {
+    return !this.ready || this.character !== null || this.swinging || this.renderer.heroMoving();
   }
 
   private loadingScreen(): HTMLElement {
@@ -707,7 +748,7 @@ export class RoomController {
   /** Первый шаг сразу. Пока клавиша зажата, следующий — не раньше чем через 0,2 с и после конца анимации хода. */
   private holdStep(immediate: boolean): void {
     const dir = this.moveDir();
-    if (!dir || this.pause || this.mapOpen || this.shiftHeld || this.locked() || this.state.outcome === "lost") return;
+    if (!dir || this.pause || this.mapOpen || this.shiftHeld || this.stepLocked() || this.state.outcome === "lost") return;
     if (this.lesson && !lessonAllows(this.lessonStep, "step")) return;
     const now = performance.now();
     if (!immediate && now - this.lastMoveAt < HOLD_STEP_MS) return;
@@ -720,17 +761,22 @@ export class RoomController {
     const tick = (): void => {
       this.moveTimer = 0;
       if (!this.moveDir() || this.state.outcome === "lost") return;
-      this.holdStep(false);
-      if (!this.moveDir()) return;
-      const since = performance.now() - this.lastMoveAt;
-      const wait = this.locked() || this.shiftHeld || this.mapOpen ? 32 : Math.max(32, HOLD_STEP_MS - since);
-      this.moveTimer = window.setTimeout(tick, wait);
+      try {
+        this.holdStep(false);
+      } finally {
+        // Ошибка в шаге не должна обрывать цепочку: иначе зажатая клавиша перестаёт вести героя.
+        if (this.moveDir() && this.moveTimer === 0 && (this.state.outcome as string) !== "lost") {
+          const since = performance.now() - this.lastMoveAt;
+          const wait = this.stepLocked() || this.shiftHeld || this.mapOpen ? 16 : Math.max(16, HOLD_STEP_MS - since);
+          this.moveTimer = window.setTimeout(tick, wait);
+        }
+      }
     };
     this.moveTimer = window.setTimeout(tick, 32);
   }
 
   private walk(dir: Dir): void {
-    if (this.locked()) return;
+    if (this.stepLocked()) return;
     this.choosingBlink = false;
     this.dropAbilityAim();
     const from = { x: this.state.hero.x, y: this.state.hero.y };
@@ -739,6 +785,7 @@ export class RoomController {
     if (this.state.outcome === "lost") this.releaseMoves();
     this.commit();
     if (travel(this.run)) {
+      if (!this.lesson) this.tally.observe(this.state, this.run.current);
       this.renderer.resetCamera();
       this.renderer.flash();
       this.voiceAggro();
@@ -750,6 +797,7 @@ export class RoomController {
     this.playMoves(places);
     this.refresh();
     if (this.state.hero.x !== from.x || this.state.hero.y !== from.y || this.state.outcome === "won") this.lessonAfter("step");
+    if (this.state.hero.x !== from.x || this.state.hero.y !== from.y) this.checkEvent();
   }
 
   private lostBanner(onHub: () => void): HTMLElement {
@@ -939,6 +987,7 @@ export class RoomController {
     const index = this.renderer.mapRoomAt(point.x, point.y);
     if (index === null) return;
     if (teleport(this.run, index)) {
+      if (!this.lesson) this.tally.observe(this.state, this.run.current);
       this.mapOpen = false;
       this.choosingBlink = false;
       this.renderer.resetCamera();
@@ -1283,7 +1332,11 @@ export class RoomController {
   }
 
   private togglePause(): void {
-    if (this.lesson || this.host.querySelector(".dungeon-settings")) return;
+    if (this.host.querySelector(".dungeon-settings")) return;
+    if (this.lesson) {
+      nudgeLesson(this.host, "The menu opens after the lesson. Press Skip to end it and play on.");
+      return;
+    }
     if (this.pause) this.closePause();
     else this.openPause();
   }
@@ -1424,7 +1477,9 @@ export class RoomController {
       key.textContent = String(slot + 1);
       const cd = document.createElement("span");
       cd.className = "dungeon-ability-cd";
-      button.append(icon, key, cd);
+      const cost = document.createElement("span");
+      cost.className = "dungeon-ability-mp";
+      button.append(icon, key, cd, cost);
       if (this.coarse) {
         button.addEventListener("pointerdown", (event) => {
           if (event.button !== 0) return;
@@ -1460,6 +1515,13 @@ export class RoomController {
         cd.textContent = storm ? "On" : wait > 0 ? String(wait) : "";
         cd.classList.toggle("is-on", storm || wait > 0);
       }
+      // Перезарядка — тёмный сектор, который сходит по кругу; мана — число в углу, без маны слот тускнеет.
+      const share = ability && ability.cooldown > 1 && wait > 0 ? Math.min(1, wait / (ability.cooldown - 1)) : 0;
+      button.style.setProperty("--cd", String(share));
+      button.classList.toggle("is-cooling", share > 0);
+      const cost = button.querySelector(".dungeon-ability-mp");
+      if (cost instanceof HTMLElement) cost.textContent = ability && ability.mp > 0 ? String(ability.mp) : "";
+      button.classList.toggle("is-dry", Boolean(ability && !storm && ability.mp > this.state.mp));
       button.setAttribute("aria-label", ability ? ability.name : `${slot + 1}: empty`);
     }
     this.paintLoadout();
@@ -1571,6 +1633,7 @@ export class RoomController {
 
   private handleKey(event: KeyboardEvent): void {
     if (!this.ready) return;
+    if (this.closeEvent) return;
     if (event.code === "KeyI") {
       event.preventDefault();
       if (!event.repeat) this.toggleCharacter();
@@ -1605,7 +1668,13 @@ export class RoomController {
         return;
       }
       if (this.lesson && !lessonAllows(this.lessonStep, "step")) return;
-      if (event.repeat) return;
+      if (event.repeat) {
+        // Автоповтор клавиши = она всё ещё зажата. Если цепочка шагов оборвалась (окно, потеря
+        // фокуса, ошибка в кадре), повтор её поднимает: герой не «отпускает» клавишу сам.
+        if (!this.heldMoves.has(event.code)) this.heldMoves.set(event.code, dir);
+        this.pumpMove();
+        return;
+      }
       this.heldMoves.delete(event.code);
       this.heldMoves.set(event.code, dir);
       this.holdStep(true);
@@ -1725,9 +1794,9 @@ export class RoomController {
   private refresh(): void {
     this.reloadPrompt.hidden = weaponById(this.state.weapon).magazine === null;
     this.hpText.textContent = `${shownHp(this.state.hero.hp)}/${shownHp(this.state.hero.maxHp)}`;
-    this.hpFill.style.width = `${Math.max(0, this.state.hero.hp / this.state.hero.maxHp) * 100}%`;
+    setBar(this.hpFill, this.state.hero.hp, this.state.hero.maxHp);
     this.mpText.textContent = `${this.state.mp}/${this.state.maxMp}`;
-    this.mpFill.style.width = `${Math.max(0, this.state.mp / this.state.maxMp) * 100}%`;
+    setBar(this.mpFill, this.state.mp, this.state.maxMp);
     this.goldText.textContent = String(this.state.carried);
     this.paintAbilityBar();
     if (this.state.strike) {
@@ -1906,6 +1975,7 @@ export class RoomController {
       current: this.run.current,
       teleportBlock,
       exit: this.run.exit?.room === this.run.current ? this.run.exit.cell : null,
+      eventSpent: this.eventSpent(),
     };
   }
 
@@ -1923,6 +1993,162 @@ export class RoomController {
       this.mapOpen,
       !this.coarse || this.aimingWeapon,
     );
+    this.drawPadCursor();
+  }
+
+  // ---------- Комната события (event-room.ts): окно на отмеченной клетке.
+
+  private readonly eventSeen = new Set<number>();
+  private closeEvent: (() => void) | null = null;
+
+  private eventSpent(): boolean {
+    const room = this.run.rooms[this.run.current];
+    if (!room?.event) return false;
+    const uses = this.run.eventUses[this.run.current] ?? 0;
+    return room.event.kind === "trader" ? uses >= TRADER_STOCK : uses > 0;
+  }
+
+  /** Герой встал на метку события: открыть окно. Первый визит засчитывается в задания и достижения. */
+  private checkEvent(): void {
+    if (this.lesson || this.closeEvent) return;
+    const index = this.run.current;
+    const event = this.run.rooms[index]?.event;
+    if (!event || this.state.hero.x !== event.cell.x || this.state.hero.y !== event.cell.y) return;
+    this.releaseMoves();
+    if (!this.eventSeen.has(index)) {
+      this.eventSeen.add(index);
+      this.tally.events += 1;
+    }
+    playUi("open");
+    this.closeEvent = openEventDialog(this.host, {
+      kind: event.kind,
+      level: this.adventure,
+      uses: () => this.run.eventUses[index] ?? 0,
+      gold: () => this.state.carried,
+      pick: (id) => {
+        const hero = this.state.hero;
+        const result = resolveEvent(id, { hp: hero.hp, maxHp: hero.maxHp }, this.state.carried, this.adventure, Math.random);
+        const cue = result.gold > this.state.carried ? "coin" : result.hp < hero.hp ? "fail" : "hone";
+        hero.hp = result.hp;
+        this.state.carried = result.gold;
+        this.run.eventUses[index] = (this.run.eventUses[index] ?? 0) + 1;
+        playUi(cue);
+        const line = t(result.note, { n: result.value });
+        this.state.note = line;
+        this.commit();
+        this.refresh();
+        return line;
+      },
+      onClose: () => {
+        this.closeEvent = null;
+        this.refresh();
+      },
+    });
+  }
+
+  // ---------- Геймпад (gamepad.ts): прицел клеткой вместо мыши.
+
+  private padCell: { x: number; y: number } | null = null;
+
+  /** Идёт выбор клетки: Blink, способность с прицелом или оружие с телефона. */
+  get padAiming(): boolean {
+    return this.choosingBlink || this.abilitySlot !== null || this.aimingWeapon;
+  }
+
+  /** Окно поверх боя: пауза, лист героя, карта или конец забега. Геймпад тогда водит фокус по кнопкам. */
+  get padOverlay(): boolean {
+    return this.pause !== null || this.character !== null || this.state.outcome === "lost" || this.closeEvent !== null || this.host.querySelector(".dungeon-settings") !== null;
+  }
+
+  private padStart(): void {
+    const step = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } }[this.state.hero.facing];
+    this.padCell = { x: this.state.hero.x + step.x, y: this.state.hero.y + step.y };
+    this.padTrack();
+  }
+
+  /** Курсор следует за прицелом: hover рисует подсказки, look — направление выстрела. */
+  private padTrack(): void {
+    const cell = this.padCell;
+    if (!cell) return;
+    this.hover = cell;
+    if (this.abilitySlot === null || this.state.abilities[this.abilitySlot]?.cast !== "arrow") {
+      this.state.look = weaponAim(this.state.hero, cell);
+    } else {
+      this.state.look = nearestAim(this.state.hero, cell);
+      this.syncArrowAim();
+    }
+    this.paintAuras();
+    this.draw();
+  }
+
+  /** Сдвинуть курсор прицела на клетку. */
+  padMove(dir: Dir): void {
+    if (!this.padAiming) return;
+    if (!this.padCell) this.padStart();
+    const step = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } }[dir];
+    const room = this.state.room;
+    const cell = this.padCell!;
+    this.padCell = { x: Math.max(0, Math.min(room.w - 1, cell.x + step.x)), y: Math.max(0, Math.min(room.h - 1, cell.y + step.y)) };
+    this.padTrack();
+  }
+
+  /** A: удар вперёд, а при выборе клетки — подтвердить её. */
+  padConfirm(): void {
+    if (this.mapOpen) return;
+    const cell = this.padCell;
+    if (this.abilitySlot !== null) {
+      this.padCell = null;
+      this.confirmAbility(cell);
+    } else if (this.choosingBlink) {
+      this.padCell = null;
+      this.confirmBlink(cell);
+    } else if (this.aimingWeapon) {
+      this.padCell = null;
+      this.confirmWeapon(cell);
+    } else {
+      this.attack();
+    }
+    this.hover = null;
+    this.refresh();
+  }
+
+  /** B: снять прицел. */
+  padCancel(): void {
+    if (!this.padAiming) return;
+    this.choosingBlink = false;
+    this.aimingWeapon = false;
+    this.dropAbilityAim();
+    this.padCell = null;
+    this.hover = null;
+    this.refresh();
+  }
+
+  /** RB: Blink — курсор встаёт перед героем. */
+  padBlink(): void {
+    this.toggleBlink();
+    if (this.choosingBlink) this.padStart();
+    else this.padCell = null;
+  }
+
+  /** Способность из слота: если ей нужна клетка, курсор встаёт перед героем. */
+  padAbility(slot: number): void {
+    this.pressAbility(slot);
+    if (this.abilitySlot !== null) this.padStart();
+  }
+
+  private drawPadCursor(): void {
+    if (!this.padCell || !this.padAiming || this.mapOpen) return;
+    const rect = this.renderer.cellRect(this.padCell);
+    if (!rect) return;
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.strokeStyle = "#f2d58a";
+    ctx.lineWidth = Math.max(2, rect.size * 0.06);
+    ctx.shadowColor = "rgba(242, 213, 138, 0.8)";
+    ctx.shadowBlur = rect.size * 0.2;
+    const inset = ctx.lineWidth;
+    ctx.strokeRect(rect.x + inset, rect.y + inset, rect.size - inset * 2, rect.size - inset * 2);
+    ctx.restore();
   }
 
   private sealDeath(): void {
@@ -1939,6 +2165,7 @@ export class RoomController {
   }
 
   private loop = (): void => {
+    this.frame = 0;
     if (!this.running) return;
     if (this.sprites) {
       const started = performance.now();
@@ -1951,7 +2178,7 @@ export class RoomController {
       if (show && this.host.lastElementChild !== this.lostPanel) this.host.append(this.lostPanel);
       this.lostPanel.style.display = show ? "flex" : "none";
     }
-    requestAnimationFrame(this.loop);
+    this.frame = requestAnimationFrame(this.loop);
   };
 
   private showLost(): boolean {
@@ -2027,4 +2254,24 @@ function paintElementMark(canvas: HTMLCanvasElement, type: DamageType): void {
     ctx.stroke();
   }
   ctx.restore();
+}
+
+/** Полоса HP/MP: заливка, деления по 100 и след потерянного значения. */
+function setBar(fill: HTMLElement, value: number, max: number): void {
+  const share = Math.max(0, Math.min(1, max > 0 ? value / max : 0));
+  fill.style.width = `${share * 100}%`;
+  const row = fill.parentElement;
+  if (!row) return;
+  row.style.setProperty("--ticks", String(Math.max(1, Math.round(max / 100))));
+  const trail = row.querySelector<HTMLElement>(".dungeon-bar-trail");
+  if (!trail) return;
+  const before = Number(trail.dataset.share ?? share);
+  trail.dataset.share = String(share);
+  if (share >= before) {
+    // Лечение: след не нужен, прыгает сразу.
+    trail.style.transition = "none";
+    trail.style.width = `${share * 100}%`;
+    void trail.offsetWidth;
+    trail.style.transition = "";
+  } else trail.style.width = `${share * 100}%`;
 }

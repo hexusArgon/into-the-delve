@@ -1,0 +1,480 @@
+/* Тема хаба поверх ui.css: фон-картина у экранов, панели из кожи и камня с коваными уголками,
+   объёмные кнопки, шрифт заголовков, значки характеристик. Подключается последним. */
+
+:root {
+  --gold: #d4bc82;
+  --gold-bright: #f2d58a;
+  --gold-dim: #8a6f3e;
+  --iron: #4b4842;
+  --ink: #0b0907;
+  --leather-top: rgba(38, 30, 22, 0.88);
+  --leather-bottom: rgba(18, 14, 11, 0.92);
+  --corner: calc(16 * var(--hud));
+  --corner-line: max(1px, calc(2 * var(--hud)));
+}
+
+/* ---------- Фон экранов хаба: картина мира, притушенная к краям. */
+
+:is(#app, .dungeon).dungeon[data-screen="inventory"],
+:is(#app, .dungeon).dungeon[data-screen="market"],
+:is(#app, .dungeon).dungeon[data-screen="guild"],
+:is(#app, .dungeon).dungeon[data-screen="adventure"],
+:is(#app, .dungeon).dungeon[data-screen="summary"] {
+  background-color: var(--ink);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+:is(#app, .dungeon).dungeon[data-screen="inventory"] {
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(12, 9, 7, 0.42) 0%, rgba(8, 6, 5, 0.86) 75%),
+    url("../../../../assets/loading-castle.webp");
+}
+
+:is(#app, .dungeon).dungeon[data-screen="market"] {
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(12, 9, 7, 0.45) 0%, rgba(8, 6, 5, 0.88) 75%),
+    url("../../../../assets/menu-depart.webp");
+}
+
+:is(#app, .dungeon).dungeon[data-screen="guild"],
+:is(#app, .dungeon).dungeon[data-screen="adventure"] {
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(12, 9, 7, 0.4) 0%, rgba(8, 6, 5, 0.86) 75%),
+    url("../../../../assets/loading-castle.webp");
+}
+
+:is(#app, .dungeon).dungeon[data-screen="summary"] {
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(14, 10, 7, 0.35) 0%, rgba(6, 5, 4, 0.9) 75%),
+    url("../../../../assets/dungeon-wall.webp");
+  background-size: auto, calc(512 * var(--hud));
+  background-repeat: no-repeat, repeat;
+}
+
+/* ---------- Заголовки: римские капители с золотым отливом. */
+
+.dungeon-title,
+.dungeon-heading,
+.dungeon-hero-group-title,
+.dungeon-hot-label,
+.dungeon-button,
+.dungeon-summary-tag {
+  font-family: var(--font-display);
+}
+
+.dungeon-compare-head {
+  white-space: normal;
+}
+
+.dungeon-title {
+  font-weight: 700;
+  background: linear-gradient(180deg, #fbe7b0 0%, #d4bc82 45%, #9c7a3e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 calc(2 * var(--hud)) 0 #000) drop-shadow(0 0 calc(14 * var(--hud)) rgba(212, 188, 130, 0.22));
+}
+
+.dungeon-heading {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--hud));
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Тонкая гравированная линия после заголовка панели. */
+.dungeon-panel > .dungeon-heading::after {
+  content: "";
+  flex: 1;
+  height: max(1px, calc(1 * var(--hud)));
+  background: linear-gradient(90deg, rgba(184, 150, 90, 0.6), rgba(184, 150, 90, 0));
+}
+
+/* ---------- Панели: тёмная кожа, кованые уголки, мутное стекло над картиной. */
+
+/* Без position: у панелей и кнопок он свой (урок, кнопка «Назад», закрытие карты). */
+.dungeon-panel {
+  background:
+    linear-gradient(var(--gold-dim), var(--gold-dim)) top left / var(--corner) var(--corner-line) no-repeat,
+    linear-gradient(var(--gold-dim), var(--gold-dim)) top left / var(--corner-line) var(--corner) no-repeat,
+    linear-gradient(var(--gold-dim), var(--gold-dim)) top right / var(--corner) var(--corner-line) no-repeat,
+    linear-gradient(var(--gold-dim), var(--gold-dim)) top right / var(--corner-line) var(--corner) no-repeat,
+    linear-gradient(var(--gold-dim), var(--gold-dim)) bottom left / var(--corner) var(--corner-line) no-repeat,
+    linear-gradient(var(--gold-dim), var(--gold-dim)) bottom left / var(--corner-line) var(--corner) no-repeat,
+    linear-gradient(var(--gold-dim), var(--gold-dim)) bottom right / var(--corner) var(--corner-line) no-repeat,
+    linear-gradient(var(--gold-dim), var(--gold-dim)) bottom right / var(--corner-line) var(--corner) no-repeat,
+    radial-gradient(ellipse at 30% 0%, rgba(120, 92, 52, 0.12) 0%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(180deg, var(--leather-top) 0%, var(--leather-bottom) 100%);
+  border: max(1px, calc(1 * var(--hud))) solid #4e3f25;
+  border-radius: calc(3 * var(--hud));
+  box-shadow:
+    inset 0 0 0 max(1px, calc(1 * var(--hud))) rgba(255, 230, 170, 0.04),
+    inset 0 calc(1 * var(--hud)) 0 rgba(255, 230, 170, 0.07),
+    0 calc(12 * var(--hud)) calc(30 * var(--hud)) rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(calc(6 * var(--hud)));
+  backdrop-filter: blur(calc(6 * var(--hud)));
+}
+
+/* ---------- Кнопки: выпуклые, светятся при наведении, вдавливаются при нажатии. */
+
+.dungeon-button {
+  font-weight: 700;
+  color: var(--gold);
+  background:
+    linear-gradient(180deg, rgba(255, 236, 190, 0.08) 0%, rgba(255, 236, 190, 0) 45%),
+    linear-gradient(180deg, #30271b 0%, #17120d 100%);
+  border: max(1px, calc(1 * var(--hud))) solid #6e5830;
+  border-bottom-color: #3a2d18;
+  border-radius: calc(3 * var(--hud));
+  box-shadow:
+    inset 0 max(1px, calc(1 * var(--hud))) 0 rgba(255, 236, 190, 0.12),
+    0 calc(2 * var(--hud)) 0 #070504,
+    0 calc(4 * var(--hud)) calc(10 * var(--hud)) rgba(0, 0, 0, 0.35);
+  text-shadow: 0 max(1px, calc(1 * var(--hud))) 0 #000;
+  transition: color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 80ms ease, filter 120ms ease;
+}
+
+.dungeon-button:hover:not(:disabled) {
+  color: #fff1d0;
+  border-color: #b8965a;
+  box-shadow:
+    inset 0 max(1px, calc(1 * var(--hud))) 0 rgba(255, 236, 190, 0.18),
+    0 calc(2 * var(--hud)) 0 #070504,
+    0 0 calc(14 * var(--hud)) rgba(212, 188, 130, 0.28);
+}
+
+.dungeon-button:active:not(:disabled) {
+  transform: translateY(calc(2 * var(--hud)));
+  box-shadow:
+    inset 0 calc(2 * var(--hud)) calc(4 * var(--hud)) rgba(0, 0, 0, 0.6),
+    0 0 0 #070504;
+}
+
+.dungeon-button:focus-visible {
+  outline: max(2px, calc(2 * var(--hud))) solid var(--gold-bright);
+  outline-offset: calc(2 * var(--hud));
+}
+
+.dungeon-button:disabled {
+  filter: grayscale(0.7) brightness(0.7);
+  cursor: not-allowed;
+}
+
+.dungeon-button-primary {
+  color: #fff4dc;
+  background:
+    linear-gradient(180deg, rgba(255, 236, 190, 0.16) 0%, rgba(255, 236, 190, 0) 50%),
+    linear-gradient(180deg, #6b5128 0%, #3a2a14 55%, #241a0d 100%);
+  border-color: #c9a660;
+  border-bottom-color: #5a431f;
+}
+
+.dungeon-button-primary:hover:not(:disabled) {
+  border-color: #f2d58a;
+  box-shadow:
+    inset 0 max(1px, calc(1 * var(--hud))) 0 rgba(255, 236, 190, 0.25),
+    0 calc(2 * var(--hud)) 0 #070504,
+    0 0 calc(18 * var(--hud)) rgba(242, 213, 138, 0.4);
+}
+
+/* ---------- Клетки вещей: каменная ниша с внутренней тенью. */
+
+.dungeon-slot {
+  background:
+    radial-gradient(ellipse at 50% 40%, #1d1813 0%, #0a0806 75%);
+  box-shadow:
+    inset 0 0 calc(10 * var(--hud)) rgba(0, 0, 0, 0.8),
+    inset 0 calc(-1 * var(--hud)) 0 rgba(255, 230, 170, 0.05);
+  transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+
+.dungeon-slot:hover {
+  transform: translateY(calc(-1 * var(--hud)));
+}
+
+/* ---------- Значки характеристик. */
+
+.dungeon-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.dungeon-stat-icon {
+  display: inline-flex;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  filter: drop-shadow(0 max(1px, calc(1 * var(--hud))) 0 #000);
+}
+
+.dungeon-stat-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dungeon-stat-icon.is-hp { color: #d9534f; }
+.dungeon-stat-icon.is-mp { color: #5b9bd5; }
+.dungeon-stat-icon.is-weapon,
+.dungeon-stat-icon.is-ability { color: #d4bc82; }
+.dungeon-stat-icon.is-phys { color: #cfc4ad; }
+.dungeon-stat-icon.is-fire { color: #e2582a; }
+.dungeon-stat-icon.is-earth { color: #a9803c; }
+.dungeon-stat-icon.is-poison { color: #6dbb45; }
+.dungeon-stat-icon.is-water { color: #3a8fe4; }
+.dungeon-stat-icon.is-ice { color: #bfe6f5; }
+.dungeon-stat-icon.is-dodge { color: #c9b3ef; }
+.dungeon-stat-icon.is-crit,
+.dungeon-stat-icon.is-critShare { color: #f0c060; }
+
+.dungeon-calm .dungeon-slot:hover,
+.dungeon-calm .dungeon-button:active:not(:disabled) {
+  transform: none;
+}
+
+/* ---------- Гильдия и выбор уровня: текст поверх картины — на панели. */
+
+.dungeon-guild-table,
+.dungeon-adventure {
+  padding: calc(16 * var(--hud)) calc(20 * var(--hud));
+  background: linear-gradient(180deg, var(--leather-top) 0%, var(--leather-bottom) 100%);
+  border: max(1px, calc(1 * var(--hud))) solid #4e3f25;
+  border-radius: calc(3 * var(--hud));
+  box-shadow: 0 calc(12 * var(--hud)) calc(30 * var(--hud)) rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(calc(6 * var(--hud)));
+  backdrop-filter: blur(calc(6 * var(--hud)));
+}
+
+.dungeon-guild-lead {
+  text-shadow: 0 max(1px, calc(1 * var(--hud))) calc(3 * var(--hud)) #000;
+}
+
+.dungeon-summary-drop,
+.dungeon-summary-gold {
+  -webkit-backdrop-filter: blur(calc(4 * var(--hud)));
+  backdrop-filter: blur(calc(4 * var(--hud)));
+  background-color: rgba(14, 11, 8, 0.82);
+}
+
+/* Цифры в интерфейсе — ровные и одной ширины: Alegreya по умолчанию рисует «старостильные». */
+.dungeon {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---------- Полосы HP и MP: кованая рамка, деления по 100, след потерянного. */
+
+.dungeon-bar {
+  background: linear-gradient(180deg, #0c0806 0%, #1a120e 100%);
+  border: max(1px, calc(2 * var(--hud))) solid #4a3b22;
+  border-radius: calc(3 * var(--hud));
+  box-shadow:
+    inset 0 calc(2 * var(--hud)) calc(4 * var(--hud)) rgba(0, 0, 0, 0.8),
+    0 0 0 max(1px, calc(1 * var(--hud))) #0a0705,
+    0 calc(2 * var(--hud)) calc(6 * var(--hud)) rgba(0, 0, 0, 0.5);
+}
+
+.dungeon-bar-trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(180deg, #f2e2c0 0%, #c9a978 100%);
+  opacity: 0.75;
+  transition: width 520ms ease-out 380ms;
+}
+
+.dungeon-hp,
+.dungeon-mp {
+  position: relative;
+  z-index: 1;
+  transition: width 140ms ease-out;
+  box-shadow: inset 0 calc(3 * var(--hud)) 0 rgba(255, 255, 255, 0.14), inset 0 calc(-3 * var(--hud)) 0 rgba(0, 0, 0, 0.25);
+}
+
+.dungeon-hp {
+  background: linear-gradient(180deg, #c4483a 0%, #8a2a22 55%, #5e1814 100%);
+}
+
+.dungeon-mp {
+  background: linear-gradient(180deg, #4f86b8 0%, #2e5478 55%, #1c364e 100%);
+}
+
+.dungeon-bar-ticks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(100% / var(--ticks, 4) - max(1px, calc(2 * var(--hud)))),
+    rgba(0, 0, 0, 0.45) calc(100% / var(--ticks, 4) - max(1px, calc(2 * var(--hud)))),
+    rgba(0, 0, 0, 0.45) calc(100% / var(--ticks, 4))
+  );
+}
+
+.dungeon-bar-num {
+  z-index: 3;
+  font-family: var(--font-text);
+}
+
+.dungeon-calm .dungeon-bar-trail {
+  transition: width 200ms linear;
+}
+
+/* ---------- Слоты способностей: мана в углу, без маны тускнеют, перезарядка — сектор. */
+
+.dungeon-ability {
+  position: relative;
+}
+
+.dungeon-ability-cd {
+  background: conic-gradient(rgba(8, 6, 4, 0.72) calc(var(--cd, 1) * 360deg), rgba(8, 6, 4, 0.22) 0);
+  text-shadow: 0 calc(2 * var(--hud)) calc(4 * var(--hud)) #000;
+}
+
+.dungeon-ability-mp {
+  position: absolute;
+  top: calc(3 * var(--hud));
+  right: calc(4 * var(--hud));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2 * var(--hud));
+  color: #9cc6f0;
+  font: 700 calc(15 * var(--hud)) / 1 var(--font-text);
+  text-shadow: 0 max(1px, calc(1 * var(--hud))) calc(2 * var(--hud)) #000, 0 0 calc(3 * var(--hud)) #000;
+  pointer-events: none;
+}
+
+.dungeon-ability-mp:empty {
+  display: none;
+}
+
+.dungeon-ability-mp::before {
+  content: "";
+  width: 0.55em;
+  height: 0.75em;
+  background: currentColor;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  clip-path: polygon(50% 0, 100% 60%, 85% 95%, 50% 100%, 15% 95%, 0 60%);
+}
+
+.dungeon-ability.is-dry canvas {
+  filter: grayscale(0.85) brightness(0.55);
+}
+
+.dungeon-ability.is-dry .dungeon-ability-mp {
+  color: #e06a5a;
+}
+
+/* ---------- Инвентарь на телефоне: вкладки внизу вместо длинной прокрутки. */
+
+.dungeon-inv-tabs {
+  display: none;
+}
+
+@media (max-width: 860px), (max-height: 520px) {
+  /* Масштаб интерфейса считается от окна 1440×900 и на телефоне становится мелким:
+     на вкладках инвентаря держим читаемый размер. */
+  :is(#app, .dungeon).dungeon[data-screen="inventory"] {
+    --hud: 0.72px;
+  }
+
+  .dungeon-inventory {
+    padding-bottom: 72px;
+  }
+
+  .dungeon-inventory[data-tab="hero"] [data-tab]:not(.dungeon-inv-tab):not([data-tab="hero"]),
+  .dungeon-inventory[data-tab="gear"] [data-tab]:not(.dungeon-inv-tab):not([data-tab="gear"]),
+  .dungeon-inventory[data-tab="bag"] [data-tab]:not(.dungeon-inv-tab):not([data-tab="bag"]),
+  .dungeon-inventory[data-tab="sharpen"] [data-tab]:not(.dungeon-inv-tab):not([data-tab="sharpen"]) {
+    display: none;
+  }
+
+  /* Колонка без панелей выбранной вкладки не держит место. */
+  .dungeon-inventory[data-tab="hero"] .dungeon-inventory-board > .dungeon-stack:not(:has(> [data-tab="hero"])),
+  .dungeon-inventory[data-tab="gear"] .dungeon-inventory-board > .dungeon-stack:not(:has(> [data-tab="gear"])),
+  .dungeon-inventory[data-tab="bag"] .dungeon-inventory-board > .dungeon-stack:not(:has(> [data-tab="bag"])),
+  .dungeon-inventory[data-tab="sharpen"] .dungeon-inventory-board > .dungeon-stack:not(:has(> [data-tab="sharpen"])) {
+    display: none;
+  }
+
+  .dungeon-inv-tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(26, 20, 14, 0.96) 0%, rgba(10, 8, 6, 0.98) 100%);
+    border-top: 1px solid #6e5830;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .dungeon-inv-tab {
+    position: relative;
+    min-height: 48px;
+    font: 700 14px var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9a8d78;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .dungeon-inv-tab.is-on {
+    color: #fff1d0;
+    border-color: #b8965a;
+    background: linear-gradient(180deg, #4a3a22 0%, #1c150e 100%);
+  }
+
+  .dungeon-inv-tab.is-target-tab:not(.is-on) {
+    color: #f2c552;
+    border-color: rgba(242, 197, 82, 0.75);
+    border-style: dashed;
+  }
+
+  .dungeon-inv-tab-dot {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: #f2c552;
+    color: #241806;
+    font: 700 11px/18px var(--font-text);
+    letter-spacing: 0;
+  }
+
+  .dungeon-pick-bar {
+    bottom: 76px;
+  }
+
+  .dungeon-inventory:has(.dungeon-pick-bar) {
+    padding-bottom: 150px;
+  }
+
+  .dungeon-inventory-board > .dungeon-stack > [data-tab] {
+    flex: none;
+  }
+}
+
+@media (max-height: 520px) {
+  :is(#app, .dungeon).dungeon[data-screen="inventory"] {
+    --hud: 0.6px;
+  }
+}

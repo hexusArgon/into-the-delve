@@ -7,21 +7,33 @@ import { defineUiConfig } from "@idosgames/react/ui";
 // Everything is optional; what you leave out keeps its default. Uncomment and edit.
 export default defineUiConfig({
   theme: {
-    // bgTop: "#232a6b",          // screen background, top of the gradient
-    // bgBottom: "#0d1033",       // … and bottom
-    // panel: "#2c3480",          // cards and popups
-    // panelEdge: "#4f5bc9",      // their frame
-    // gold: "#ffd24a",           // prices, highlights, the "claim" button
-    // green: "#59d35b",          // main action buttons
-    // radius: 18,                // corner radius of cards, px
-    // buttonRadius: 14,          // corner radius of buttons, px
-    // font: "'Baloo 2', 'Nunito', system-ui, sans-serif",
-    // rarity: { Mythic: "#ff3df5" },   // frame colour of a rarity id (adds to Common…Legendary)
+    // Тёмный металл и тусклое золото — как экраны самой игры (game/theme.css).
+    bgTop: "#231b13",
+    bgBottom: "#0b0907",
+    panel: "#241c14",
+    panelDeep: "#16110c",
+    panelEdge: "#6e5830",
+    text: "#e6dcc8",
+    textDim: "#9a8d78",
+    gold: "#d4bc82",
+    goldDeep: "#8a6f3e",
+    // Главные кнопки (вход, «Играть») — золото на коже, без кислотного зелёного.
+    green: "#a07a3a",
+    greenDeep: "#5a431f",
+    blue: "#3d5c78",
+    blueDeep: "#243646",
+    red: "#a33b32",
+    redDeep: "#6e1e1a",
+    radius: 4,
+    buttonRadius: 3,
+    // Шрифты лежат в сборке (src/modules/room/game/fonts.ts).
+    font: "'Alegreya', 'Palatino Linotype', Palatino, serif",
+    rarity: { Uncommon: "#3f9a52", Rare: "#3d7ec4", Epic: "#8a4db8" },
   },
   motion: {
     // enabled: true,             // false — no animations at all
     // speed: 1,                  // 2 — twice as fast, 0.5 — twice as slow
-    // intensity: 1,              // bounce/overshoot strength: 0 none … 2 cartoonish
+    intensity: 0.35, // мрачная игра: почти без пружинящих отскоков
     // rewardFlight: true,        // reward icons fly to the balance counters
     // particles: true,           // particle bursts on claims and purchases
     // stagger: true,             // lists appear item by item

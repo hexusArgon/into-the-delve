@@ -1,0 +1,745 @@
+0	Zindan
+1	Etkileşim
+2	Envanter · {0} yeni
+3	Sv {0}
+4	Başarılı. Seviye {0}.
+5	{0} çıkarıldı.
+6	{0} özellik daha 0'da. Bunları ekipman verir.
+7	Envanter, Müzayede ve Lonca ilk seferinden sonra açılır. Şimdi açmak için Geç'e bas.
+8	İniş
+9	Müzayede
+10	Lonca
+11	Envanter
+12	Alınmayı bekleyen sözleşmeler
+13	Ayarlar
+14	Geç
+15	Pazardan alınan parçalar alındıkları seviyeyi korur.
+16	Aynı parça iki kez seçilemez.
+17	Bu bir kopya değil.
+18	Yetenek
+19	Bileme
+20	Sonuç
+21	Eşya
+22	Kopya
+23	Bir eşyayı ve kopyasını yuvalara sürükle.
+24	Başarısız. Eşya ve kopya yok oldu.
+25	Bu, bu yuvaya uymuyor.
+26	Çıkarıldı.
+27	Kuşanıldı.
+28	Geri
+29	Parça
+30	Ekipman
+31	Boş
+32	Boş yuva. Depodan bir eşya kuşan.
+33	Boş yuva.
+34	Depo
+35	Ekipman ve yetenekler burada durur. Kuşanılan parçalar soldaki yuvalarda kalır.
+36	Altı yuvanın hepsi dolu.
+37	Tüm yetenek yuvaları dolu.
+38	Altın
+39	Zindandan üsse taşınan paralar.
+40	Bonus yok.
+41	Hasar
+42	Hasar
+43	Menzil
+44	Şarjör
+45	Yok
+46	Vuruş
+47	Yetenekler
+48	Boş yuva. Depodan bir yetenek al.
+49	Yetenek çıkarıldı.
+50	Kahraman
+51	Beden
+52	Maks. Can
+53	Maks. Mana
+54	Güç
+55	Silah gücü
+56	Yetenek gücü
+57	Direnç
+58	Fiziksel
+59	Ateş
+60	Toprak
+61	Zehir
+62	Su
+63	Buz
+64	Şans
+65	Kaçınma
+66	Kritik şansı
+67	Kritik hasarı
+68	Ek hasar
+69	Altın ×{0}
+70	Fiyat {0}
+71	Teklif {0} · {1} teklif
+72	{0} başlangıç
+73	Lotlarım ({0})
+74	Satıcı: {0}
+75	{0} sonra biter
+76	{0} {1} var; sunucu reddedecek.
+77	{0}, {1} {2} karşılığında alınsın mı?
+78	{0} ile satın al
+79	En az {0}
+80	{2} için {0} {1} teklif verilsin mi?
+81	Şu anki en düşük teklif {0}.
+82	Altın, en fazla {0}
+83	Satış komisyonu satışın %{0}'i.
+84	{0} fiyatla satılırsa alacağın
+85	{0} {1} {2} (komisyon {3}).
+86	{0} tamamı: {1} {2}.
+87	{0} ile ödenir.
+88	Pazarda bekleyen altın: {0}.
+89	Pazar yükleniyor.
+90	Ticaret Evi
+91	Pazar
+92	Sat
+93	Lotlarım
+94	Pazar nasıl çalışır
+95	Diğer oyuncuların lotları
+96	Henüz lot yok. İlk satan sen ol.
+97	Bir lot seç
+98	Sabit fiyatlı lotlar hemen satılır. Müzayedeler süre dolunca en yüksek teklife gider.
+99	Satın alınıyor.
+100	Alındı. Parça çantanda.
+101	Teklifin önde.
+102	Teklif, geçilene ya da müzayede bitene kadar tutulur.
+103	Teklif veriliyor.
+104	Teklif verildi. Geçilen teklif sana geri döner.
+105	Teklif ver
+106	Çantandan
+107	Yığın halinde satılır
+108	Pazardan alındı
+109	Çantanda
+110	Satacak bir şey yok. Kuşanılan parçalar ve silahlar sende kalır.
+111	Satılacak şeyi seç
+112	Parça çantandan pazara gider. Bileme korunur.
+113	Sabit fiyat
+114	Başlangıç teklifi
+115	Fiyat
+116	Yığın fiyatı
+117	Komisyon yok: tam fiyatı alırsın.
+118	Alacağın
+119	Into the Delve tokenleriyle ödenir. Komisyon satıştan kesilir.
+120	Pazara koy
+121	Pazara konuyor.
+122	Pazarda.
+123	Lotların ve tekliflerin
+124	Müzayede bitti
+125	Al
+126	Alınıyor.
+127	Alındı.
+128	Geri çek
+129	Lot geri çekiliyor.
+130	Lot sana geri döndü.
+131	Teklifin önde
+132	Geçildi
+133	Lot ya da teklif yok.
+134	İadeler
+135	Geçilen teklifler ve süresi dolan lotlar buraya döner.
+136	İadeleri al
+137	Alınıyor.
+138	İadeler alındı.
+139	Altını çantaya al
+140	Altın alınıyor.
+141	Altın çantanda.
+142	Oyuncu pazarı sunucuda çalışır.
+143	Diğer oyuncularla ticaret için giriş yap. Ekipmanına ve tokenlerine dokunulmaz.
+144	Kapat
+145	Öğreticiyi oyna
+146	Müzik
+147	Sesler
+148	Arayüz
+149	Ses düzeyi: {name}
+150	Açık
+151	Kapalı
+152	Ekran sarsıntısı
+153	Ekran sarsıntısı gücü
+154	Az hareket açık: ekran sarsılmaz.
+155	Az hareket
+156	Sarsıntı, geri tepme, nefes, titreme veya uçuşan parçacık yok.
+157	Dil
+158	Oyun kolu
+159	Çubuk: yürü. A: saldır veya kareyi onayla. B: iptal. X: bekle. Y: doldur. RB: Blink. LB: al veya aç. RT + A/B/X/Y: yetenek 1–4. Back: harita. Start: menü. Menülerde çubuk odağı taşır, A basar, B geri döner.
+160	{0} Sv {1}
+161	{0} yerine kuşanılırsa
+162	Vuruş hasarı
+163	bir parça
+164	Kuşanılırsa
+165	Kahramanda değişiklik yok.
+166	{0} seviye {1}'de, sınırda.
+167	Şimdi {0} kopyasını ekle. Kopya harcanır.
+168	Şans %{0}
+169	Başarı şansı yüzde {0}
+170	Başarı: seviye {0} → {1}
+171	Eşya'ya bir parça, Kopya'ya aynı parçanın kopyasını koy.
+172	Başarısızlık: iki parça da gider.
+173	Çantan ve ekipmanın
+174	Kuşanmak için bir parçayı kahramanın üstüne sürükle. Silahlar ve yetenekler de kendi yuvalarına aynı şekilde gider.
+175	Bileme: bir parçayı ve kopyasını iki yuvaya koy. Başarı seviyesini yükseltir; başarısızlık ikisini de yok eder.
+176	Yeni işaretli parçalar son seferinden geldi.
+177	Lonca
+178	Sözleşmeler: günde üç görev. Seferlerde tamamla, altını burada al.
+179	Başarımlar kazanıldığı an bir kez altın öder. Sıralamalar seni tüm oyuncularla karşılaştırır.
+180	Sessiz bir oda
+181	Burada canavar yok. Odanın ne sunduğunu görmek için işaretli kareye bas. Her seçim isteğe bağlı.
+182	Anladım
+183	Kaçınma: {0}
+184	Kritik şansı: {0}
+185	Kritik hasarı: {0}
+186	Direnç: {0}
+187	Karakter
+188	WASD'yi veya okları basılı tut. Durmak için bırak. Bir adımdan sonra canavar hareket eder.
+189	WASD veya oklarla Shift. Dönmek bir tur değildir ve canavar hareket etmez.
+190	R doldurur. Tabanca dolu değil, bu yüzden tur harcanır. Boş silah sol tıkla da dolar.
+191	Kare seçmek için sağ tıkla. Yalnızca geçerli kareler yanar. Birine sol tıkla. Tekrar sağ tık iptal eder ve hak harcamaz.
+192	X eylemini atlar. Dünya yine de hareket eder.
+193	İskeletin ısırığı önceden gösterilmez. Düz komşuyu vurur, çaprazı değil. İşini bitir.
+194	Denemek için bir silah seç. Düşman ölünce kapılar açılır. Tab kat haritasını açar. Bu ders tek oda.
+195	Bir oka dokun. Kahraman o yöne bir kare ilerler. Bir adımdan sonra canavar hareket eder.
+196	Dön'e dokun. Kahraman saat yönünde 90 derece döner. Dönmek bir tur değildir ve canavar hareket etmez.
+197	Tabanca dolu değil. Doldurmak için silaha dokun. Bu turu harcar. Boş silah saldırıyı onayladığında dolar.
+198	Blink'e, sonra yanan bir kareye dokun. İptal için tekrar Blink'e dokun. İptal hak harcamaz.
+199	Bekle'ye dokun. Dünya yine de hareket eder.
+200	Denemek için bir silah seç. Düşman ölünce kapılar açılır. Kat haritası için mini haritaya, kapatmak için ×'e dokun. Bu ders tek oda.
+201	Silaha, sonra bir kareye dokun. İptal için silaha tekrar dokun. Iskalamak da turu harcar.
+202	Sağdaki patikaya dokun. Sefer böyle başlar.
+203	Sol tık. Iskalamak da turu harcar.
+204	Sağdaki patikaya tıkla. Sefer böyle başlar.
+205	Filtre: {0}
+206	Sıralama: {0}
+207	Tümü
+208	Silahlar
+209	Ekipman
+210	Depodaki gibi
+211	Ad
+212	Nadirlik
+213	Ara
+214	{0} Üsse açılan geçit açık.
+215	Sessiz bir oda. İşaretli karede bir şey bekliyor.
+216	Kapılar çarpıp kapandı. Çıkmak için canavarları yen.
+217	O oda henüz açık değil.
+218	Işınlanma yalnızca ışınlayıcısı olan bir odadan çalışır.
+219	Işınlanma kullanılamıyor.
+220	Bir düşman yaşadıkça ışınlanma kapalı.
+221	Bu odada ışınlayıcı yok.
+222	Işınlayıcı seni başka bir odaya taşıdı.
+223	Kat haritası
+224	Açık ışınlayıcılar: {n}
+225	Işınlayıcısı olan başka bir odaya tıkla
+226	Işınlayıcısı olan başka bir oda bul
+227	Tab — kapat
+228	Sözleşme tamam
+229	Çantana +{n} altın
+230	Başarım: {name}
+231	Sözleşme tamamlandı
+232	Tüm zamanlar
+233	Seviye
+234	Geçilen en yüksek seviye. Oyunun tüm oyuncuları listelenir.
+235	Bu hafta
+236	Bu hafta geçilen en yüksek seviye. Her pazartesi sıfırlanır.
+237	Avcılar
+238	Canavarlar
+239	Bu hafta öldürülen canavarlar. Her pazartesi sıfırlanır.
+240	{h} sa {m} dk
+241	{m} dk
+242	{n} hazır
+243	Yeni sözleşmeler {time} sonra.
+244	{n} altın
+245	Alındı
+246	{all} başarımdan {done}. Her biri bir kez altın öder.
+247	Kazanıldı
+248	Kilitli
+249	Sıra
+250	Sen
+251	Tablo yükleniyor.
+252	Bu tabloda henüz kimse yok.
+253	Sunucu yanıt verene kadar bu tarayıcı gösteriliyor.
+254	Henüz geçilmiş iniş yok.
+255	Sözleşmeler
+256	Başarımlar
+257	Sıralamalar
+258	Sersemleme
+259	Tur atlanır. Bekleme süreleri durur. Yeni sersemleme üst üste binmez: uzun olan kalır. Kalkanın kırıldığı tur sersemleme harcamaz.
+260	Kök
+261	Yürüyemez ve Blink kullanamaz. Saldırı ve büyü serbest. Bu sersemleme değildir. Sersemken de işler.
+262	Tur sonunda ateş hasarı, sonra sayaç −1. Ateş karesinde durmak süreyi yeniler.
+263	Yığınlar. Tur sonunda yığın sayısı kadar zehir hasarı. Her 2 turda bir yığın düşer. Yeni doz ve zehir karesi yığın ekler ve pencereyi yeniden açar. Pencere bitince yığınlar yanıp gider.
+264	Yağ
+265	Sürdükçe fiziksel olmayan hasar güçlenir. Yağın kendisi hasar vermez. Yağ karesinde durmak süreyi yeniler.
+266	Sürdükçe fiziksel hasar güçlenir. Su karesinde durmak süreyi yeniler.
+267	Kavrama
+268	Boğulmuş fırlatana kadar tur atlanır. Kahramanı yakalamaz. Hedefin sersemlemesi veya boğulmuşun ölümü kavramayı bitirir.
+269	Büyü
+270	Kemik Fısıltısı hedefi işaretler. Hedef ölünce fısıltı cesedin çevresini buzla vurur.
+271	Ateş kalkanı
+272	Gelen hasarı önce kalkan alır. Ateş dayanıklılık harcamaz ve cana ulaşmaz. Su iki kat harcar. Diğerleri bire bir. Sıfırda vuruşun kalanı cana gider. Dayanıklılık ya da tikler bitince sona erer.
+273	Tipi
+274	Süresiz açma/kapama. Tur sonunda 5×5 karedeki canavarlar su hasarı alır ve kareler suya döner. Tik mana harcar. Mana yetmezse tipi söner ve o sefer vurmaz.
+275	Gösterge
+276	Kalkan kırılınca seviye 1 artar. Hasar seviye × adım kadar artar. Adım şu an 0, yani hasar değişmez.
+277	Uyku
+278	Can dolana kadar iyileşir. Kalkanı kırmak onu uyandırır. Can yarının altına düşünce bir kez uykuya dalar.
+279	Vampirlik
+280	Az önce verdiği hasarın bir kısmı kadar iyileşir. Saldıranın üstünde aurayı tutan her yardımcıdan bir yığın. Sersemleme, susturma veya başka büyü aurayı düşürür.
+281	Ayrıl
+282	Dua et
+283	Maks. canın %{heal}'ini geri ver.
+284	Kan adağı
+285	Mevcut canın %{blood}'ini kaybet. {gold} altın kazan.
+286	İksir al
+287	Bu seferden {price} altın öde. Maks. canın %{heal}'ini geri ver.
+288	Tükendi.
+289	Bu seferden yeterli altın yok.
+290	Aç
+291	%{luck} şansla {gold} altın. Yoksa tuzak: maks. canın %{trap}'ini kaybet.
+292	Unutulmuş tapınak
+293	Aşınmış bir sunağın önünde eski mumlar hâlâ yanıyor.
+294	Gezgin satıcı
+295	Kapüşonlu bir satıcı aşağıda bulunan paralara iksir satıyor.
+296	Tuhaf sandık
+297	Üstünde hiç toz olmayan bir sandık. Biri açılmasını istiyor.
+298	Tapınak seni iyileştirir: +{n} can.
+299	Sunak içer. {n} altın belirir.
+300	İksiri içersin: +{n} can.
+301	Sandıkta {n} altın var.
+302	Tuzak! {n} can kaybedersin.
+303	\n{0}/{1}. R doldurur. Sol tık boş şarjörü doldurur.
+304	{0} Saldırmak için bir kareye sol tıkla.{1}
+305	{0} hak. Sağ tıkla, sonra yanan bir kareye sol tıkla. Tekrar sağ tık iptal eder.
+306	{0}: boş
+307	Blink {0}
+308	{0}: imleçle nişan al.
+309	{0}: bir kare seç.
+310	Doldur
+311	Dön
+312	Bekle
+313	Haritayı kapat
+314	Üsse açılan geçit açık.
+315	Sefer bitti
+316	Üsse
+317	Yetenek iptal edildi.
+318	Duraklat
+319	Tam ekran
+320	Menü dersten sonra açılır. Bitirip oynamaya devam etmek için Geç'e bas.
+321	Menü
+322	Devam
+323	Teslim ol
+324	Blink
+325	Blink iptal edildi.
+326	Blink tükendi.
+327	Sol tuşla bir Blink karesi seç.
+328	Turun çizimi bitene kadar bekle.
+329	Boş yuva. Envanterde bir yetenek kuşan.
+330	Blink karosunda canavar yok.
+331	Blink karosunda kare yok.
+332	Vurur
+333	Dayanır
+334	Bu odada ışınlayıcı yok
+335	Işınlanma kullanılamıyor
+336	Bir düşman yaşadıkça ışınlanma kapalı
+337	Sefer bitti.
+338	Parça pazarda seviye 0'da: {0}
+339	{0} Parça çantanda bekliyor.
+340	{0} Altın pazarda bekliyor; Lotlarım'dan geri al.
+341	Oyuncu {0}
+342	{0} dk
+343	{0} sa {1} dk
+344	Pazar yanıt vermedi.
+345	Silahlar çantanda kalır.
+346	Pazar parçayı reddetti.
+347	Parça pazara ulaşmadı.
+348	En az 1 fiyat belirle.
+349	Ne kadar altın satacağını seç.
+350	Altın sabit fiyatla yığınlar halinde satılır.
+351	Yeterli altın yok.
+352	Pazar altını reddetti.
+353	Pazarda bekleyen altın yok.
+354	Pazar altını tuttu.
+355	Çanta
+356	Envanter bölümleri
+357	Sat: çantandan bir parça seç. Bilemesiyle birlikte pazara gider; kuşanılanlar ve silahlar sende kalır.
+358	Sabit fiyat koy ya da en yüksek teklife giden bir müzayede başlat. Lotlar 12, 24 veya 48 saat sürer.
+359	Alıcılar Into the Delve tokeniyle öder. Alınan parçalar çantana gelir; biten müzayedeler ve iadeler Lotlarım'dan alınır.
+360	Onayla
+361	İptal
+362	Sütunlu salon
+363	Niş galerisi
+364	Haç salonu
+365	Göçük
+366	Seviye {0}
+367	{0} eşya + %{1} şansla 1 eşya
+368	Canavarlara +%{0} can ve hasar
+370	Mana
+371	Bekleme
+373	Seviye {0} geçildi
+374	{0}. seviyede düştün
+375	{0}. seviyeden ayrıldın
+376	{0} parça
+377	{0} altın
+378	{0} çıkardın.
+379	+{0} altın
+380	Çantada {0}
+381	Yeni · {0}
+382	Bu sefer hiçbir şey çıkarmadın.
+383	bir parça
+384	Yeni
+385	Devam
+386	Envanteri aç
+387	Fiziksel direnç
+388	Ateş direnci
+389	Toprak direnci
+390	Zehir direnci
+391	Su direnci
+392	Buz direnci
+393	Fiziksel hasar
+394	Ateş hasarı
+395	Toprak hasarı
+396	Zehir hasarı
+397	Su hasarı
+398	Buz hasarı
+399	{0}: nereye gideceğine dokun
+400	{0} seçildi. Bir yuvaya ya da bileme hücresine dokun veya {1} için tekrar dokun.
+401	{0} seçildi.
+402	Oraya uymuyor.
+403	Burada bir şey yok. Kapılar açık.
+404	{0} {1} düştü.
+405	 Düşman düştü. Blink +1.{0}
+406	Ganimet. Altın.
+407	Ganimet.
+408	Sandık açılıyor.
+409	Geçit açılıyor.
+410	Kahraman sersemledi.
+411	Nesne kırıldı.
+412	Canavar yakından ısırıyor.
+413	Tazı hücuma hazırlanıyor.
+414	Goblin bir sıçrama işaretliyor.
+415	Kül tazısı bir atılım işaretliyor.
+416	Örümcek bir tükürük işaretliyor.
+417	Ceset sıçramaya hazırlanıyor.
+418	Golem bir taş kaldırıyor.
+419	Kan emici uyuyor ve iyileşiyor.
+420	Kan emici dalış yaptı.
+421	İskelet kılıcını kaldırıyor.
+422	Ruh bir kare işaretliyor.
+423	Mantar bir spor saldı.
+424	Spor şişiyor.
+425	Kor kayboldu.
+426	Kor yerine döndü.
+427	Kor bir kare işaretliyor.
+428	Solucan toprağa gömüldü.
+429	Kahramanın altında yer sarsılıyor.
+430	Yardımcı dikenler yükseltiyor.
+431	Sandık dilini fırlattı.
+432	Gargoyle havalandı.
+433	Gargoyle bir taş işaretliyor.
+434	Gargoyle inişe geçiyor.
+435	Boğulmuş gayzerler yükseltti.
+436	Boğulmuş bir yaratığı yakaladı.
+437	Fısıltı bir canavarı büyüledi.
+438	Fısıltı dolu yağdırdı.
+439	Fısıltı bir ışın nişan alıyor.
+440	Otomat bir takas işaretliyor.
+441	Otomat bir varil koyuyor.
+442	Takas kimseyi bulamadı.
+443	Takas başarısız. Hedef hareket edemiyor.
+444	Otomat yer değiştirdi.
+445	{0} Sandık açılıyor.
+446	{0} Altın.
+447	{0} hiçbir şeye vurmadı. Tur yine de harcandı.{1}{2}
+448	Dönüş.
+449	Bir canavar yaşadıkça kapılar kapalı kalır.
+450	Dikenler bacaklarını tutuyor. Yürüyemezsin.
+451	Adım.
+452	 Varil patlıyor.
+453	Bu silah doldurulmaz.
+454	Şarjör dolu.
+455	Dolduruldu.
+456	Bekleme.
+457	Blink.
+458	Altın.
+459	Dünya kıpırdamadı.
+460	İskelet vurdu.
+461	Golemin taşı düştü.
+462	Örümcek zehir tükürdü.
+463	Ceset zehirle patladı.
+464	Dil hiçbir şey yakalamadı.
+465	Dil kahramanı yakaladı.
+466	Dil bir canavarı yakaladı.
+467	Dikenler zemini kilitledi.
+468	Buz ışını.
+469	Boğulmuş yaratığı fırlattı.
+470	Spor patladı.
+471	Kor yakında parladı.
+472	Solucan yüzeye çıktı.
+473	Tazı daldı.
+474	Kül tazısı atıldı.
+475	Goblin vurdu.
+476	Goblin sıçradı.
+477	Ruh sıçramasından vurdu.
+478	Ruh belirdi.
+479	Gargoyle indi.
+480	Yukarıdan bir taş.
+481	Gayzer.
+482	Dolu.
+483	Sersemleme bitti. Kalkan yenilendi.
+484	{0}: {1} kaldı.
+485	Boşalma.
+486	Ateş kalkanı.
+487	Zehirli ok.
+488	Deprem.
+489	Buz kıymığı.
+490	Yuva boş.
+491	Tipi açık.
+492	Tipi kapalı.
+493	Tablo bir element belirtmiyor.
+494	Bir yön seç.
+495	O kare geçerli değil.
+496	Yeterli mana yok.
+497	{n} sefer bitir
+498	{n} kat geç
+499	{n} kat geç
+500	{n} canavar öldür
+501	{n} nadir canavar öldür
+502	Eve {n} altın getir
+503	{n} sandık aç
+504	{n} olay odasına uğra
+505	Seviye 3 veya üstünde bir kat geç
+506	İlk kan
+507	Bir canavar öldür
+508	Çıkış yolu
+509	Bir kat geç
+510	Avcı
+511	Derinlerin kasabı
+512	Nadir avcısı
+513	Daha derin
+514	Seviye {n}'i geç
+515	Karanlığa
+516	Uçurum gezgini
+517	İstifçi
+518	Kilit kırıcı
+519	Gezgin
+520	{n} olay odasına uğra
+521	Bileği taşı
+522	{n} kez bile
+523	Lonca müdavimi
+524	{n} günlük sözleşme tamamla
+525	Kıdemli
+526	Kemik tazı
+527	Tazı iskeleti
+528	Mağara örümceği
+529	Kırmızı gözlü kıllı örümcek
+530	Çürük ceset
+531	Kambur zombi
+532	Golem parçası
+533	Küçük taş golem
+534	Kan emici
+535	Yarasa
+536	Mahzen balçığı
+537	İçinde kafatası olan yeşil balçık
+538	İskelet muhafız
+539	Kısa kılıçlı iskelet
+540	Solgun ruh
+541	Paçavralı hayalet
+542	Kazıcı goblin
+543	Hançerli goblin
+544	Mantar
+545	Zehirli mantar yaratığı
+546	Kor
+547	Küçük ateş cini
+548	Mezar solucanı
+549	Ağızlı boğumlu solucan
+550	Yardımcı
+551	Kapüşonlu tarikatçı
+552	Kül tazısı
+553	Sıcaktan çatlamış iblis tazı
+554	Sahte sandık
+555	Taklitçi
+556	Gargoyle
+557	Küçük gargoyle
+558	Boğulmuş
+559	Yosuna dolanmış şişkin boğulmuş
+560	Kemik fısıltısı
+561	Asalı iskelet
+562	Perçinli otomat
+563	Pirinç ve demirden küçük perçinli robot, cam gözlü, sırtında varil rafı
+564	Spor
+565	Mantar sporu
+566	O parça artık yok.
+567	Seviye 20. Bileme kapalı.
+568	Çatlak diş
+569	Kaburga parçası
+570	Aşınmış toka
+571	Donuk rozet
+572	Kuru sinir
+573	Pelerin parçası
+574	Kil kırığı
+575	Paslı perçin
+576	Aşınmış jeton
+577	Kemik düğme
+578	Tabut kıymığı
+579	Bulanık çakıl
+580	Sinir kemer
+581	Eter şişesi
+582	Diş yüzük
+583	Büyü boncuğu
+584	Kemik levha
+585	Ocak kömürü
+586	Kil mühür
+587	Balmumu tıpa
+588	Pul kırığı
+589	Kırağı boncuğu
+590	Ruh kurdelesi
+591	Şans kırığı
+592	Pay kırığı
+593	Darbe çivisi
+594	Ateş kıvılcımı
+595	Damar çakılı
+596	Safra dişi
+597	Su damlası
+598	Buz kırığı
+599	Sinir mumu
+600	Eter pulu
+601	Kırağı dişi
+602	Büyü kurdelesi
+603	Kemik şansı
+604	Ocak payı
+605	Kil çivisi
+606	Mum kıvılcımı
+607	Pul çakılı
+608	Kırağı safrası
+609	Kurdele damlası
+610	Şans kırıntısı
+611	Sinir payı
+612	Eter çivisi
+613	Diş kıvılcımı
+614	Büyü çakılı
+615	Kemik safrası
+616	Ocak damlası
+617	Kil kırıntısı
+618	Sinir kırağısı
+619	Sinir ve kil çivisi
+620	Eter ve mum kıvılcımı
+621	Diş ve pul çakılı
+622	Büyü ve kırağı safrası
+623	Kemik ve kurdele damlası
+624	Ocak ve şans kırıntısı
+625	Sinir ve kil payı
+626	Eter ve mum çivisi
+627	Diş ve pul kıvılcımı
+628	Büyü ve kırağı çakılı
+629	Kemik ve kurdele safrası
+630	Ocak ve şans damlası
+631	Kil ve pay kırıntısı
+632	Sinir ve mum çivisi
+633	Eter ve pul kıvılcımı
+634	Diş ve kırağı çakılı
+635	Büyü ve kurdele safrası
+636	Kemik ve şans damlası
+637	Ocak ve pay kırıntısı
+638	Diş ve kırağı safrası
+639	Çürüme şişesi
+640	Fısıltı boncuğu
+641	Balmumu mühür
+642	Bilenmiş çivi
+643	Ağır küpe
+644	Kömür tozu
+645	Mahzen halkası
+646	Muhafız kolluğu
+647	Örümcek başlığı
+648	Yardımcı tespihi
+649	Tazı külü
+650	Kemik kabuk
+651	Dikenli post
+652	Kor pelerini
+653	Kazıcı çizmeleri
+654	Bileyici eldivenleri
+655	Kemik muska
+656	Sinir yüzük
+657	Ruh maskesi
+658	Köpek tasması
+659	Mantar kesesi
+660	Solucan sargısı
+661	Fısıltı aynası
+662	Boğulmuş pulu
+663	Goblin küpesi
+664	Mahzen tacı
+665	Kor yüreği
+666	Taklitçi dişi
+667	Muhafız kanadı
+668	Fısıltı asası
+669	Boğulmuş kabuğu
+670	Örümcek gözü
+671	Golem çekirdeği
+672	Tek hedef: hattaki ilk canavar, 2 kareye kadar. Vuruş 80 {0}. Önündeki iki kare {1} olur.
+673	Kılıç
+674	Düz ileride üç kare. Orada duran her canavar vurulur.
+675	Balta
+676	Çaprazlar dahil sekiz komşu karenin hepsi. Tek hedef 100 alır. Her ek hedef vuruşu 10 düşürür. Sekiz hedef 30'ar alır.
+677	100'den 30'a
+678	Çift kılıç
+679	Öndeki bir kare. İki kılıç da o hedefe vurur. 50'lik iki vuruş.
+680	50, iki kez
+681	Mızrak
+682	Hatta iki kare. Üstlerindeki her canavar vurulur. Yakın kare 60, uzak kare 100 alır.
+683	Yakında 60, uzakta 100
+684	Tabanca
+685	Tek hedef: hattaki ilk canavar, 3 kareye kadar. Şarjör 3, sonra doldur.
+686	Tüfek
+687	Hattaki, 4 kareye kadar her canavar 80 alır. Şarjör 3, sonra doldur.
+688	Pompalı
+689	Hemen öndeki kare ve bir sonraki adımda yan yana üç kare. Öndeki kare 180 alır. Sonraki adımdaki her kare 80 alır. Şarjör 2, sonra doldur.
+690	Önde 180, ötede 80
+691	Sıra dışı
+692	Nadir
+693	Destansı
+694	Hasar {0} veya {1}.
+695	Hasar {0}.
+696	Bekleme {0}.
+697	{0} Mana {1}. {2}
+698	{0} {1} Seviye {2}.
+699	Boşalma
+700	Blink karosunda bir canavar. Yanında başka canavar yoksa tam ateş vuruşunu alır. Varsa, o ve bu komşular küçük ateş vuruşunu alır, en fazla beş canavar. Fazla komşular atlanır. Element karesi yok.
+701	Beş tur sonu boyunca üstünde. Her sonda yanındaki her canavar ateş hasarı alır. İlk tik büyü turunun sonudur ve sersemken de tikler sürer. Kalkan hasarı candan önce alır. Dayanıklılık 100. Su iki kat harcar, ateş hiç harcamaz, diğerleri bire bir. Sıfırda vuruşun kalanı sana ulaşır. Dayanıklılık kalsa bile beşinci tikten sonra biter.
+702	Açma/kapama. Tur harcamaz ve beklemesi yok. Açıkken her tur sonunda çevrendeki 5×5 alandaki her canavar su hasarı alır ve o kareler suya döner. Tik mana harcar. Ödeyemezsen fırtına biter ve vurmaz. Hemen kapatmak için tekrar aç/kapa. Açıp kapattığın turda yine saldırabilir veya yürüyebilirsin.
+703	Zehirli ok
+704	Kare değil, dört yönden birini seç. Işın ilk canavara ya da zemini olmayan kareye kadar gider. Delip geçmez. Canavar cana zehir hasarı ve bir zehir yığını alır, zehir karesindeki pencereyle aynı. Hasar yığına dönüşmez ve ışın zehir karesi bırakmaz. Boş ışın da turu harcar. Zehir bağışıklığı hem vuruşu hem yığını durdurur.
+705	Deprem
+706	Blink karosunda bir kare. Dört tur sonu boyunca 3×3 alandaki her canavar toprak hasarı alır, sonra o kareler yağa döner. İlk tik büyü turunun sonudur ve sersemken de tikler sürer. Tik başına mana yok. Yağ bonusu bu hasarda değil, sonraki vuruşta geçerli. Yeni oda alanı temizler.
+707	Buz kıymığı
+708	Blink karosunda bir kare. Çevresindeki 3×3 alandaki tüm buz karelerini kaldır. Yeni buz koyulmaz. Seçilen karede bir canavar varsa, kaldırılan her buz karesi için buz hasarı alır. Komşular vurulmaz. Buz vuruştan önce kalkar, bu yüzden buzda durmak sersemletmez. Buz yoksa tur yine harcanır ve vuruş sıfırdır.
+709	Bekleme yok.
+710	Can ve mana
+711	Savaş
+712	Kritik ve kaçınma
+713	Yetenek bedeli
+714	Dirençler
+715	Durum gücü
+716	Mahzen
+717	Yeraltı mezarları
+718	Kavşak
+719	Zindan kuyusu
+720	Rotonda
+721	Yarık
+722	Mağara
+723	Karo
+724	Kuyu
+725	Çıkıntılar
+726	Ateş asası
+727	Toprak asası
+728	Su asası
+729	Zehir asası
+730	Buz asası
+731	ateş
+732	toprak
+733	su
+734	zehir
+735	buz
+736	yağ
+737	Sıradan
+738	Efsanevi
+739	Can
+740	Mana
+741	Yukarı
+742	Aşağı
+743	Sol
+744	Sağ
+745	Tam
+746	Çık

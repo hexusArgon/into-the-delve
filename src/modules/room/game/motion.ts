@@ -110,6 +110,11 @@ export class Motion {
     return this.heroSlide !== null || this.heroNext !== null || this.monsterSlides.some((slide) => slide !== null) || this.blinkFx !== null || this.pendingStrike !== null || this.strike !== null;
   }
 
+  /** Идёт ли сам герой: шаг, падение или вспышка Blink. Монстры и их выпады шагу не мешают. */
+  heroMoving(): boolean {
+    return this.heroSlide !== null || this.heroNext !== null || this.blinkFx !== null;
+  }
+
   /** Hero заходит в обрыв. Если падение не убило, выходит на клетку посадки. */
   fall(from: Cell, pit: Cell, land: Cell, time: number): void {
     this.scripted = true;

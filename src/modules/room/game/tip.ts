@@ -1,3 +1,6 @@
+import { language, translateText } from "./i18n.ts";
+import { TEXT_FONT } from "./fonts.ts";
+import { labelWithIcon } from "./stat-icons.ts";
 import type { AbilityView } from "../data/hero-abilities.ts";
 import { coarsePointer } from "./tutorial.ts";
 
@@ -84,7 +87,7 @@ export function tipBox(): HTMLElement {
   tip.style.maxWidth = "calc(320 * var(--hud))";
   tip.style.padding = "calc(8 * var(--hud)) calc(10 * var(--hud))";
   tip.style.pointerEvents = "none";
-  tip.style.font = "calc(14 * var(--hud)) Palatino Linotype, Palatino, serif";
+  tip.style.font = "calc(14 * var(--hud)) " + TEXT_FONT;
   tip.addEventListener("pointerenter", () => {
     tipHover = true;
     window.clearTimeout(hideTimer);
@@ -135,7 +138,7 @@ function placeTip(clientX: number, clientY: number): void {
 function placeTouchTip(anchor: HTMLElement): void {
   const node = tipBox();
   node.classList.add("is-side");
-  node.style.font = "14px Palatino Linotype, Palatino, serif";
+  node.style.font = "14px " + TEXT_FONT;
   node.style.maxWidth = "min(230px, 46vw)";
   const width = node.offsetWidth || 230;
   const height = node.offsetHeight || 80;
@@ -163,7 +166,7 @@ export function hideTip(): void {
   tip.style.display = "none";
   tip.style.pointerEvents = "none";
   tip.style.maxWidth = "calc(320 * var(--hud))";
-  tip.style.font = "calc(14 * var(--hud)) Palatino Linotype, Palatino, serif";
+  tip.style.font = "calc(14 * var(--hud)) " + TEXT_FONT;
   tip.classList.remove("is-side");
 }
 
@@ -267,7 +270,9 @@ function abilityCard(view: AbilityView): HTMLElement {
 
   const rules = document.createElement("div");
   rules.className = "dungeon-ability-rules";
-  for (const line of view.lines) {
+  // Перевод до разбивки: строки правил режутся на подсвеченные числа и тогда не узнаются целиком.
+  const lines = language() === "en" ? view.lines : translateText(view.lines.join(" ")).split(/(?<=[.。])\s*/u).filter(Boolean);
+  for (const line of lines) {
     const row = document.createElement("p");
     row.className = "dungeon-ability-rule";
     row.style.borderLeftColor = tone;
@@ -281,8 +286,7 @@ function abilityCard(view: AbilityView): HTMLElement {
 function statChip(label: string, value: string, color: string): HTMLElement {
   const chip = document.createElement("div");
   chip.className = "dungeon-ability-stat";
-  const name = document.createElement("span");
-  name.textContent = label;
+  const name = labelWithIcon(label, color);
   const number = document.createElement("b");
   number.textContent = value;
   number.style.color = color;

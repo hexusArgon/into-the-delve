@@ -219,7 +219,8 @@ run.state.outcome = "won";
 syncRun(run);
 assert.equal(run.exit?.room, run.hub);
 assert.equal(isBlocked(run.state.room, run.exit!.cell.x, run.exit!.cell.y), false);
-const aside = run.rooms.findIndex((_, index) => !pathTo(run.rooms, run.hub).has(index));
+// Комната события зачищена с самого начала: в ней нет монстров.
+const aside = run.rooms.findIndex((room, index) => room.role === "fight" && !pathTo(run.rooms, run.hub).has(index));
 if (aside >= 0) assert.equal(run.cleared[aside], false);
 
 const hop = createRun(3);

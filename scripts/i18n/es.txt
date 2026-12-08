@@ -1,0 +1,745 @@
+0	Mazmorra
+1	Interactuar
+2	Inventario · {0} nuevos
+3	Nv {0}
+4	Éxito. Nivel {0}.
+5	{0}: quitado.
+6	Otras {0} estadísticas están en 0. El equipo las aporta.
+7	Inventario, Subasta y Gremio se abren tras tu primera incursión. Pulsa Saltar para abrirlos ahora.
+8	Descender
+9	Subasta
+10	Gremio
+11	Inventario
+12	Contratos listos para cobrar
+13	Ajustes
+14	Saltar
+15	Las piezas del mercado conservan el nivel con el que se compraron.
+16	No puedes elegir la misma pieza dos veces.
+17	Eso no es una copia.
+18	Habilidad
+19	Afilar
+20	Resultado
+21	Objeto
+22	Copia
+23	Arrastra un objeto y una copia a las casillas.
+24	Fallo. El objeto y la copia se han perdido.
+25	Eso no cabe en esta casilla.
+26	Quitado.
+27	Equipado.
+28	Atrás
+29	Pieza
+30	Equipo
+31	Vacío
+32	Casilla vacía. Equipa un objeto del almacén.
+33	Casilla vacía.
+34	Almacén
+35	Aquí se guardan el equipo y las habilidades. Lo equipado se queda en las casillas de la izquierda.
+36	Las seis casillas están ocupadas.
+37	Todas las casillas de habilidad están ocupadas.
+38	Oro
+39	Monedas sacadas de la mazmorra a la base.
+40	Sin bonificación.
+41	Daño
+42	Daño
+43	Alcance
+44	Cargador
+45	Ninguno
+46	Golpes
+47	Habilidades
+48	Casilla vacía. Toma una habilidad del almacén.
+49	Habilidad quitada.
+50	Héroe
+51	Cuerpo
+52	PV máx.
+53	PM máx.
+54	Poder
+55	Poder de arma
+56	Poder de habilidad
+57	Resistencia
+58	Físico
+59	Fuego
+60	Tierra
+61	Veneno
+62	Agua
+63	Hielo
+64	Probabilidad
+65	Esquiva
+66	Prob. de crítico
+67	Daño crítico
+68	Daño extra
+69	Oro ×{0}
+70	Precio {0}
+71	Puja {0} · {1} pujas
+72	Desde {0}
+73	Mis lotes ({0})
+74	Vendedor: {0}
+75	Termina en {0}
+76	Tienes {0} {1}; el servidor lo rechazará.
+77	¿Comprar {0} por {1} {2}?
+78	Comprar por {0}
+79	Al menos {0}
+80	¿Pujar {0} {1} por {2}?
+81	La puja mínima ahora es {0}.
+82	Oro, hasta {0}
+83	La comisión es del {0}% de la venta.
+84	Si se vende a {0}, recibes
+85	{0} {1} {2} (comisión {3}).
+86	{0} el total: {1} {2}.
+87	Se paga en {0}.
+88	Oro esperando en el mercado: {0}.
+89	Cargando el mercado.
+90	Casa de comercio
+91	Mercado
+92	Vender
+93	Mis lotes
+94	Cómo funciona el mercado
+95	Lotes de otros jugadores
+96	Aún no hay lotes. Sé el primero en vender.
+97	Elige un lote
+98	Los lotes a precio fijo se venden al momento. Las subastas son para la puja más alta cuando acaba el tiempo.
+99	Comprando.
+100	Comprado. La pieza está en tu bolsa.
+101	Tu puja va primera.
+102	La puja queda retenida hasta que te superen o termine la subasta.
+103	Pujando.
+104	Puja hecha. Si te superan, la puja vuelve a ti.
+105	Pujar
+106	De tu bolsa
+107	Se vende en montón
+108	Comprado en el mercado
+109	En tu bolsa
+110	Nada que vender. Lo equipado y las armas se quedan contigo.
+111	Elige qué vender
+112	La pieza sale de tu bolsa al mercado. El afilado se conserva.
+113	Precio fijo
+114	Puja inicial
+115	Precio
+116	Precio del montón
+117	Sin comisión: recibes el precio completo.
+118	Recibes
+119	Se paga en tokens de Into the Delve. La comisión se descuenta de la venta.
+120	Poner en el mercado
+121	Poniéndolo en el mercado.
+122	En el mercado.
+123	Tus lotes y pujas
+124	Subasta terminada
+125	Cobrar
+126	Cobrando.
+127	Cobrado.
+128	Retirar
+129	Retirando el lote.
+130	El lote vuelve a ti.
+131	Tu puja va primera
+132	Superada
+133	Sin lotes ni pujas.
+134	Devoluciones
+135	Aquí vuelven las pujas superadas y los lotes que agotaron su tiempo.
+136	Recoger devoluciones
+137	Recogiendo.
+138	Devoluciones recogidas.
+139	Llevar oro a la bolsa
+140	Llevando el oro.
+141	El oro está en tu bolsa.
+142	El mercado de jugadores funciona en el servidor.
+143	Inicia sesión para comerciar con otros jugadores. Tu equipo y tus tokens no se tocan.
+144	Cerrar
+145	Jugar tutorial
+146	Música
+147	Sonidos
+148	Interfaz
+149	Volumen: {name}
+150	Sí
+151	No
+152	Temblor de pantalla
+153	Fuerza del temblor de pantalla
+154	Menos movimiento está activo: la pantalla no tiembla.
+155	Menos movimiento
+156	Sin temblor, retroceso, respiración, parpadeo ni partículas flotantes.
+157	Idioma
+158	Mando
+159	Stick: moverse. A: atacar o confirmar casilla. B: cancelar. X: esperar. Y: recargar. RB: Blink. LB: recoger o abrir. RT + A/B/X/Y: habilidades 1–4. Back: mapa. Start: menú. En los menús el stick mueve el foco, A pulsa, B vuelve.
+160	{0} Nv {1}
+161	Si se equipa en lugar de {0}
+162	Daño por golpe
+163	una pieza
+164	Si se equipa
+165	Sin cambios en el héroe.
+166	{0} está en el nivel {1}, el máximo.
+167	Ahora añade una copia de {0}. La copia se consume.
+168	Probabilidad {0}%
+169	Probabilidad de éxito {0} por ciento
+170	Éxito: nivel {0} → {1}
+171	Pon una pieza en Objeto y una copia de la misma en Copia.
+172	Fallo: se pierden ambas piezas.
+173	Tu bolsa y tu equipo
+174	Arrastra una pieza al héroe para equiparla. Las armas y habilidades van a sus casillas igual.
+175	Afilar: pon una pieza y una copia en las dos casillas. El éxito sube su nivel; el fallo destruye ambas.
+176	Las piezas marcadas como nuevas vienen de tu última incursión.
+177	El Gremio
+178	Contratos: tres tareas al día. Complétalas en incursiones y cobra el oro aquí.
+179	Las hazañas pagan oro una vez, en cuanto las logras. Las clasificaciones te comparan con todos los jugadores.
+180	Una sala tranquila
+181	Aquí no hay monstruos. Pisa la casilla marcada para ver qué ofrece la sala. Todas las opciones son voluntarias.
+182	Entendido
+183	Esquiva: {0}
+184	Prob. de crítico: {0}
+185	Daño crítico: {0}
+186	Resistencia: {0}
+187	Personaje
+188	Mantén WASD o las flechas. Suelta para parar. Tras un paso, el monstruo se mueve.
+189	Shift con WASD o las flechas. Girar no es un turno y el monstruo no se mueve.
+190	R recarga. La pistola no está llena, así que gasta el turno. Un arma vacía también recarga con clic izquierdo.
+191	Clic derecho para elegir una casilla. Solo se iluminan las válidas. Haz clic izquierdo en una. Otro clic derecho cancela y no gasta carga.
+192	X salta tu acción. El mundo sigue moviéndose.
+193	El mordisco del esqueleto no se marca de antemano. Golpea al vecino en línea recta, no en diagonal. Acábalo.
+194	Elige un arma para probarla. Las puertas se abren cuando muere el enemigo. Tab abre el mapa del piso. Esta lección es una sala.
+195	Toca una flecha. El héroe avanza una casilla hacia allí. Tras un paso, el monstruo se mueve.
+196	Toca Girar. El héroe gira 90 grados en sentido horario. Girar no es un turno y el monstruo no se mueve.
+197	La pistola no está llena. Toca el arma para recargar. Esto gasta el turno. Un arma vacía recarga al confirmar un ataque.
+198	Toca Blink y luego una casilla iluminada. Toca Blink otra vez para cancelar. Cancelar no gasta carga.
+199	Toca Esperar. El mundo sigue moviéndose.
+200	Elige un arma para probarla. Las puertas se abren cuando muere el enemigo. Toca el minimapa para abrir el mapa del piso y × para cerrarlo. Esta lección es una sala.
+201	Toca el arma y luego una casilla. Toca el arma otra vez para cancelar. Fallar también gasta el turno.
+202	Toca el camino de la derecha. Así empieza una incursión.
+203	Clic izquierdo. Fallar también gasta el turno.
+204	Pulsa el camino de la derecha. Así empieza una incursión.
+205	Filtro: {0}
+206	Orden: {0}
+207	Todo
+208	Armas
+209	Equipo
+210	Como está
+211	Nombre
+212	Rareza
+213	Buscar
+214	{0} El portal a la base está abierto.
+215	Una sala tranquila. Algo espera en la casilla marcada.
+216	Las puertas se cerraron de golpe. Derrota a los monstruos para salir.
+217	Esa sala aún no está abierta.
+218	El teletransporte solo funciona desde una sala que lo tenga.
+219	El teletransporte no está disponible.
+220	El teletransporte está cerrado mientras viva un enemigo.
+221	Esta sala no tiene teletransporte.
+222	El teletransporte te llevó a otra sala.
+223	Mapa del piso
+224	Teletransportes abiertos: {n}
+225	Haz clic en otra sala con teletransporte
+226	Encuentra otra sala con teletransporte
+227	Tab — cerrar
+228	Contrato cumplido
+229	+{n} de oro en tu bolsa
+230	Hazaña: {name}
+231	Contrato hecho
+232	Siempre
+233	Nivel
+234	Nivel más alto superado. Aparecen todos los jugadores del juego.
+235	Esta semana
+236	Nivel más alto superado esta semana. Se reinicia cada lunes.
+237	Cazadores
+238	Monstruos
+239	Monstruos abatidos esta semana. Se reinicia cada lunes.
+240	{h} h {m} min
+241	{m} min
+242	{n} listos
+243	Nuevos contratos en {time}.
+244	{n} de oro
+245	Cobrado
+246	{done} de {all} hazañas. Cada una paga oro una vez.
+247	Lograda
+248	Bloqueada
+249	Puesto
+250	Tú
+251	Cargando la tabla.
+252	Aún no hay nadie en esta tabla.
+253	Mostrando este navegador hasta que responda el servidor.
+254	Aún no has superado ningún descenso.
+255	Contratos
+256	Hazañas
+257	Clasificación
+258	Aturdimiento
+259	Pierde el turno. Las recargas se detienen. Un nuevo aturdimiento no se acumula: se queda el más largo. El turno en que se rompe un escudo no gasta aturdimiento.
+260	Raíces
+261	No puede moverse ni usar Blink. Puede atacar y lanzar. No es aturdimiento. Corre también durante el aturdimiento.
+262	Al final de la ronda, daño de fuego y el contador −1. Pisar una casilla de fuego renueva la duración.
+263	Acumulaciones. Al final de la ronda, daño de veneno igual al número de acumulaciones. Se pierde una cada 2 turnos. Una nueva dosis o una casilla de veneno añaden acumulaciones y reabren la ventana. Al final de la ventana se consumen.
+264	Aceite
+265	El daño no físico es mayor mientras dura. El aceite no hace daño. Pisar una casilla de aceite renueva la duración.
+266	El daño físico es mayor mientras dura. Pisar una casilla de agua renueva la duración.
+267	Agarre
+268	Pierde turnos hasta que el ahogado lo lance. No agarra al héroe. Aturdir al objetivo o la muerte del ahogado termina el agarre.
+269	Hechizo
+270	El Susurro de hueso marca al objetivo. Cuando muere, el susurro golpea con hielo alrededor del cadáver.
+271	Escudo de fuego
+272	El daño recibido va antes al escudo. El fuego no gasta durabilidad ni llega a la salud. El agua gasta el doble. Lo demás, uno por uno. En cero, el resto del golpe va a la salud. Termina cuando se acaba la durabilidad o los pulsos.
+273	Ventisca
+274	Interruptor sin duración. Al final de la ronda, los monstruos en un cuadrado de 5×5 reciben daño de agua y las casillas se vuelven agua. Cada pulso gasta maná. Sin maná suficiente, la ventisca se apaga y no golpea esa vez.
+275	Medidor
+276	El nivel sube 1 cuando se rompe un escudo. El daño gana nivel × paso. Ahora el paso es 0, así que el daño no cambia.
+277	Sueño
+278	Se cura hasta tener la salud completa. Romper el escudo lo despierta. Se duerme una vez, cuando la salud baja de la mitad.
+279	Vampirismo
+280	Se cura con parte del daño que acaba de hacer. Una acumulación por cada acólito que mantiene el aura sobre el atacante. Aturdir, silenciar o lanzar otra cosa quita esa aura.
+281	Irse
+282	Rezar
+283	Recupera el {heal}% de los PV máx.
+284	Ofrenda de sangre
+285	Pierde el {blood}% de los PV actuales. Gana {gold} de oro.
+286	Comprar un brebaje
+287	Paga {price} de oro de esta incursión. Recupera el {heal}% de los PV máx.
+288	Agotado.
+289	No tienes suficiente oro de esta incursión.
+290	Abrirlo
+291	{luck}% de obtener {gold} de oro. Si no, una trampa: pierdes el {trap}% de los PV máx.
+292	Santuario olvidado
+293	Unas velas viejas aún arden ante un altar gastado.
+294	Buhonero errante
+295	Un buhonero encapuchado vende brebajes por las monedas halladas aquí abajo.
+296	Cofre extraño
+297	Un cofre sin una mota de polvo. Alguien quiere que lo abran.
+298	El santuario te sana: +{n} PV.
+299	El altar bebe. Aparecen {n} de oro.
+300	Bebes el brebaje: +{n} PV.
+301	El cofre guarda {n} de oro.
+302	¡Una trampa! Pierdes {n} PV.
+303	\n{0}/{1}. R recarga. El clic izquierdo recarga un cargador vacío.
+304	{0} Clic izquierdo en una casilla para atacar.{1}
+305	{0} cargas. Clic derecho y luego clic izquierdo en una casilla iluminada. Otro clic derecho cancela.
+306	{0}: vacío
+307	Blink {0}
+308	{0}: apunta con el cursor.
+309	{0}: elige una casilla.
+310	Recargar
+311	Girar
+312	Esperar
+313	Cerrar mapa
+314	El portal a la base está abierto.
+315	La incursión ha terminado
+316	A la base
+317	Habilidad cancelada.
+318	Pausa
+319	Pantalla completa
+320	El menú se abre tras la lección. Pulsa Saltar para terminarla y seguir jugando.
+321	Menú
+322	Continuar
+323	Rendirse
+324	Blink
+325	Blink cancelado.
+326	Blink agotado.
+327	Elige una casilla de Blink con el botón izquierdo.
+328	Espera a que termine de dibujarse el turno.
+329	Casilla vacía. Equipa una habilidad en el inventario.
+330	No hay monstruos dentro del rombo de Blink.
+331	No hay casillas en el rombo de Blink.
+332	Golpea
+333	Resiste
+334	Esta sala no tiene teletransporte
+335	El teletransporte no está disponible
+336	El teletransporte está cerrado mientras viva un enemigo
+337	La incursión ha terminado.
+338	La pieza está en el mercado a nivel 0: {0}
+339	{0} La pieza espera en tu bolsa.
+340	{0} El oro espera en el mercado; recupéralo en Mis lotes.
+341	Jugador {0}
+342	{0} min
+343	{0} h {1} min
+344	El mercado no respondió.
+345	Las armas se quedan en tu bolsa.
+346	El mercado rechazó la pieza.
+347	La pieza no llegó al mercado.
+348	Pon un precio de al menos 1.
+349	Elige cuánto oro vender.
+350	El oro se vende en montones a precio fijo.
+351	No tienes suficiente oro.
+352	El mercado rechazó el oro.
+353	No hay oro esperando en el mercado.
+354	El mercado se quedó el oro.
+355	Bolsa
+356	Secciones del inventario
+357	Vender: elige una pieza de tu bolsa. Pasa al mercado con su afilado; lo equipado y las armas se quedan contigo.
+358	Fija un precio o inicia una subasta para la puja más alta. Los lotes duran 12, 24 o 48 horas.
+359	Los compradores pagan en tokens de Into the Delve. Lo comprado llega a tu bolsa; las subastas terminadas y las devoluciones se cobran en Mis lotes.
+360	Confirmar
+361	Cancelar
+362	Sala de columnas
+363	Galería de nichos
+364	Sala en cruz
+365	Derrumbe
+366	Nivel {0}
+367	{0} objetos + 1 objeto con {1}% de probabilidad
+368	+{0}% de PV y daño de monstruos
+370	Maná
+371	Recarga
+373	Nivel {0} superado
+374	Caíste en el nivel {0}
+375	Saliste del nivel {0}
+376	{0} piezas
+377	{0} de oro
+378	Sacaste {0}.
+379	+{0} de oro
+380	{0} en la bolsa
+381	Nuevo · {0}
+382	Esta vez no sacaste nada.
+383	una pieza
+384	Nuevo
+385	Continuar
+386	Abrir inventario
+387	Resist. física
+388	Resist. al fuego
+389	Resist. a tierra
+390	Resist. al veneno
+391	Resist. al agua
+392	Resist. al hielo
+393	Daño físico
+394	Daño de fuego
+395	Daño de tierra
+396	Daño de veneno
+397	Daño de agua
+398	Daño de hielo
+399	{0}: toca dónde va
+400	{0} elegido. Toca una casilla o una celda de afilado, o tócalo otra vez para {1}.
+401	{0} elegido.
+402	Eso no cabe ahí.
+403	Aquí no hay nada. Las puertas están abiertas.
+404	{0} {1} cayó.
+405	 Enemigo abatido. Blink +1.{0}
+406	El botín. Oro.
+407	El botín.
+408	El cofre se abre.
+409	El portal se abre.
+410	El héroe está aturdido.
+411	Objeto roto.
+412	El monstruo muerde cuerpo a cuerpo.
+413	El sabueso prepara una carga.
+414	El goblin marca un salto.
+415	El sabueso de ceniza marca una embestida.
+416	La araña marca un escupitajo.
+417	El cadáver prepara un salto.
+418	El gólem prepara una piedra.
+419	El chupasangre duerme y se cura.
+420	El chupasangre se lanzó en picado.
+421	El esqueleto alza la espada.
+422	El espíritu marca una casilla.
+423	El hongo soltó una espora.
+424	La espora se hincha.
+425	La brasa desapareció.
+426	La brasa volvió a su sitio.
+427	La brasa marca una casilla.
+428	El gusano se enterró.
+429	El suelo tiembla bajo el héroe.
+430	El acólito alza agujas.
+431	El cofre lanzó la lengua.
+432	La gárgola alzó el vuelo.
+433	La gárgola marca una piedra.
+434	La gárgola baja a aterrizar.
+435	El ahogado alzó géiseres.
+436	El ahogado agarró a una criatura.
+437	El susurro hechizó a un monstruo.
+438	El susurro invocó granizo.
+439	El susurro apunta un rayo.
+440	El autómata marca un cambio.
+441	El autómata coloca un barril.
+442	El cambio no encuentra a nadie.
+443	El cambio falla. El objetivo no puede moverse.
+444	El autómata cambió de lugar.
+445	{0} El cofre se abre.
+446	{0} Oro.
+447	{0} no golpeó nada. El turno se gasta igual.{1}{2}
+448	Giro.
+449	Las puertas siguen cerradas mientras viva algún monstruo.
+450	Las agujas te sujetan las piernas. No puedes moverte.
+451	Paso.
+452	 El barril revienta.
+453	Esta arma no se recarga.
+454	Cargador lleno.
+455	Recarga.
+456	Espera.
+457	Blink.
+458	Oro.
+459	El mundo no se movió.
+460	El esqueleto atacó.
+461	La piedra del gólem cayó.
+462	La araña escupió veneno.
+463	El cadáver reventó en veneno.
+464	La lengua no atrapó nada.
+465	La lengua atrapó al héroe.
+466	La lengua atrapó a un monstruo.
+467	Las agujas bloquearon el suelo.
+468	Rayo de hielo.
+469	El ahogado lanzó a la criatura.
+470	La espora reventó.
+471	La brasa estalló cerca.
+472	El gusano salió a la superficie.
+473	El sabueso embistió.
+474	El sabueso de ceniza se abalanzó.
+475	El goblin golpeó.
+476	El goblin saltó.
+477	El espíritu golpeó tras su salto.
+478	El espíritu apareció.
+479	La gárgola aterrizó.
+480	Una piedra desde arriba.
+481	Géiser.
+482	Granizo.
+483	Fin del aturdimiento. Escudo restaurado.
+484	{0}: quedan {1}.
+485	Descarga.
+486	Escudo de fuego.
+487	Flecha venenosa.
+488	Terremoto.
+489	Esquirla de hielo.
+490	Casilla vacía.
+491	Ventisca activada.
+492	Ventisca desactivada.
+493	La hoja no indica un elemento.
+494	Elige una dirección.
+495	Esa casilla no es válida.
+496	No hay maná suficiente.
+497	Termina {n} incursiones
+498	Supera {n} piso
+499	Supera {n} pisos
+500	Abate {n} monstruos
+501	Abate {n} monstruos raros
+502	Lleva {n} de oro a casa
+503	Abre {n} cofres
+504	Visita {n} sala de evento
+505	Supera un piso de nivel 3 o superior
+506	Primera sangre
+507	Abate un monstruo
+508	Salida
+509	Supera un piso
+510	Cazador
+511	Carnicero de las profundidades
+512	Cazador de rarezas
+513	Más hondo
+514	Supera el nivel {n}
+515	Hacia la oscuridad
+516	Caminante del abismo
+517	Acaparador
+518	Revientacerrojos
+519	Errante
+520	Visita {n} salas de evento
+521	Piedra de afilar
+522	Afila {n} veces
+523	Habitual del gremio
+524	Completa {n} contratos diarios
+525	Veterano
+526	Sabueso óseo
+527	Esqueleto de sabueso
+528	Araña de cueva
+529	Araña peluda de ojos rojos
+530	Cadáver podrido
+531	Zombi encorvado
+532	Fragmento de gólem
+533	Pequeño gólem de piedra
+534	Chupasangre
+535	Murciélago
+536	Limo de cripta
+537	Limo verde con una calavera dentro
+538	Guardia esqueleto
+539	Esqueleto con espada corta
+540	Espíritu pálido
+541	Fantasma andrajoso
+542	Goblin excavador
+543	Goblin con daga
+544	Hongo
+545	Criatura seta
+546	Brasa
+547	Pequeño diablillo de fuego
+548	Gusano de tumba
+549	Gusano segmentado con fauces
+550	Acólito
+551	Sectario encapuchado
+552	Sabueso de ceniza
+553	Sabueso demoníaco agrietado por el calor
+554	Cofre falso
+555	Mímico
+556	Gárgola
+557	Gárgola pequeña
+558	Ahogado
+559	Ahogado hinchado enredado en algas
+560	Susurro de hueso
+561	Esqueleto con bastón
+562	Autómata remachado
+563	Pequeño robot remachado de latón y hierro, con un ojo de cristal y un portabarriles a la espalda
+564	Espora
+565	Espora de hongo
+566	Esa pieza ya no existe.
+567	Nivel 20. El afilado está cerrado.
+568	Colmillo agrietado
+569	Fragmento de costilla
+570	Hebilla gastada
+571	Insignia apagada
+572	Tendón seco
+573	Retazo de capa
+574	Fragmento de arcilla
+575	Remache oxidado
+576	Ficha gastada
+577	Botón de hueso
+578	Astilla de ataúd
+579	Guijarro turbio
+580	Cinturón de tendón
+581	Frasco de éter
+582	Anillo de colmillo
+583	Cuenta de hechizo
+584	Placa de hueso
+585	Carbón del hogar
+586	Sello de arcilla
+587	Tapón de cera
+588	Lasca de escama
+589	Cuenta de escarcha
+590	Cinta de espíritu
+591	Fragmento de suerte
+592	Fragmento de parte
+593	Púa de golpe
+594	Chispa de fuego
+595	Guijarro de veta
+596	Diente de bilis
+597	Gota de agua
+598	Lasca de hielo
+599	Cera de tendón
+600	Escama de éter
+601	Colmillo de escarcha
+602	Cinta de hechizo
+603	Suerte de hueso
+604	Parte del hogar
+605	Púa de arcilla
+606	Chispa de cera
+607	Guijarro de escama
+608	Bilis de escarcha
+609	Gota de cinta
+610	Lasca de suerte
+611	Parte de tendón
+612	Púa de éter
+613	Chispa de colmillo
+614	Guijarro de hechizo
+615	Bilis de hueso
+616	Gota del hogar
+617	Lasca de arcilla
+618	Escarcha de tendón
+619	Púa de tendón y arcilla
+620	Chispa de éter y cera
+621	Guijarro de colmillo y escama
+622	Bilis de hechizo y escarcha
+623	Gota de hueso y cinta
+624	Lasca de hogar y suerte
+625	Parte de tendón y arcilla
+626	Púa de éter y cera
+627	Chispa de colmillo y escama
+628	Guijarro de hechizo y escarcha
+629	Bilis de hueso y cinta
+630	Gota de hogar y suerte
+631	Lasca de arcilla y parte
+632	Púa de tendón y cera
+633	Chispa de éter y escama
+634	Guijarro de colmillo y escarcha
+635	Bilis de hechizo y cinta
+636	Gota de hueso y suerte
+637	Lasca de hogar y parte
+638	Bilis de colmillo y escarcha
+639	Vial de podredumbre
+640	Cuenta de susurro
+641	Sello de cera
+642	Púa afilada
+643	Pendiente pesado
+644	Polvo de carbón
+645	Aro de cripta
+646	Brazal de guardia
+647	Capucha de araña
+648	Cuentas de acólito
+649	Ceniza de sabueso
+650	Caparazón de hueso
+651	Piel con púas
+652	Capa de brasas
+653	Botas de excavador
+654	Guantes de afilador
+655	Amuleto de hueso
+656	Anillo de tendón
+657	Máscara de espíritu
+658	Collar de perro
+659	Bolsa de hongos
+660	Vendas de gusano
+661	Espejo del susurro
+662	Escama de ahogado
+663	Pendiente de goblin
+664	Corona de cripta
+665	Corazón de brasa
+666	Colmillo de mímico
+667	Ala de guardia
+668	Bastón del susurro
+669	Caparazón de ahogado
+670	Ojo de araña
+671	Núcleo de gólem
+672	Un objetivo: el primer monstruo en la línea, hasta 2 casillas. El golpe es 80 de {0}. Las dos casillas frente a ti se vuelven {1}.
+673	Espada
+674	Tres casillas en línea recta. Golpea a cada monstruo que esté ahí.
+675	Hacha
+676	Las ocho casillas vecinas, diagonales incluidas. Un objetivo recibe 100. Cada objetivo extra baja ese golpe en 10. Ocho objetivos reciben 30 cada uno.
+677	de 100 a 30
+678	Hojas dobles
+679	Una casilla al frente. Ambas hojas golpean a ese objetivo. Dos golpes de 50.
+680	50, dos veces
+681	Lanza
+682	Dos casillas en línea. Golpea a cada monstruo en ellas. La casilla cercana recibe 60. La lejana, 100.
+683	60 cerca, 100 lejos
+684	Pistola
+685	Un objetivo: el primer monstruo en la línea, hasta 3 casillas. Cargador de 3, luego recarga.
+686	Rifle
+687	Cada monstruo en la línea, hasta 4 casillas, recibe 80. Cargador de 3, luego recarga.
+688	Escopeta
+689	La casilla de delante y tres casillas en fila en el paso siguiente. La de delante recibe 180. Cada casilla del paso siguiente recibe 80. Cargador de 2, luego recarga.
+690	180 delante, 80 detrás
+691	Poco común
+692	Raro
+693	Épico
+694	Daño {0} o {1}.
+695	Daño {0}.
+696	Recarga {0}.
+697	{0} Maná {1}. {2}
+698	{0} {1} Nivel {2}.
+699	Descarga
+700	Un monstruo en el rombo de Blink. Si no tiene otro monstruo al lado, recibe el golpe de fuego completo. Si los tiene, él y esos vecinos reciben el golpe de fuego menor, cinco monstruos como máximo. Los vecinos extra se omiten. No crea casillas elementales.
+701	Sobre ti durante cinco finales de ronda. En cada final, cada monstruo a tu lado recibe daño de fuego. El primer pulso es al final del turno de lanzamiento y siguen aunque estés aturdido. El escudo recibe el daño antes que tu salud. Durabilidad 100. El agua la gasta el doble, el fuego nada, lo demás uno por uno. En cero, el resto del golpe te alcanza. Termina tras el quinto pulso aunque quede durabilidad.
+702	Interruptor. No gasta el turno ni tiene recarga. Mientras está activo, al final de cada ronda cada monstruo en el 5×5 a tu alrededor recibe daño de agua y esas casillas se vuelven agua. El pulso gasta maná. Si no puedes pagar, la tormenta termina y no golpea. Vuelve a pulsar para apagarla al instante. Puedes atacar o moverte en el turno en que la cambias.
+703	Flecha venenosa
+704	Elige una de cuatro direcciones, no una casilla. El rayo avanza hasta el primer monstruo o una casilla sin suelo. No atraviesa. El monstruo recibe daño de veneno a la salud y una acumulación de veneno, la misma ventana que una casilla de veneno. El daño no se convierte en acumulaciones y el rayo no deja casilla de veneno. Un rayo vacío también gasta el turno. La inmunidad al veneno detiene el golpe y la acumulación.
+705	Terremoto
+706	Una casilla en el rombo de Blink. Durante cuatro finales de ronda, cada monstruo en el 3×3 recibe daño de tierra y luego esas casillas se vuelven aceite. El primer pulso es al final del turno de lanzamiento y siguen aunque estés aturdido. No gasta maná por pulso. La bonificación del aceite se aplica desde el siguiente golpe, no en este daño. Una nueva sala borra la zona.
+707	Esquirla de hielo
+708	Una casilla en el rombo de Blink. Quita todas las casillas de hielo del 3×3 a su alrededor. No coloca hielo nuevo. Si hay un monstruo en la casilla elegida, recibe daño de hielo por cada casilla de hielo quitada. Los vecinos no reciben golpe. El hielo desaparece antes del golpe, así que estar sobre hielo no aturde. Si no había hielo, el turno se gasta igual y el golpe es cero.
+709	Sin recarga.
+710	Vida y maná
+711	Combate
+712	Crítico y esquiva
+713	Coste de habilidades
+714	Resistencias
+715	Poder de estados
+716	Cripta
+717	Catacumbas
+718	Encrucijada
+719	Mazmorra ciega
+720	Rotonda
+721	Grieta
+722	Cueva
+723	Rombo
+724	Pozo
+725	Cornisas
+726	Bastón de fuego
+727	Bastón de tierra
+728	Bastón de agua
+729	Bastón de veneno
+730	Bastón de hielo
+731	fuego
+732	tierra
+733	agua
+734	veneno
+735	hielo
+736	aceite
+737	Común
+738	Legendario
+739	PV
+740	PM
+741	Arriba
+742	Abajo
+743	Izquierda
+744	Derecha
+745	Completa
+746	Salir

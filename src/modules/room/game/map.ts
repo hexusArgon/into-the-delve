@@ -1,3 +1,6 @@
+import { drawEventMark, type RoomEvent } from "./event-room.ts";
+import { TEXT_FONT } from "./fonts.ts";
+import { t, translateText } from "./i18n.ts";
 import type { Side } from "../data/rooms.ts";
 import type { Box } from "./dungeon.ts";
 import type { Cell } from "./sim.ts";
@@ -9,10 +12,13 @@ export interface MapView {
     links: Partial<Record<Side, number>>;
     role: string;
     portal: Cell | null;
+    event?: RoomEvent | null;
   }[];
   visited: readonly boolean[];
   cleared: readonly boolean[];
   current: number;
+  /** Событие текущей комнаты уже исчерпано: метка тускнеет. */
+  eventSpent?: boolean;
   /** Почему клик по карте не переносит. Empty — переход доступен. */
   teleportBlock: string | null;
   /** Портал в хаб в текущей комнате. Empty, пока этаж не пройден. */
@@ -194,6 +200,7 @@ export function drawMinimap(ctx: CanvasRenderingContext2D, width: number, map: M
       ctx.fillRect(c.x - mark / 2, c.y - mark / 2, mark, mark);
     }
     if (room.portal) drawPortalMark(ctx, c.x, c.y, cell * 0.34, index === map.current);
+    if (room.event) drawEventMark(ctx, c.x + cell * 0.28, c.y - cell * 0.28, cell * 0.16, room.event.kind);
   });
   ctx.restore();
 }
@@ -243,13 +250,13 @@ export function drawMapOverlay(ctx: CanvasRenderingContext2D, width: number, hei
   ctx.stroke();
 
   ctx.fillStyle = "#d4bc82";
-  ctx.font = `600 ${28 * scale}px Palatino Linotype, Palatino, serif`;
+  ctx.font = `600 ${28 * scale}px ${TEXT_FONT}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText("Floor map", left + panelW / 2, top + 32 * scale);
+  ctx.fillText(t("Floor map"), left + panelW / 2, top + 32 * scale);
   ctx.fillStyle = "rgba(230, 220, 200, 0.72)";
-  ctx.font = `${18 * scale}px Palatino Linotype, Palatino, serif`;
-  ctx.fillText(`Teleports open: ${portals}`, left + panelW / 2, top + 62 * scale);
+  ctx.font = `${18 * scale}px ${TEXT_FONT}`;
+  ctx.fillText(t("Teleports open: {n}", { n: portals }), left + panelW / 2, top + 62 * scale);
 
   ctx.strokeStyle = "rgba(110, 88, 48, 0.75)";
   ctx.lineWidth = Math.max(4, cell * 0.16);
@@ -272,15 +279,16 @@ export function drawMapOverlay(ctx: CanvasRenderingContext2D, width: number, hei
       ctx.fillRect(c.x - mark / 2, c.y - mark / 2, mark, mark);
     }
     if (room.portal) drawPortalMark(ctx, c.x, c.y, cell * 0.32, canGo || index === map.current);
+    if (room.event) drawEventMark(ctx, c.x + cell * 0.3, c.y - cell * 0.3, cell * 0.14, room.event.kind);
     hits.push({ index, x: c.x, y: c.y, half });
   });
 
   ctx.fillStyle = "rgba(230, 220, 200, 0.78)";
-  ctx.font = `${18 * scale}px Palatino Linotype, Palatino, serif`;
+  ctx.font = `${18 * scale}px ${TEXT_FONT}`;
   const hint = map.teleportBlock ?? (canLeave ? "Click another room that has a teleport" : "Find another room with a teleport");
-  ctx.fillText(hint, left + panelW / 2, top + panelH - 46 * scale);
+  ctx.fillText(translateText(hint), left + panelW / 2, top + panelH - 46 * scale);
   ctx.fillStyle = "rgba(154, 141, 120, 0.7)";
-  ctx.fillText("Tab — close", left + panelW / 2, top + panelH - 22 * scale);
+  ctx.fillText(t("Tab — close"), left + panelW / 2, top + panelH - 22 * scale);
   ctx.restore();
   return hits;
 }
