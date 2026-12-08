@@ -1,6 +1,8 @@
 import { musicEnabled, musicVolume, setMusicEnabled, setMusicVolume } from "./music.ts";
 import { playFootstep, setSfxEnabled, setSfxVolume, sfxEnabled, sfxVolume } from "./sfx.ts";
 import { reduceMotion, setReduceMotion, setShakeSetting, shakeSetting, SHAKE_MAX } from "./comfort.ts";
+import { LANGUAGES, language, setLanguage, t, type Lang } from "./i18n.ts";
+import { playUi, setUiSoundEnabled, setUiSoundVolume, uiSoundEnabled, uiSoundVolume } from "./ui-sound.ts";
 
 /** Окно настроек поверх меню. Закрывается фоном и Escape. `onTutorial` запускает урок. */
 export function openSettings(host: HTMLElement, onTutorial?: () => void): void {
@@ -13,7 +15,7 @@ export function openSettings(host: HTMLElement, onTutorial?: () => void): void {
 
   const title = document.createElement("h1");
   title.className = "dungeon-title";
-  title.textContent = "Settings";
+  title.textContent = t("Settings");
 
   const close = (): void => {
     veil.remove();
@@ -28,13 +30,13 @@ export function openSettings(host: HTMLElement, onTutorial?: () => void): void {
   const done = document.createElement("button");
   done.type = "button";
   done.className = "dungeon-button";
-  done.textContent = "Close";
+  done.textContent = t("Close");
   done.addEventListener("click", close);
 
   const tutorial = document.createElement("button");
   tutorial.type = "button";
   tutorial.className = "dungeon-button";
-  tutorial.textContent = "Play Tutorial";
+  tutorial.textContent = t("Play Tutorial");
   tutorial.addEventListener("click", () => {
     close();
     onTutorial?.();
@@ -42,12 +44,18 @@ export function openSettings(host: HTMLElement, onTutorial?: () => void): void {
 
   panel.append(
     title,
-    channelRow("Music", musicEnabled, setMusicEnabled, musicVolume, setMusicVolume),
-    channelRow("Sounds", sfxEnabled, setSfxEnabled, sfxVolume, setSfxVolume, () => {
+    languageRow(() => {
+      close();
+      openSettings(host, onTutorial);
+    }),
+    channelRow(t("Music"), musicEnabled, setMusicEnabled, musicVolume, setMusicVolume),
+    channelRow(t("Sounds"), sfxEnabled, setSfxEnabled, sfxVolume, setSfxVolume, () => {
       if (sfxEnabled()) playFootstep("right", 0.2);
     }),
+    channelRow(t("Interface"), uiSoundEnabled, setUiSoundEnabled, uiSoundVolume, setUiSoundVolume, () => playUi("coin")),
     shakeRow(),
     calmRow(),
+    padNote(),
     ...(onTutorial ? [tutorial] : []),
     done,
   );
@@ -74,7 +82,7 @@ function channelRow(
   slider.max = "100";
   slider.step = "1";
   slider.className = "dungeon-setting-slider";
-  slider.setAttribute("aria-label", `Volume: ${label}`);
+  slider.setAttribute("aria-label", t("Volume: {name}", { name: label }));
 
   const value = document.createElement("span");
   value.className = "dungeon-setting-value";
@@ -88,7 +96,7 @@ function channelRow(
     const pct = Math.round(readVolume() * 100);
     slider.value = String(pct);
     value.textContent = `${pct}%`;
-    button.textContent = on ? "On" : "Off";
+    button.textContent = on ? t("On") : t("Off");
     button.setAttribute("aria-pressed", on ? "true" : "false");
   };
   slider.addEventListener("input", () => {
@@ -110,22 +118,22 @@ function shakeRow(): HTMLElement {
   const row = document.createElement("div");
   row.className = "dungeon-setting";
   const name = document.createElement("span");
-  name.textContent = "Screen shake";
+  name.textContent = t("Screen shake");
   const slider = document.createElement("input");
   slider.type = "range";
   slider.min = "0";
   slider.max = String(Math.round(SHAKE_MAX * 100));
   slider.step = "5";
   slider.className = "dungeon-setting-slider";
-  slider.setAttribute("aria-label", "Screen shake strength");
+  slider.setAttribute("aria-label", t("Screen shake strength"));
   const value = document.createElement("span");
   value.className = "dungeon-setting-value";
   const paint = (): void => {
     const pct = Math.round(shakeSetting() * 100);
     slider.value = String(pct);
-    value.textContent = pct === 0 ? "Off" : `${pct}%`;
+    value.textContent = pct === 0 ? t("Off") : `${pct}%`;
     slider.disabled = reduceMotion();
-    row.title = reduceMotion() ? "Reduce motion is on: the screen does not shake." : "";
+    row.title = reduceMotion() ? t("Reduce motion is on: the screen does not shake.") : "";
   };
   slider.addEventListener("input", () => {
     setShakeSetting(Number(slider.value) / 100);
@@ -142,16 +150,16 @@ function calmRow(): HTMLElement {
   const row = document.createElement("div");
   row.className = "dungeon-setting";
   const name = document.createElement("span");
-  name.textContent = "Reduce motion";
+  name.textContent = t("Reduce motion");
   const note = document.createElement("span");
   note.className = "dungeon-setting-note";
-  note.textContent = "No shake, knockback, breathing, flicker or drifting particles.";
+  note.textContent = t("No shake, knockback, breathing, flicker or drifting particles.");
   const button = document.createElement("button");
   button.type = "button";
   button.className = "dungeon-button";
   const paint = (): void => {
     const on = reduceMotion();
-    button.textContent = on ? "On" : "Off";
+    button.textContent = on ? t("On") : t("Off");
     button.setAttribute("aria-pressed", on ? "true" : "false");
   };
   button.addEventListener("click", () => {
@@ -162,4 +170,44 @@ function calmRow(): HTMLElement {
   paint();
   row.append(name, note, button);
   return row;
+}
+
+/** Язык игры. Список — на своих языках; выбор сразу перерисовывает окно. */
+function languageRow(reopen: () => void): HTMLElement {
+  const row = document.createElement("div");
+  row.className = "dungeon-setting";
+  const name = document.createElement("span");
+  name.textContent = t("Language");
+  const select = document.createElement("select");
+  select.className = "dungeon-setting-select";
+  select.setAttribute("aria-label", t("Language"));
+  for (const item of LANGUAGES) {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    option.lang = item.id;
+    option.selected = item.id === language();
+    select.append(option);
+  }
+  select.addEventListener("change", () => {
+    select.disabled = true;
+    void setLanguage(select.value as Lang).then(reopen);
+  });
+  row.append(name, select);
+  return row;
+}
+
+/** Подсказка по геймпаду: раскладка не видна нигде больше. */
+function padNote(): HTMLElement {
+  const details = document.createElement("details");
+  details.className = "dungeon-setting dungeon-pad-help";
+  const summary = document.createElement("summary");
+  summary.textContent = t("Gamepad");
+  const list = document.createElement("p");
+  list.className = "dungeon-setting-note";
+  list.textContent = t(
+    "Stick: move. A: attack or confirm a tile. B: cancel. X: wait. Y: reload. RB: Blink. LB: pick up or open. RT + A/B/X/Y: abilities 1–4. Back: map. Start: menu. In menus the stick moves focus, A presses, B goes back.",
+  );
+  details.append(summary, list);
+  return details;
 }

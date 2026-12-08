@@ -4,8 +4,9 @@
 :root {
   --hud: calc(min(100vw / 1440, 100vh / 900) * 0.9);
   /* Шрифты лежат в сборке (fonts.ts): Cinzel для заголовков, Alegreya для текста. */
-  --font-display: "Cinzel", "Palatino Linotype", Palatino, serif;
-  --font-text: "Alegreya", "Palatino Linotype", Palatino, serif;
+  --font-cjk: "Noto Serif CJK SC", "Noto Serif CJK JP", "Noto Serif CJK KR", "Source Han Serif", "Songti SC", "Hiragino Mincho ProN", "Yu Mincho", "Batang", serif;
+  --font-display: "Cinzel", "Alegreya", "Palatino Linotype", Palatino, var(--font-cjk);
+  --font-text: "Alegreya", "Palatino Linotype", Palatino, var(--font-cjk);
 }
 
 .dungeon {
@@ -1048,12 +1049,9 @@ button.dungeon-prompt {
   pointer-events: all;
 }
 
-.dungeon-shape:hover,
+/* Свечение при наведении и фокусе ставит glowShape (menu-keys.ts) атрибутами SVG. */
 .dungeon-shape:focus-visible {
-  fill: url("#menu-glow");
   stroke: none;
-  filter: url("#menu-soft");
-  mix-blend-mode: screen;
 }
 
 .dungeon-hot-label {

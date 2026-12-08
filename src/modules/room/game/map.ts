@@ -1,3 +1,4 @@
+import { drawEventMark, type RoomEvent } from "./event-room.ts";
 import { TEXT_FONT } from "./fonts.ts";
 import type { Side } from "../data/rooms.ts";
 import type { Box } from "./dungeon.ts";
@@ -10,10 +11,13 @@ export interface MapView {
     links: Partial<Record<Side, number>>;
     role: string;
     portal: Cell | null;
+    event?: RoomEvent | null;
   }[];
   visited: readonly boolean[];
   cleared: readonly boolean[];
   current: number;
+  /** Событие текущей комнаты уже исчерпано: метка тускнеет. */
+  eventSpent?: boolean;
   /** Почему клик по карте не переносит. Empty — переход доступен. */
   teleportBlock: string | null;
   /** Портал в хаб в текущей комнате. Empty, пока этаж не пройден. */
@@ -195,6 +199,7 @@ export function drawMinimap(ctx: CanvasRenderingContext2D, width: number, map: M
       ctx.fillRect(c.x - mark / 2, c.y - mark / 2, mark, mark);
     }
     if (room.portal) drawPortalMark(ctx, c.x, c.y, cell * 0.34, index === map.current);
+    if (room.event) drawEventMark(ctx, c.x + cell * 0.28, c.y - cell * 0.28, cell * 0.16, room.event.kind);
   });
   ctx.restore();
 }
@@ -273,6 +278,7 @@ export function drawMapOverlay(ctx: CanvasRenderingContext2D, width: number, hei
       ctx.fillRect(c.x - mark / 2, c.y - mark / 2, mark, mark);
     }
     if (room.portal) drawPortalMark(ctx, c.x, c.y, cell * 0.32, canGo || index === map.current);
+    if (room.event) drawEventMark(ctx, c.x + cell * 0.3, c.y - cell * 0.3, cell * 0.14, room.event.kind);
     hits.push({ index, x: c.x, y: c.y, half });
   });
 

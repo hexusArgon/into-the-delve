@@ -9,6 +9,7 @@ import type { RunAbility } from "../data/hero-abilities.ts";
 import { EMPTY_GEAR, type GearBonus } from "../data/items.ts";
 import { weaponById, WEAPON_VERSIONS, type WeaponId } from "../data/weapons.ts";
 import { rollDropCount } from "./adventure.ts";
+import { EVENT_CHANCE, EVENT_KINDS, type EventKind, type RoomEvent } from "./event-room.ts";
 import {
   DIRS,
   OPPOSITE,
@@ -29,7 +30,7 @@ import {
   type RoomState,
 } from "./sim.ts";
 
-export type RoomRole = "start" | "fight";
+export type RoomRole = "start" | "fight" | EventKind;
 
 export interface FloorRoom {
   /** Rank комнаты на карте этажа. Соседи по карте соединены дверью. */
@@ -41,6 +42,8 @@ export interface FloorRoom {
   portal: Cell | null;
   /** Id из таблицы монстров. В стартовой комнате список пуст. */
   monsterIds: string[];
+  /** Комната события: отмеченная клетка. У боевых и стартовой — нет. */
+  event?: RoomEvent | null;
 }
 
 /** В боевой комнате от 2 до 6 монстров. Тип каждый раз заново, повторы можно. Рарников не больше одного. */
@@ -81,6 +84,8 @@ export interface Run {
   adventure: number;
   /** Вещи забега и кто их уронит. Считается один раз, в начале. */
   parcels: LootParcel[];
+  /** Сколько раз в комнате выбрали действие события (торговец продаёт несколько раз). */
+  eventUses: number[];
   state: RoomState;
 }
 
@@ -188,6 +193,35 @@ function placeMonsters(rooms: FloorRoom[], rng: () => number): void {
       if (pick.rare) rare = true;
     }
   }
+}
+
+/**
+ * Одна комната события на этаж, с шансом EVENT_CHANCE. Не стартовая и не комната портала в хаб:
+ * портал открывается зачисткой, а в тихой комнате зачищать некого. Монстры комнаты уходят.
+ */
+export function placeEvent(rooms: FloorRoom[], hub: number, rng: () => number): void {
+  if (rooms.length < 4 || rng() >= EVENT_CHANCE) return;
+  const pool = rooms.flatMap((room, index) => (index !== 0 && index !== hub && room.role === "fight" ? [index] : []));
+  if (pool.length === 0) return;
+  const index = pool[Math.floor(rng() * pool.length)]!;
+  const room = rooms[index]!;
+  const kind = EVENT_KINDS[Math.floor(rng() * EVENT_KINDS.length)]!;
+  const cell = portalCell(room.pattern, rng);
+  // Телепорт и событие на одной клетке мешали бы друг другу: событие встаёт рядом.
+  const clash = room.portal && room.portal.x === cell.x && room.portal.y === cell.y;
+  room.role = kind;
+  room.monsterIds = [];
+  room.event = { kind, cell: clash ? spareEventCell(room.pattern, room.portal!) : cell };
+}
+
+function spareEventCell(pattern: RoomPattern, avoid: Cell): Cell {
+  const layout = buildLayout(pattern);
+  for (const step of Object.values(DIRS)) {
+    const x = avoid.x + step.x;
+    const y = avoid.y + step.y;
+    if (x > 0 && y > 0 && x < pattern.w - 1 && y < pattern.h - 1 && !isBlocked(layout, x, y) && !isPit(layout, x, y)) return { x, y };
+  }
+  return avoid;
 }
 
 /** Сколько rooms этажа получают телепорт: доля PORTAL_SHARE, округление до целого. */
@@ -303,6 +337,32 @@ function scatterMonsters(state: RoomState, rng: () => number): void {
     monster.x = cell.x;
     monster.y = cell.y;
   });
+}
+
+/** Клетка события свободна: мебель сдвигает метку на ближайшую пустую клетку, бочки и стулья с неё убираются. */
+function clearEventCell(state: RoomState, event: RoomEvent): void {
+  const room = state.room;
+  const free = (x: number, y: number): boolean =>
+    isFloor(room, x, y) &&
+    !isBlocked(room, x, y) &&
+    !isPit(room, x, y) &&
+    !state.exits.some((door) => door.x === x && door.y === y) &&
+    !state.chests.some((chest) => chest.x === x && chest.y === y);
+  if (!free(event.cell.x, event.cell.y)) {
+    const reach = distancesTo(room, state.hero);
+    let best: { cell: Cell; d: number } | null = null;
+    for (let y = 0; y < room.h; y += 1) {
+      for (let x = 0; x < room.w; x += 1) {
+        if (!free(x, y) || (reach[y * room.w + x] ?? -1) < 0) continue;
+        const d = Math.abs(x - event.cell.x) + Math.abs(y - event.cell.y);
+        if (!best || d < best.d) best = { cell: { x, y }, d };
+      }
+    }
+    if (best) event.cell = best.cell;
+  }
+  const at = (cell: Cell): boolean => cell.x === event.cell.x && cell.y === event.cell.y;
+  state.barrels = state.barrels.filter((barrel) => !at(barrel));
+  state.chairs = state.chairs.filter((chair) => !at(chair));
 }
 
 function stateChestsOpen(state: RoomState): string[] {
@@ -437,8 +497,10 @@ function enter(
     scatterMonsters(state, seeded((run.seed + 1) * 1000 + index * 17));
   }
   state.carried = carried;
+  if (room.event) clearEventCell(state, room.event);
   if (room.role === "fight") seedGround(state);
   if (room.role === "start" && !via) state.note = "";
+  else if (room.event) state.note = "A quiet room. Something waits on the marked tile.";
   else if (!cleared) state.note = "The doors slammed shut. Defeat the monsters to leave.";
   return state;
 }
@@ -452,8 +514,10 @@ export function createRun(
   adventure = 0,
 ): Run {
   const rooms = buildFloor(seed);
+  const hub = pickHubRoom(rooms, seeded((seed ^ 0x51ed1234) >>> 0));
+  placeEvent(rooms, hub, seeded((seed ^ 0x2c1b3c6d) >>> 0));
   const parcels = planParcels(rooms, seed, adventure);
-  const cleared = rooms.map((room) => room.role === "start");
+  const cleared = rooms.map((room) => room.role !== "fight");
   const visited = rooms.map((_, index) => index === 0);
   const goods = rooms.map(() => ({ broken: [], piles: [], loot: [] as (Cell & CarryLoot)[], opened: [] }));
   const run = {
@@ -469,10 +533,11 @@ export function createRun(
     visited,
     cleared,
     current: 0,
-    hub: pickHubRoom(rooms, seeded((seed ^ 0x51ed1234) >>> 0)),
+    hub,
     exit: null,
     adventure,
     parcels,
+    eventUses: rooms.map(() => 0),
     state: null as unknown as RoomState,
   };
   run.state = enter(run, 0, null, HERO_HP + gear.maxHp, 0);

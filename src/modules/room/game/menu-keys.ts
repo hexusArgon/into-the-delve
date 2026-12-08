@@ -17,10 +17,28 @@ function blocked(): boolean {
   return active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement || active instanceof HTMLSelectElement;
 }
 
+/**
+ * Свечение фигуры — атрибуты SVG, не CSS: на проде стили лежат на другом домене,
+ * и url(#menu-glow) из таблицы стилей там не находит градиент страницы.
+ */
+export function glowShape(shape: SVGPolygonElement, on: boolean): void {
+  shape.classList.toggle("is-lit", on);
+  if (on) {
+    shape.setAttribute("fill", "url(#menu-glow)");
+    shape.setAttribute("filter", "url(#menu-soft)");
+    shape.style.mixBlendMode = "screen";
+  } else {
+    shape.setAttribute("fill", "transparent");
+    shape.removeAttribute("filter");
+    shape.style.mixBlendMode = "";
+  }
+}
+
 export function armMenu(frame: HTMLElement, entries: readonly MenuEntry[], showKeys: boolean): void {
   for (const entry of entries) {
     const lit = (on: boolean): void => {
       entry.label.classList.toggle("is-lit", on);
+      glowShape(entry.shape, on);
     };
     entry.shape.addEventListener("pointerenter", () => lit(true));
     entry.shape.addEventListener("pointerleave", () => lit(document.activeElement === entry.shape));
@@ -30,12 +48,13 @@ export function armMenu(frame: HTMLElement, entries: readonly MenuEntry[], showK
     entry.label.addEventListener("click", entry.run);
     entry.label.addEventListener("pointerenter", () => {
       lit(true);
-      entry.shape.classList.add("is-lit");
     });
     entry.label.addEventListener("pointerleave", () => {
       lit(false);
-      entry.shape.classList.remove("is-lit");
     });
+    // Геймпад водит фокус по подписям: фигура на картинке светится вместе с ними.
+    entry.label.addEventListener("focus", () => lit(true));
+    entry.label.addEventListener("blur", () => lit(false));
     if (showKeys) {
       const key = document.createElement("kbd");
       key.className = "dungeon-hot-key";

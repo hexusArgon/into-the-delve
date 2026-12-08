@@ -1,5 +1,10 @@
 import { RoomRenderer } from "./view.ts";
 import { nudgeLesson } from "./lesson-nudge.ts";
+import { RunTallyKeeper } from "./run-tally.ts";
+import { resolveEvent, TRADER_STOCK } from "./event-room.ts";
+import { openEventDialog } from "./event-view.ts";
+import { t } from "./i18n.ts";
+import { playUi } from "./ui-sound.ts";
 import { loadSprites, type Sprites } from "./sprites.ts";
 import { abilityAim, arrowBeam, attack, blink, blinkCells, castHeroAbility, face, interactTarget, livingMonsters, nearestAim, onBoard, reload, roomMonsters, step, useChest, usePickup, usePortal, wait, weaponAim, type Dir, type RoomState } from "./sim.ts";
 import { heroAuras, monsterAuras, type Aura } from "./statuses.ts";
@@ -184,6 +189,7 @@ export class RoomController {
   private readonly onHub?: () => void;
   private readonly host: HTMLElement;
   private floorsCleared = 0;
+  private readonly tally = new RunTallyKeeper();
   private pause: HTMLElement | null = null;
   private character: HTMLElement | null = null;
   private readonly lesson: LessonHooks | null;
@@ -213,6 +219,7 @@ export class RoomController {
     this.weaponHit = lesson ? null : weaponHit;
     this.abilities = lesson ? [] : abilities;
     this.run = lesson ? tutorialRun(this.lessonStep) : createRun(this.seed, weapon, gear, this.weaponHit, this.abilities, this.adventure);
+    this.tally.observe(this.run.state, this.run.current);
     host.replaceChildren();
     enterScreen(host, "room", false);
     host.className = "dungeon";
@@ -401,7 +408,14 @@ export class RoomController {
     return list;
   }
 
+  /** Монстры, редкие, сундуки и комнаты событий за этот забег. */
+  get runTally(): { kills: number; rares: number; chests: number; events: number } {
+    this.tally.observe(this.state, this.run.current);
+    return { kills: this.tally.kills, rares: this.tally.rares, chests: this.tally.chests, events: this.tally.events };
+  }
+
   private commit(): void {
+    if (!this.lesson) this.tally.observe(this.state, this.run.current);
     syncRun(this.run);
     if (!this.lesson || !this.run.exit) return;
     this.run.exit = null;
@@ -529,6 +543,8 @@ export class RoomController {
     this.resolutionQuery?.removeEventListener("change", this.onResize);
     document.removeEventListener("fullscreenchange", this.onFullscreen);
     document.removeEventListener("pointerdown", this.onAimPointer, true);
+    this.host.querySelector(".dungeon-event")?.remove();
+    this.closeEvent = null;
   }
 
   private dropAbilityAim(): void {
@@ -756,6 +772,7 @@ export class RoomController {
     if (this.state.outcome === "lost") this.releaseMoves();
     this.commit();
     if (travel(this.run)) {
+      if (!this.lesson) this.tally.observe(this.state, this.run.current);
       this.renderer.resetCamera();
       this.renderer.flash();
       this.voiceAggro();
@@ -767,6 +784,7 @@ export class RoomController {
     this.playMoves(places);
     this.refresh();
     if (this.state.hero.x !== from.x || this.state.hero.y !== from.y || this.state.outcome === "won") this.lessonAfter("step");
+    if (this.state.hero.x !== from.x || this.state.hero.y !== from.y) this.checkEvent();
   }
 
   private lostBanner(onHub: () => void): HTMLElement {
@@ -956,6 +974,7 @@ export class RoomController {
     const index = this.renderer.mapRoomAt(point.x, point.y);
     if (index === null) return;
     if (teleport(this.run, index)) {
+      if (!this.lesson) this.tally.observe(this.state, this.run.current);
       this.mapOpen = false;
       this.choosingBlink = false;
       this.renderer.resetCamera();
@@ -1601,6 +1620,7 @@ export class RoomController {
 
   private handleKey(event: KeyboardEvent): void {
     if (!this.ready) return;
+    if (this.closeEvent) return;
     if (event.code === "KeyI") {
       event.preventDefault();
       if (!event.repeat) this.toggleCharacter();
@@ -1936,6 +1956,7 @@ export class RoomController {
       current: this.run.current,
       teleportBlock,
       exit: this.run.exit?.room === this.run.current ? this.run.exit.cell : null,
+      eventSpent: this.eventSpent(),
     };
   }
 
@@ -1953,6 +1974,162 @@ export class RoomController {
       this.mapOpen,
       !this.coarse || this.aimingWeapon,
     );
+    this.drawPadCursor();
+  }
+
+  // ---------- Комната события (event-room.ts): окно на отмеченной клетке.
+
+  private readonly eventSeen = new Set<number>();
+  private closeEvent: (() => void) | null = null;
+
+  private eventSpent(): boolean {
+    const room = this.run.rooms[this.run.current];
+    if (!room?.event) return false;
+    const uses = this.run.eventUses[this.run.current] ?? 0;
+    return room.event.kind === "trader" ? uses >= TRADER_STOCK : uses > 0;
+  }
+
+  /** Герой встал на метку события: открыть окно. Первый визит засчитывается в задания и достижения. */
+  private checkEvent(): void {
+    if (this.lesson || this.closeEvent) return;
+    const index = this.run.current;
+    const event = this.run.rooms[index]?.event;
+    if (!event || this.state.hero.x !== event.cell.x || this.state.hero.y !== event.cell.y) return;
+    this.releaseMoves();
+    if (!this.eventSeen.has(index)) {
+      this.eventSeen.add(index);
+      this.tally.events += 1;
+    }
+    playUi("open");
+    this.closeEvent = openEventDialog(this.host, {
+      kind: event.kind,
+      level: this.adventure,
+      uses: () => this.run.eventUses[index] ?? 0,
+      gold: () => this.state.carried,
+      pick: (id) => {
+        const hero = this.state.hero;
+        const result = resolveEvent(id, { hp: hero.hp, maxHp: hero.maxHp }, this.state.carried, this.adventure, Math.random);
+        const cue = result.gold > this.state.carried ? "coin" : result.hp < hero.hp ? "fail" : "hone";
+        hero.hp = result.hp;
+        this.state.carried = result.gold;
+        this.run.eventUses[index] = (this.run.eventUses[index] ?? 0) + 1;
+        playUi(cue);
+        const line = t(result.note, { n: result.value });
+        this.state.note = line;
+        this.commit();
+        this.refresh();
+        return line;
+      },
+      onClose: () => {
+        this.closeEvent = null;
+        this.refresh();
+      },
+    });
+  }
+
+  // ---------- Геймпад (gamepad.ts): прицел клеткой вместо мыши.
+
+  private padCell: { x: number; y: number } | null = null;
+
+  /** Идёт выбор клетки: Blink, способность с прицелом или оружие с телефона. */
+  get padAiming(): boolean {
+    return this.choosingBlink || this.abilitySlot !== null || this.aimingWeapon;
+  }
+
+  /** Окно поверх боя: пауза, лист героя, карта или конец забега. Геймпад тогда водит фокус по кнопкам. */
+  get padOverlay(): boolean {
+    return this.pause !== null || this.character !== null || this.state.outcome === "lost" || this.closeEvent !== null || this.host.querySelector(".dungeon-settings") !== null;
+  }
+
+  private padStart(): void {
+    const step = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } }[this.state.hero.facing];
+    this.padCell = { x: this.state.hero.x + step.x, y: this.state.hero.y + step.y };
+    this.padTrack();
+  }
+
+  /** Курсор следует за прицелом: hover рисует подсказки, look — направление выстрела. */
+  private padTrack(): void {
+    const cell = this.padCell;
+    if (!cell) return;
+    this.hover = cell;
+    if (this.abilitySlot === null || this.state.abilities[this.abilitySlot]?.cast !== "arrow") {
+      this.state.look = weaponAim(this.state.hero, cell);
+    } else {
+      this.state.look = nearestAim(this.state.hero, cell);
+      this.syncArrowAim();
+    }
+    this.paintAuras();
+    this.draw();
+  }
+
+  /** Сдвинуть курсор прицела на клетку. */
+  padMove(dir: Dir): void {
+    if (!this.padAiming) return;
+    if (!this.padCell) this.padStart();
+    const step = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } }[dir];
+    const room = this.state.room;
+    const cell = this.padCell!;
+    this.padCell = { x: Math.max(0, Math.min(room.w - 1, cell.x + step.x)), y: Math.max(0, Math.min(room.h - 1, cell.y + step.y)) };
+    this.padTrack();
+  }
+
+  /** A: удар вперёд, а при выборе клетки — подтвердить её. */
+  padConfirm(): void {
+    if (this.mapOpen) return;
+    const cell = this.padCell;
+    if (this.abilitySlot !== null) {
+      this.padCell = null;
+      this.confirmAbility(cell);
+    } else if (this.choosingBlink) {
+      this.padCell = null;
+      this.confirmBlink(cell);
+    } else if (this.aimingWeapon) {
+      this.padCell = null;
+      this.confirmWeapon(cell);
+    } else {
+      this.attack();
+    }
+    this.hover = null;
+    this.refresh();
+  }
+
+  /** B: снять прицел. */
+  padCancel(): void {
+    if (!this.padAiming) return;
+    this.choosingBlink = false;
+    this.aimingWeapon = false;
+    this.dropAbilityAim();
+    this.padCell = null;
+    this.hover = null;
+    this.refresh();
+  }
+
+  /** RB: Blink — курсор встаёт перед героем. */
+  padBlink(): void {
+    this.toggleBlink();
+    if (this.choosingBlink) this.padStart();
+    else this.padCell = null;
+  }
+
+  /** Способность из слота: если ей нужна клетка, курсор встаёт перед героем. */
+  padAbility(slot: number): void {
+    this.pressAbility(slot);
+    if (this.abilitySlot !== null) this.padStart();
+  }
+
+  private drawPadCursor(): void {
+    if (!this.padCell || !this.padAiming || this.mapOpen) return;
+    const rect = this.renderer.cellRect(this.padCell);
+    if (!rect) return;
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.strokeStyle = "#f2d58a";
+    ctx.lineWidth = Math.max(2, rect.size * 0.06);
+    ctx.shadowColor = "rgba(242, 213, 138, 0.8)";
+    ctx.shadowBlur = rect.size * 0.2;
+    const inset = ctx.lineWidth;
+    ctx.strokeRect(rect.x + inset, rect.y + inset, rect.size - inset * 2, rect.size - inset * 2);
+    ctx.restore();
   }
 
   private sealDeath(): void {

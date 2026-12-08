@@ -359,11 +359,6 @@
   box-shadow: 0 0 calc(12 * var(--hud)) rgba(242, 197, 82, 0.45);
 }
 
-.dungeon-shape.is-lit {
-  fill: url("#menu-glow");
-  filter: url("#menu-soft");
-  mix-blend-mode: screen;
-}
 
 .dungeon-hot-key {
   display: inline-grid;

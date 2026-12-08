@@ -29,18 +29,18 @@ import type { AuctionKit } from "./kit.ts";
 import { paintMarket, paintMarketClosed } from "./market-view.ts";
 import { isServerPiece, mirrorServerPieces } from "./market.ts";
 import { enterScreen } from "./transition.ts";
-import { paintGuild } from "./guild-view.ts";
+import { paintGuild, type GuildTab } from "./guild-view.ts";
 import { paintAdventure } from "./adventure-view.ts";
 import { bestAdventure, recordAdventure } from "./adventure.ts";
 import type { IDosGamesClient } from "@idosgames/core";
-import { bindAccount, loadBoard, marketSession, openCloud, tokenBalance } from "./cloud.ts";
+import { bindAccount, loadBoard, marketSession, openCloud, submitRun, tokenBalance } from "./cloud.ts";
 import { grantPersonalGear, keepPersonalGear } from "./personal-gear.ts";
 import { storageLayout, storageScroll } from "./storage.ts";
 import { RoomController } from "./controller.ts";
 import { installDungeonMusic } from "./music.ts";
 import { openSettings } from "./settings-view.ts";
 import { HERO_CRIT_CHANCE, HERO_HP } from "./rules.ts";
-import { coarsePointer, hubCopy, tutorialMark, tutorialPending, tutorialWeapon, type LessonStep } from "./tutorial.ts";
+import { coarsePointer, hubCopy, tutorialMark, tutorialPending, tutorialReset, tutorialWeapon, type LessonStep } from "./tutorial.ts";
 import { loadSprites, type Sprites } from "./sprites.ts";
 import { loadingVeil } from "./loading-view.ts";
 import { CHIP_LABEL } from "./stat-labels.ts";
@@ -55,8 +55,15 @@ import { freshCount, isFresh, markFresh, seeFresh } from "./fresh.ts";
 import { freshShelf, shelfBar, shelfMatch, shelfOrder, type ShelfBar, type ShelfKind } from "./shelf-bar.ts";
 import { bindAbilityTip, bindCardTip, bindTip, hideTip } from "./tip.ts";
 import menuUrl from "../../../../assets/menu-depart.webp";
+import { claimQuest, claimableCount, recordHone, recordRun, refreshFeats, type MetaNews } from "./meta.ts";
+import { showMetaNews } from "./toast.ts";
+import { armUiClicks, playUi } from "./ui-sound.ts";
+import { languageReady, onLanguageChange, t } from "./i18n.ts";
+import { armGamepad } from "./gamepad.ts";
+import { firstHint } from "./first-hint.ts";
 import "./ui.css";
 import "./hub-ux.css";
+import "./meta.css";
 import "./theme.css";
 
 let spritesReady: Promise<Sprites> | null = null;
@@ -136,6 +143,14 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
     if (coarsePointer()) fillEmptyWear(loadout);
     syncKit(kit, loadout);
     saveLoadout(loadout);
+    const caught = refreshFeats();
+    payMeta(caught);
+    if (caught.feats.length > 0) showMetaNews(host, caught);
+    // Урок пройден на другом устройстве: хаб открывается сразу, без подсказок урока.
+    if (lesson === "hub" && !tutorialPending()) {
+      lesson = null;
+      if (!room && host.dataset.screen === "menu") paintHub();
+    }
     if (!kit.tokensKnown) {
       const held = tokenBalance();
       if (held !== null) {
@@ -144,6 +159,14 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
       }
     }
   });
+  /** Золото за достижения и задания — в мешок, сразу на диск и в облако. */
+  const payMeta = (news: MetaNews, extra = 0): void => {
+    const gold = news.gold + extra;
+    if (gold <= 0) return;
+    kit.gold += gold;
+    syncKit(kit, loadout);
+    saveLoadout(loadout);
+  };
   const shelf = freshShelf();
   const hone: Hone = { target: null, copy: null, made: null, result: "", lost: null, flash: null };
   if (import.meta.env.DEV) {
@@ -188,6 +211,7 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
   const showMenu = (): void => {
     if (!alive) return;
     let summary: RunSummary | null = null;
+    let metaNews: MetaNews | null = null;
     if (room && !room.isLesson) {
       const gold = room.carriedGold;
       kit.gold += gold;
@@ -197,16 +221,23 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
       if (room.floorCleared) recordAdventure(room.pickedLevel);
       saveLoadout(loadout);
       const end: RunEnd = room.floorCleared ? "cleared" : room.getState().hero.hp <= 0 ? "fell" : "left";
+      const tally = room.runTally;
+      const news = recordRun({ ...tally, gold, cleared: room.floorCleared, level: room.pickedLevel });
+      payMeta(news);
+      void submitRun(tally.kills, room.floorCleared ? room.pickedLevel : null);
       summary = { end, level: room.pickedLevel, gold, bagGold: kit.gold, drops };
+      metaNews = news;
     }
     room?.destroy();
     room = null;
     hideTip();
     if (summary) {
       const shown = summary;
+      const told = metaNews;
       void ensureSprites().then((sprites) => {
         if (!alive) return;
         paintRunSummary(host, shown, sprites, paintHub, openInventory);
+        if (told) showMetaNews(host, told);
       });
       return;
     }
@@ -245,27 +276,39 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
             });
           });
         },
-        onGuild: () => {
-          paintGuild(host, [], showMenu, "Loading the board.");
-          void loadBoard().then(({ rows, online }) => {
-            if (!alive) return;
-            if (rows.length > 0) {
-              paintGuild(host, rows, showMenu);
-              return;
-            }
-            if (online) {
-              paintGuild(host, [], showMenu);
-              return;
-            }
-            const best = bestAdventure();
-            const shown = best === null ? [] : [{ rank: 1, name: "You", level: best, you: true }];
-            paintGuild(host, shown, showMenu, "Showing this browser until the server answers.");
-          });
-        },
+        onGuild: openGuild,
       },
       lesson === "hub" ? endLesson : undefined,
       freshCount(loadout),
+      { guildReady: claimableCount(), onTutorial: replayTutorial },
     );
+  };
+
+  const openGuild = (tab?: GuildTab): void => {
+    paintGuild(
+      host,
+      {
+        onBack: showMenu,
+        onClaim: (id) => {
+          const claimed = claimQuest(id);
+          if (claimed.gold <= 0) return;
+          payMeta(claimed.news, claimed.gold);
+          playUi("coin");
+          openGuild("contracts");
+          showMetaNews(host, claimed.news, claimed.gold);
+        },
+        loadBoard,
+        localBest: bestAdventure,
+      },
+      tab,
+    );
+  };
+
+  /** Урок заново из настроек хаба: снимается флаг, хаб снова ведёт к тропе. */
+  const replayTutorial = (): void => {
+    tutorialReset();
+    lesson = "hub";
+    paintHub();
   };
 
   const showRoom = (picked = 0): void => {
@@ -295,9 +338,17 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
   host.style.height = "100%";
   host.style.position = "relative";
   host.style.overflow = "hidden";
+  armUiClicks(host);
+  armGamepad(host, () => room);
+  const stopLanguage = onLanguageChange(() => {
+    // Новый язык: перерисовать хаб, если он на экране. Бой и окна возьмут его при следующем открытии.
+    if (!room && host.dataset.screen === "menu") paintHub();
+    if (!room && host.dataset.screen === "guild") openGuild();
+  });
   void Promise.all([
     ensureSprites((ratio) => boot.setRatio(ratio * 0.9)),
     decodeMenu(),
+    languageReady(),
   ]).then(() => {
     if (!alive) return;
     boot.setRatio(1);
@@ -312,6 +363,7 @@ export function mountGame(host: HTMLElement, account?: IDosGamesClient): { setRu
     },
     destroy() {
       alive = false;
+      stopLanguage();
       room?.destroy();
       room = null;
     },
@@ -333,6 +385,7 @@ function paintMenu(
   actions: { onPlay: () => void; onInventory: () => void; onAuction: () => void; onGuild: () => void },
   skipLesson?: () => void,
   fresh = 0,
+  extras: { guildReady: number; onTutorial: () => void } = { guildReady: 0, onTutorial: () => undefined },
 ): void {
   paintShell(host);
   enterScreen(host, "menu");
@@ -372,6 +425,13 @@ function paintMenu(
     badge.setAttribute("aria-hidden", "true");
     labels.inventory.append(badge);
   }
+  if (extras.guildReady > 0 && !skipLesson) {
+    const badge = document.createElement("span");
+    badge.className = "dungeon-hot-badge";
+    badge.textContent = String(extras.guildReady);
+    badge.title = t("Contracts ready to claim");
+    labels.guild.append(badge);
+  }
   frame.append(picture, map, labels.auction, labels.guild, labels.delve, labels.inventory);
   armMenu(
     frame,
@@ -390,7 +450,7 @@ function paintMenu(
   gear.setAttribute("aria-label", "Settings");
   gear.innerHTML =
     '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.22-1.14.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.49.4 1.04.72 1.63.94l.36 2.54c.05.24.26.42.5.42h3.84c.24 0 .45-.18.5-.42l.36-2.54c.59-.22 1.14-.54 1.63-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>';
-  gear.addEventListener("click", () => openSettings(scene));
+  gear.addEventListener("click", () => openSettings(scene, skipLesson ? undefined : extras.onTutorial));
   scene.append(gear);
   if (skipLesson) scene.append(lessonCard(hubCopy(coarsePointer()), skipLesson));
   host.append(scene);
@@ -683,8 +743,14 @@ function honePanel(
       hone.flash = "broke";
       hone.result = "Failed. Target and copy are gone.";
     }
+    playUi(outcome.success ? "hone" : "fail");
+    const news = recordHone();
+    if (news.gold > 0) kit.gold += news.gold;
+    const root = box.closest<HTMLElement>(".dungeon");
     syncKit(kit, loadout);
+    if (news.gold > 0) saveLoadout(loadout);
     redraw();
+    if (root && news.feats.length > 0) showMetaNews(root, news);
   }, false);
   button.classList.add("dungeon-hone-act");
   box.append(row, sharpenPreview(instanceById(loadout, hone.target), instanceById(loadout, hone.copy)), button);
@@ -825,7 +891,10 @@ function paintInventory(
   if (hone.result) note.textContent = hone.result;
   else if (carryNote) note.textContent = carryNote;
   carryNote = "";
-  page.append(screenTitle("Inventory"), columns, note);
+  page.append(screenTitle("Inventory"));
+  const hint = firstHint("inventory");
+  if (hint) page.append(hint);
+  page.append(columns, note);
   host.append(back, page);
   const tapHooks = {
     enabled: coarsePointer,

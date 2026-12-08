@@ -2,6 +2,8 @@ import { ROOMS } from "../data/rooms.ts";
 import { EMPTY_GEAR } from "../data/items.ts";
 import { WEAPONS, weaponById, type WeaponId } from "../data/weapons.ts";
 import { createRoom } from "./sim.ts";
+import { profile, saveProfile } from "./profile.ts";
+import { resetHints } from "./first-hint.ts";
 import type { FloorRoom, Run } from "./floor.ts";
 
 export const TUTORIAL_KEY = "dungeon-tutorial";
@@ -62,12 +64,26 @@ const CREDIT: Partial<Record<LessonStep, LessonEvent>> = {
   finish: "won",
 };
 
+/** Урок пройден, если так сказано в браузере или на аккаунте (profile.ts сливает обе копии). */
 export function tutorialPending(): boolean {
-  return localStorage.getItem(TUTORIAL_KEY) !== "1";
+  return !profile().tutorial;
 }
 
 export function tutorialMark(): void {
-  localStorage.setItem(TUTORIAL_KEY, "1");
+  profile().tutorial = true;
+  saveProfile();
+}
+
+/** Пройти урок заново из настроек: флаг снимается, остальной прогресс не трогается. */
+export function tutorialReset(): void {
+  profile().tutorial = false;
+  resetHints();
+  try {
+    localStorage.removeItem(TUTORIAL_KEY);
+  } catch {
+    /* приватный режим */
+  }
+  saveProfile();
 }
 
 /** Нет ключа или в нём не id оружия — стартовый меч. */
@@ -177,6 +193,7 @@ export function tutorialRun(step: LessonStep = "move"): Run {
   return {
     seed: 0,
     rooms: [room],
+    eventUses: [0],
     goods: [{ broken: [], piles: [], loot: [], opened: [] }],
     weapon,
     gear: EMPTY_GEAR,

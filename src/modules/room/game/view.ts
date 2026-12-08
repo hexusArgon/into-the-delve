@@ -1,3 +1,4 @@
+import { drawEventPad } from "./event-room.ts";
 import { TEXT_FONT } from "./fonts.ts";
 import {
   alignWallPattern,
@@ -1094,6 +1095,13 @@ export class RoomRenderer {
     return hitMapRoom(this.mapHits, px, py);
   }
 
+  /** Квадрат клетки на холсте: рамка курсора геймпада. */
+  cellRect(cell: Cell): { x: number; y: number; size: number } | null {
+    if (!this.view) return null;
+    const { box } = this.view;
+    return { x: box.ox + cell.x * box.size, y: box.oy + cell.y * box.size, size: box.size };
+  }
+
   cellAt(px: number, py: number): Cell | null {
     if (!this.view) return null;
     const { box, room } = this.view;
@@ -1190,6 +1198,8 @@ export class RoomRenderer {
     const exit = map?.exit ?? null;
     drawGround(ctx, box, state, time);
     drawFloorEffects(ctx, box, attacks, blinks, portal, time, exit, sprites.exit, acolyteAuraCells(state));
+    const event = map?.rooms[map.current]?.event ?? null;
+    if (event) drawEventPad(ctx, box, event, map?.eventSpent ?? false, time);
     for (const barrel of state.barrels) drawBarrel(ctx, box, sprites, barrel.x, barrel.y);
     for (const keg of state.kegs) {
       const art = sprites.kegs[keg.element];

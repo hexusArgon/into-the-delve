@@ -1,0 +1,275 @@
+/* Гильдия (задания, достижения, доски), плашки, комната события, подсказки первого входа,
+   рамка фокуса геймпада, выбор языка. Подключается перед theme.css. */
+
+/* ---------- Гильдия */
+
+.dungeon-guild-tabs,
+.dungeon-guild-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--hud));
+}
+
+.dungeon-guild-tab {
+  position: relative;
+  padding: calc(8 * var(--hud)) calc(16 * var(--hud));
+  opacity: 0.72;
+}
+
+.dungeon-guild-tab.is-on {
+  opacity: 1;
+  border-color: var(--gold, #d4bc82);
+  color: #fff4dc;
+}
+
+.dungeon-guild-subtabs .dungeon-guild-tab {
+  padding: calc(5 * var(--hud)) calc(12 * var(--hud));
+  font-size: 0.85em;
+}
+
+.dungeon-guild-badge {
+  position: absolute;
+  top: calc(-7 * var(--hud));
+  right: calc(-7 * var(--hud));
+  min-width: 1.5em;
+  height: 1.5em;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #f2c552;
+  color: #241806;
+  font: 700 0.7em var(--font-text);
+}
+
+.dungeon-guild-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--hud));
+}
+
+.dungeon-guild-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--hud));
+  padding: calc(12 * var(--hud)) calc(16 * var(--hud));
+  background: linear-gradient(180deg, var(--leather-top, rgba(38, 30, 22, 0.88)) 0%, var(--leather-bottom, rgba(18, 14, 11, 0.92)) 100%);
+  border: max(1px, calc(1 * var(--hud))) solid #4e3f25;
+  border-radius: calc(3 * var(--hud));
+}
+
+.dungeon-guild-card.is-done {
+  opacity: 0.62;
+}
+
+.dungeon-guild-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--hud));
+  min-width: 0;
+  flex: 1;
+}
+
+.dungeon-guild-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(6 * var(--hud));
+  flex: none;
+}
+
+.dungeon-guild-card-note {
+  opacity: 0.7;
+  font-size: 0.88em;
+}
+
+.dungeon-guild-reward {
+  color: var(--gold-bright, #f2d58a);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dungeon-guild-progress {
+  height: calc(6 * var(--hud));
+  max-width: calc(260 * var(--hud));
+  background: rgba(0, 0, 0, 0.5);
+  border: max(1px, calc(1 * var(--hud))) solid #3a2f1d;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dungeon-guild-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a07a3a, #f2c552);
+}
+
+.dungeon-guild-table .is-you {
+  font-weight: 700;
+  color: var(--gold-bright, #f2d58a);
+}
+
+/* ---------- Плашки достижений и заданий */
+
+.dungeon-toasts {
+  position: absolute;
+  top: calc(14 * var(--hud));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--hud));
+  width: min(calc(380 * var(--hud)), calc(100% - 24px));
+  pointer-events: none;
+}
+
+.dungeon-toast {
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--hud));
+  padding: calc(10 * var(--hud)) calc(14 * var(--hud));
+  background: rgba(20, 15, 10, 0.94);
+  border: max(1px, calc(1 * var(--hud))) solid #d4bc82;
+  border-radius: calc(4 * var(--hud));
+  box-shadow: 0 calc(8 * var(--hud)) calc(24 * var(--hud)) rgba(0, 0, 0, 0.6), 0 0 calc(14 * var(--hud)) rgba(242, 197, 82, 0.25);
+  animation: dungeon-toast-in 260ms ease-out both;
+}
+
+.dungeon-toast strong {
+  color: var(--gold-bright, #f2d58a);
+}
+
+.dungeon-toast.is-quest {
+  border-color: #7cc48c;
+}
+
+.dungeon-toast.is-leaving {
+  animation: dungeon-toast-out 240ms ease-in both;
+}
+
+@keyframes dungeon-toast-in {
+  from { opacity: 0; transform: translateY(calc(-10 * var(--hud))); }
+}
+
+@keyframes dungeon-toast-out {
+  to { opacity: 0; transform: translateY(calc(-10 * var(--hud))); }
+}
+
+.dungeon-calm .dungeon-toast,
+.dungeon-calm .dungeon-toast.is-leaving {
+  animation: none;
+}
+
+/* ---------- Комната события */
+
+.dungeon-event {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.dungeon-event-panel {
+  width: min(calc(440 * var(--hud)), calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--hud));
+}
+
+.dungeon-event-panel p {
+  margin: 0;
+}
+
+.dungeon-event-result {
+  color: var(--gold-bright, #f2d58a);
+  font-weight: 700;
+}
+
+.dungeon-event-options {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--hud));
+}
+
+.dungeon-event-options .dungeon-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(3 * var(--hud));
+  text-align: left;
+  padding: calc(10 * var(--hud)) calc(14 * var(--hud));
+}
+
+.dungeon-event-detail {
+  font: 400 0.86em/1.3 var(--font-text);
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+/* ---------- Подсказка первого входа */
+
+.dungeon-first-hint {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--hud));
+  padding: calc(12 * var(--hud)) calc(16 * var(--hud));
+  border-color: #a07a3a;
+}
+
+.dungeon-first-hint p {
+  margin: 0;
+}
+
+.dungeon-first-hint .dungeon-button {
+  align-self: flex-start;
+  padding: calc(6 * var(--hud)) calc(14 * var(--hud));
+}
+
+/* ---------- Настройки: язык, геймпад; длинное окно листается */
+
+.dungeon-settings-panel {
+  max-height: calc(100% - 32px);
+  overflow: auto;
+}
+
+.dungeon-setting-select {
+  min-width: calc(160 * var(--hud));
+  padding: calc(6 * var(--hud)) calc(10 * var(--hud));
+  font: inherit;
+  color: #f0e6d0;
+  background: #1a140e;
+  border: max(1px, calc(1 * var(--hud))) solid #6e5830;
+  border-radius: calc(3 * var(--hud));
+}
+
+.dungeon-pad-help {
+  display: block;
+}
+
+.dungeon-pad-help summary {
+  cursor: pointer;
+}
+
+.dungeon-pad-help p {
+  margin: calc(6 * var(--hud)) 0 0;
+}
+
+/* ---------- Геймпад: видимая рамка фокуса */
+
+.dungeon-pad .dungeon :focus {
+  outline: calc(3 * var(--hud)) solid #f2d58a;
+  outline-offset: calc(2 * var(--hud));
+  box-shadow: 0 0 calc(16 * var(--hud)) rgba(242, 213, 138, 0.55);
+}
+
+.dungeon-pad .dungeon-hot-label:focus {
+  color: #fff4dc;
+  background: rgba(44, 34, 20, 0.85);
+}
