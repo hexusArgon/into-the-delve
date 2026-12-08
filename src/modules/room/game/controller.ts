@@ -640,6 +640,14 @@ export class RoomController {
     return !this.ready || this.character !== null || this.swinging || this.renderer.moving();
   }
 
+  /**
+   * Шагу мешает только собственное движение героя. Монстры доигрывают свой ход и выпады
+   * параллельно: иначе зажатая клавиша ждала их анимацию и герой шёл с паузами.
+   */
+  private stepLocked(): boolean {
+    return !this.ready || this.character !== null || this.swinging || this.renderer.heroMoving();
+  }
+
   private loadingScreen(): HTMLElement {
     const veil = loadingVeil();
     this.paintLoad = veil.setRatio;
@@ -740,7 +748,7 @@ export class RoomController {
   /** Первый шаг сразу. Пока клавиша зажата, следующий — не раньше чем через 0,2 с и после конца анимации хода. */
   private holdStep(immediate: boolean): void {
     const dir = this.moveDir();
-    if (!dir || this.pause || this.mapOpen || this.shiftHeld || this.locked() || this.state.outcome === "lost") return;
+    if (!dir || this.pause || this.mapOpen || this.shiftHeld || this.stepLocked() || this.state.outcome === "lost") return;
     if (this.lesson && !lessonAllows(this.lessonStep, "step")) return;
     const now = performance.now();
     if (!immediate && now - this.lastMoveAt < HOLD_STEP_MS) return;
@@ -759,7 +767,7 @@ export class RoomController {
         // Ошибка в шаге не должна обрывать цепочку: иначе зажатая клавиша перестаёт вести героя.
         if (this.moveDir() && this.moveTimer === 0 && (this.state.outcome as string) !== "lost") {
           const since = performance.now() - this.lastMoveAt;
-          const wait = this.locked() || this.shiftHeld || this.mapOpen ? 32 : Math.max(32, HOLD_STEP_MS - since);
+          const wait = this.stepLocked() || this.shiftHeld || this.mapOpen ? 16 : Math.max(16, HOLD_STEP_MS - since);
           this.moveTimer = window.setTimeout(tick, wait);
         }
       }
@@ -768,7 +776,7 @@ export class RoomController {
   }
 
   private walk(dir: Dir): void {
-    if (this.locked()) return;
+    if (this.stepLocked()) return;
     this.choosingBlink = false;
     this.dropAbilityAim();
     const from = { x: this.state.hero.x, y: this.state.hero.y };

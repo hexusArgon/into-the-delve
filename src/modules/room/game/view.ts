@@ -1006,6 +1006,10 @@ export class RoomRenderer {
     return this.motion.moving();
   }
 
+  heroMoving(): boolean {
+    return this.motion.heroMoving();
+  }
+
   private takeHits(state: RoomState, hero: Pose, monsters: readonly Pose[], time: number): void {
     if (state.hits.length === 0) return;
     const groups = new Map<string, DamageHit[]>();
